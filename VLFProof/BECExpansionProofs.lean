@@ -60,7 +60,6 @@ private theorem optimum_capacity_approx {M : ℕ} (hM : 2 ≤ M)
   have hX : capacity (bec δ)*optimum M δ e = transmit M e*ell M*log 2 := by
     rw [hcap,optimum]
     field_simp [(sub_pos.mpr hδ.2).ne']
-    <;> ring
   have heq : capacity (bec δ)*optimum M δ e-(1-e)*log M =
       transmit M e*(ell M*log 2-log M)-e/((M:ℝ)-1)*log M := by
     rw [hX,hr]
@@ -135,7 +134,7 @@ theorem fixedErrorExpansion_of_minimumLength (hMin : minimumLength) : fixedError
   rw [norm_one,mul_one,Real.norm_eq_abs]
   apply abs_le.mpr
   have hEq : (log (m:ℝ)-N*C/A)*A = A*log (m:ℝ)-C*N := by
-    field_simp [hA.ne'] <;> ring
+    field_simp [hA.ne']
   have hUpper : A*log (m:ℝ)-C*N ≤ K := by
     have hh := mul_le_mul_of_nonneg_left hOpt hc.le
     linarith only [hlo,hh]

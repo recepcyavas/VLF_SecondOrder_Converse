@@ -20,42 +20,53 @@ theorem terminal_avg_nonneg (hW : IsChannel W) (hd : regular W d)
     (hf : ∀ a, 0 ≤ f a) : 0 ≤ avg W d f :=
   tsum_nonneg fun a => mul_nonneg (mass_nonneg hW hd a) (hf a)
 
-theorem terminal_integrable_add (hf : integrable W d f) (hg : integrable W d g) :
+theorem terminal_integrable_add {X Y : Type} [Fintype Y] {M S : ℕ}
+    {W : X → Y → ℝ} {d : Scheme X Y M S} {f g : Atom Y M S → ℝ}
+    (hf : integrable W d f) (hg : integrable W d g) :
     integrable W d (fun a => f a + g a) := by
   unfold integrable
   simp_rw [mul_add]
   exact hf.add hg
 
-theorem terminal_integrable_sub (hf : integrable W d f) (hg : integrable W d g) :
+theorem terminal_integrable_sub {X Y : Type} [Fintype Y] {M S : ℕ}
+    {W : X → Y → ℝ} {d : Scheme X Y M S} {f g : Atom Y M S → ℝ}
+    (hf : integrable W d f) (hg : integrable W d g) :
     integrable W d (fun a => f a - g a) := by
   unfold integrable
   simp_rw [mul_sub]
   exact hf.sub hg
 
-theorem terminal_integrable_mul_left (c : ℝ) (hf : integrable W d f) :
+theorem terminal_integrable_mul_left {X Y : Type} [Fintype Y] {M S : ℕ}
+    {W : X → Y → ℝ} {d : Scheme X Y M S} {f : Atom Y M S → ℝ} (c : ℝ) (hf : integrable W d f) :
     integrable W d (fun a => c * f a) := by
   unfold integrable
   simp_rw [mul_left_comm (mass W d _) c]
   exact hf.mul_left c
 
-theorem terminal_avg_add (hf : integrable W d f) (hg : integrable W d g) :
+theorem terminal_avg_add {X Y : Type} [Fintype Y] {M S : ℕ}
+    {W : X → Y → ℝ} {d : Scheme X Y M S} {f g : Atom Y M S → ℝ}
+    (hf : integrable W d f) (hg : integrable W d g) :
     avg W d (fun a => f a + g a) = avg W d f + avg W d g := by
   unfold avg
   simp_rw [mul_add]
   exact hf.tsum_add hg
 
-theorem terminal_avg_sub (hf : integrable W d f) (hg : integrable W d g) :
+theorem terminal_avg_sub {X Y : Type} [Fintype Y] {M S : ℕ}
+    {W : X → Y → ℝ} {d : Scheme X Y M S} {f g : Atom Y M S → ℝ}
+    (hf : integrable W d f) (hg : integrable W d g) :
     avg W d (fun a => f a - g a) = avg W d f - avg W d g := by
   unfold avg
   simp_rw [mul_sub]
   exact hf.tsum_sub hg
 
-theorem terminal_avg_mul_left (c : ℝ) (f : Atom Y M S → ℝ) :
+theorem terminal_avg_mul_left {X Y : Type} [Fintype Y] {M S : ℕ}
+    {W : X → Y → ℝ} {d : Scheme X Y M S} (c : ℝ) (f : Atom Y M S → ℝ) :
     avg W d (fun a => c * f a) = c * avg W d f := by
   unfold avg
   simp_rw [mul_left_comm (mass W d _) c, tsum_mul_left]
 
-theorem terminal_avg_const (hd : regular W d) (c : ℝ) :
+theorem terminal_avg_const {X Y : Type} [Fintype Y] {M S : ℕ}
+    {W : X → Y → ℝ} {d : Scheme X Y M S} (hd : regular W d) (c : ℝ) :
     avg W d (fun _ => c) = c := by
   unfold avg
   rw [tsum_mul_right,hd.2.2.1.tsum_eq,one_mul]

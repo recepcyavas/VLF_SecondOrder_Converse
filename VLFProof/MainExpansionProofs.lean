@@ -76,8 +76,8 @@ theorem fundamentalExpansion_proof (W : X → Y → ℝ)
     fundamentalExpansion W := by
   have hA : uniformAchievability W := by
     intro hw
-    letI := hw.1.1
-    letI := hw.1.2.1
+    let := hw.1.1
+    let := hw.1.2.1
     exact Ach.uniformAchievability_of_witness W (operationalMaximum_proof W)
       (Ach.uniformWitness_proof W hYT (Ach.reduceSeeds_proof W)) hw
   have hC := uniformConverse_proof W hEJS hsib

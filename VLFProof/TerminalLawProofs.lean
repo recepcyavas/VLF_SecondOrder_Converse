@@ -26,7 +26,7 @@ theorem reaches_unique {d : Scheme X Y M S} {w : Path Y M S} {n k : ℕ}
 theorem timeIndex_eq_of_reaches {d : Scheme X Y M S} {w : Path Y M S} {n : ℕ}
     (hn : reaches d w n) : timeIndex d w = n := by
   have hs : stops d w := ⟨n,hn⟩
-  rw [timeIndex,hitTime,dite_eq_left hs,ENat.toNat_coe]
+  rw [timeIndex,hitTime,dite_eq_left hs,ENat.toNat_natCast]
   exact reaches_unique (Nat.find_spec hs) hn
 
 @[expose] def terminalFiber (d : Scheme X Y M S) (a : Atom Y M S) : Set (Path Y M S) :=
@@ -62,13 +62,14 @@ theorem terminalFiber_disjoint (d : Scheme X Y M S) :
 theorem iUnion_terminalFiber (d : Scheme X Y M S) :
     ⋃ a, terminalFiber d a = {w | stops d w} := by
   ext w
-  simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+  simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
   exact ⟨fun ⟨a,ha⟩ => ⟨a.1,ha.1⟩,
     fun ⟨n,hn⟩ => ⟨⟨n,cylinder n w⟩,hn,rfl⟩⟩
 
 variable [MeasurableSpace Y] [MeasurableSingletonClass Y]
 
-theorem cylinder_measurable (n : ℕ) : Measurable (cylinder (Y := Y) (M := M) (S := S) n) := by
+theorem cylinder_measurable {Y : Type} {M S : ℕ} [MeasurableSpace Y] [MeasurableSingletonClass Y]
+    (n : ℕ) : Measurable (cylinder (Y := Y) (M := M) (S := S) n) := by
   refine measurable_fst.prodMk (Measurable.of_eval fun i => ?_)
   exact (measurable_pi_apply i.val).comp measurable_snd
 
@@ -79,7 +80,8 @@ theorem terminalFiber_measurable (d : Scheme X Y M S) (a : Atom Y M S) :
   · exact (measurableSet_singleton _).preimage (cylinder_measurable a.1)
   · exact MeasurableSet.empty
 
-theorem terminalFiber_measure_real [Fintype Y] {W : X → Y → ℝ} {d : Scheme X Y M S}
+theorem terminalFiber_measure_real {X Y : Type} {M S : ℕ} [MeasurableSpace Y] [MeasurableSingletonClass Y]
+    [Fintype Y] {W : X → Y → ℝ} {d : Scheme X Y M S}
     {μ : Measure (Path Y M S)} (hμ : physical W d μ) (a : Atom Y M S) :
     μ.real (terminalFiber d a) = mass W d a := by
   rw [terminalFiber_eq]
@@ -92,7 +94,7 @@ theorem terminalFiber_measure_real [Fintype Y] {W : X → Y → ℝ} {d : Scheme
 theorem hasSum_mass_iff_ae_stops [Fintype Y] {W : X → Y → ℝ} {d : Scheme X Y M S}
     {μ : Measure (Path Y M S)} (hμ : physical W d μ) :
     HasSum (mass W d) 1 ↔ ∀ᵐ w ∂μ, stops d w := by
-  letI := hμ.1
+  let := hμ.1
   have hstops : MeasurableSet {w : Path Y M S | stops d w} := by
     rw [← iUnion_terminalFiber]
     exact MeasurableSet.iUnion (terminalFiber_measurable d)
@@ -128,7 +130,7 @@ theorem transfer_terminal_integral [Fintype Y] {W : X → Y → ℝ}
     (hfiber : ∀ a w, w ∈ terminalFiber d a → f w = g a) :
     (Integrable f μ ↔ Summable (fun a => mass W d a * |g a|)) ∧
       (Integrable f μ → (∫ w, f w ∂μ) = avg W d g) := by
-  letI := hμ.1
+  let := hμ.1
   have hsplit : Measure.sum (fun a => μ.restrict (terminalFiber d a)) = μ := by
     rw [← Measure.restrict_iUnion (terminalFiber_disjoint d) (terminalFiber_measurable d),
       iUnion_terminalFiber]
@@ -151,9 +153,10 @@ theorem transfer_terminal_integral [Fintype Y] {W : X → Y → ℝ}
     rw [integral_congr_ae (hae a), integral_const, restrict_real_univ,
       terminalFiber_measure_real hμ, smul_eq_mul]
 
-theorem finiteTerminalLaw_proof [Fintype Y] (W : X → Y → ℝ) : finiteTerminalLaw W := by
+theorem finiteTerminalLaw_proof {X Y : Type} [MeasurableSpace Y] [MeasurableSingletonClass Y]
+    [Fintype Y] (W : X → Y → ℝ) : finiteTerminalLaw W := by
   intro _ hw M S d hM hseed μ hμ
-  letI := hμ.1
+  let := hμ.1
   have hhit : ∀ a w, w ∈ terminalFiber d a → (timeIndex d w : ℝ) = (τ a : ℝ) :=
     fun _ _ h => congrArg (fun n : ℕ => (n : ℝ)) (timeIndex_eq_of_reaches h.1)
   have hnat (a : Atom Y M S) : |(τ a : ℝ)| = (τ a : ℝ) := abs_of_nonneg (Nat.cast_nonneg _)

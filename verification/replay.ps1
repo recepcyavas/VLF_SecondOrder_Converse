@@ -26,9 +26,9 @@ try {
     $sources += @(Get-ChildItem -LiteralPath VLFProof -Filter '*.lean' -Recurse -File |
         Select-Object -ExpandProperty FullName)
     $before = Get-FileHash -LiteralPath $sources
-    lake build
+    lake --wfail build
     if ($LASTEXITCODE -ne 0) { throw 'The official Lean build failed' }
-    lake env lean Verify.lean
+    lake env lean -DwarningAsError=true Verify.lean
     if ($LASTEXITCODE -ne 0) { throw 'The axiom audit failed' }
     $oleanFiles = @(Get-ChildItem -LiteralPath '.lake/build/lib/lean' -Filter 'VLFProof.olean*' -File)
     $oleanFiles += @(Get-ChildItem -LiteralPath '.lake/build/lib/lean/VLFProof' -Filter '*.olean*' -Recurse -File)
@@ -43,7 +43,7 @@ try {
     $lakeLeanPath = lake env powershell -NoProfile -Command '$env:LEAN_PATH'
     if ($LASTEXITCODE -ne 0) { throw 'Could not obtain the VLF Lean search path' }
     $env:LEAN_PATH = "$lakeLeanPath;$(Join-Path $checker '.lake/build/lib/lean')"
-    lean --run verification/KernelReplayDriver.lean .lake/build/lib/lean VLFProof
+    lean -DwarningAsError=true --run verification/KernelReplayDriver.lean .lake/build/lib/lean VLFProof
     if ($LASTEXITCODE -ne 0) { throw 'The independent kernel replay failed' }
     if (Compare-Object $before (Get-FileHash -LiteralPath $sources) -Property Hash,Path) {
         throw 'VLF proof sources changed during verification'

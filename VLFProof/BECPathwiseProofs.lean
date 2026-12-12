@@ -137,17 +137,17 @@ theorem pathwiseLength_proof : pathwiseLength := by
   refine ⟨div_le_div_of_nonneg_right (by linarith only [hTotal,hBound,hslope]) hm.le,?_⟩
   intro hEq
   by_contra hEnds
-  push_neg at hEnds
+  push Not at hEnds
   have hLt : 1 < K := lt_of_le_of_ne hKPos (Ne.symm hEnds.1)
   have hKM : K < M := lt_of_le_of_ne hKBound hEnds.2
   obtain ⟨a,ha⟩ : ∃ a, 1 < s a := by
     by_contra hno
-    push_neg at hno
+    push Not at hno
     have hs : ∀ a, s a = 1 := fun a => le_antisymm (hno a) (hPos a)
     simp only [hs,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_one] at hSum
     exact hEnds.2 hSum
   have haM : s a < M := by
-    letI : Nontrivial A := Fintype.one_lt_card_iff_nontrivial.mp hLt
+    let : Nontrivial A := Fintype.one_lt_card_iff_nontrivial.mp hLt
     obtain ⟨b,hb⟩ := exists_ne a
     obtain ⟨i,hi⟩ := hSurj b
     simpa only [Fintype.card_fin] using
@@ -159,7 +159,7 @@ theorem pathwiseLength_proof : pathwiseLength := by
     rw [← hWeight]
     exact Finset.sum_lt_sum (fun b _ => (small_tree_bound (hPos b) hM (hLe b)).1)
       ⟨a,Finset.mem_univ _,(small_tree_bound (hPos a) hM (hLe a)).2 ha haM⟩
-  have hEq' : ((K : ℝ)-1)*slope = E := (div_left_inj' hm.ne').mp hEq
+  have hEq' : ((K : ℝ)-1)*slope = E := (div_left_inj₀ hm.ne').mp hEq
   linarith only [hEq',hTotal,hStrict,hslope]
 
 end VLF.BEC

@@ -143,7 +143,9 @@ theorem stoppedDrifts_proof (W : X → Y → ℝ) (hEJS : ejsInput Y) : stoppedD
         have hb : |cOne W - atHistory ejsReal W d n u y| ≤ cOne W := by
           rw [abs_of_nonneg (sub_nonneg.mpr he.2)]
           exact sub_le_self _ he.1
-        by_cases h : high r (rho W d n u y) <;> simpa [atHistory,Hloss,Cnt,flag,h,hc.le] using hb)
+        by_cases h : high r (rho W d n u y)
+        · simpa [atHistory,Hloss,Cnt,flag,h] using hb
+        · simp [atHistory,Hloss,Cnt,flag,h,hc.le])
     have hHI : integrable W d (stopped W d Hinfo) :=
       stopped_integrable_of_history_bound hw.1.2.2 hd (K := capacity W) (fun n u y => by
         have hi := hI n u y

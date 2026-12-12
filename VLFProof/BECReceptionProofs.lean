@@ -69,7 +69,7 @@ private theorem reception_step {δ : ℝ} (hδ : δ ∈ Set.Ico (0:ℝ) 1) {d : 
   simp_rw [mul_mul_mul_comm (fbLaw _ _ _ n ((u,m),y))]
   rw [← Finset.mul_sum]
   have he (x : Bool) : (∑ z : Erased, bec δ x z * flag (z.isSome = true)) = 1-δ := by
-    cases x <;> simp [Fintype.sum_option,Fintype.sum_bool,bec,flag]
+    cases x <;> simp [Fintype.sum_option,bec,flag]
   rw [he]
   ring
 
@@ -89,7 +89,7 @@ private theorem tendsto_truncated_integral {d : Code Bool Erased M}
     | succ k ih =>
       rw [Finset.sum_range_succ,ih,pathAlive,aliveAt_iff_lt_timeIndex hs]
       by_cases h : k < timeIndex d w
-      · simp [flag,h,min_eq_left h.le,min_eq_left (show k+1 ≤ timeIndex d w from h),
+      · simp [flag,h,min_eq_left h.le,
           Finset.sum_range_succ]
       · have hn : timeIndex d w ≤ k := le_of_not_gt h
         simp [flag,h,min_eq_right hn,min_eq_right (hn.trans (Nat.le_succ k))]
@@ -102,8 +102,7 @@ private theorem tendsto_truncated_integral {d : Code Bool Erased M}
     rw [hclip w hw k,Real.norm_eq_abs,abs_of_nonneg (Finset.sum_nonneg (fun i _ => (hb i w).1))]
     calc
       _ ≤ ∑ _ ∈ Finset.range (min k (timeIndex d w)), (1:ℝ) := Finset.sum_le_sum (fun i _ => (hb i w).2)
-      _ ≤ _ := by simpa using (Nat.cast_le.mpr (min_le_right k (timeIndex d w)) :
-        ((min k (timeIndex d w) : ℕ) : ℝ) ≤ (timeIndex d w : ℝ))
+      _ ≤ _ := by simp
   · filter_upwards [hstop] with w hw
     apply tendsto_const_nhds.congr'
     filter_upwards [eventually_ge_atTop (timeIndex d w)] with k hk
@@ -115,7 +114,7 @@ theorem receivedMean_eq {δ : ℝ} (hδ : δ ∈ Set.Ico (0:ℝ) 1)
     receivedMean δ d = (1-δ)*mean (bec δ) d := by
   have hw : dmc (bec δ) := ⟨inferInstance,inferInstance,bec_isChannel hδ.1 hδ.2.le⟩
   obtain ⟨μ,hμ⟩ := pathExistence_proof (bec δ) inferInstance hw M 3 d hd.1 hd.2.1
-  letI := hμ.1
+  let := hμ.1
   have hLaw := finiteTerminalLaw_proof (bec δ) inferInstance hw M 3 d hd.1 hd.2.1 μ hμ
   obtain ⟨hstop,hTime⟩ := hLaw.2.1.mp hd
   let j (n : ℕ) (w : Path Erased M 3) := flag ((w.2 n).isSome = true)

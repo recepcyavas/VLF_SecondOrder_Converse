@@ -70,7 +70,7 @@ variable (X Y : Type) [Fintype X] [Fintype Y] [Nonempty X] [Nonempty Y] [Measura
 #check (pathExistence_proof W : pathExistence W)
 #check (show finiteTerminalLaw W from by
   intro hms
-  letI : MeasurableSingletonClass Y := hms
+  let : MeasurableSingletonClass Y := hms
   exact finiteTerminalLaw_proof W hms)
 section
 variable [MeasurableSingletonClass Y]

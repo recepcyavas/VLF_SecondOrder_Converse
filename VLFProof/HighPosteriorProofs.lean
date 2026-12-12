@@ -17,7 +17,7 @@ theorem high_posterior_information_le {W : X → Y → ℝ} (hw : dmc W)
     (hc : 0 < capacity W) {p : Fin M → ℝ} (hp : IsPMF p) (x : Fin M → X)
     {r : ℝ} (hr : r ∈ Set.Ioo (0 : ℝ) (1/2)) (hh : high r p) :
     mutualInfoOf p (W ∘ x) ≤ cost X r := by
-  letI := hw.1
+  let := hw.1
   have hc' := hc.trans_le (capacity_le_log_card_input hw.2.2)
   have hcard : 2 ≤ Fintype.card X := by
     by_contra! hn

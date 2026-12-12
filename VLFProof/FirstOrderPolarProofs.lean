@@ -75,7 +75,7 @@ theorem firstOrder_polar_tendsto {W : X → Y → ℝ} (hsib : sibsonInput W)
     Tendsto (fun j => polarMoment W (s.code j)) atTop (𝓝 0) := by
   obtain ⟨hw,hc,he,hd,hN,hRate⟩ := h
   have hFO : firstOrder W e s := ⟨hw,hc,he,hd,hN,hRate⟩
-  letI := hw.1
+  let := hw.1
   obtain ⟨p,hp,hcap⟩ := exists_capacity_eq hw.2.2
   let C := capacity W/(1-e)
   have hC : 0 < C := div_pos hc (sub_pos.mpr he.2)
@@ -115,6 +115,5 @@ theorem firstOrder_polar_tendsto {W : X → Y → ℝ} (hsib : sibsonInput W)
         B+fanoDeficit W (s.N j) (s.M j) e := by unfold B; linarith only [hh]
     refine (div_le_div_of_nonneg_right hl (mul_pos kappa_pos hWd).le).trans_eq ?_
     field_simp [hNp.ne',hWd.ne',kappa_pos.ne']
-    <;> ring
 
 end VLF

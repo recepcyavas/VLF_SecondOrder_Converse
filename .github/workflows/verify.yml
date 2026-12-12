@@ -32,10 +32,10 @@ jobs:
           lake exe cache clean!
           df -h /
       - name: Compile the proof modules
-        run: time lake build
+        run: time lake --wfail build
       - name: Audit all imported project declarations
-        run: time lake env lean Verify.lean
+        run: time lake env lean -DwarningAsError=true Verify.lean
       - name: Check the boundary cases and altered formulas
         run: |
-          lake env lean review/AlignmentChecks.lean
+          lake env lean -DwarningAsError=true review/AlignmentChecks.lean
           python3 verification/negative_controls.py

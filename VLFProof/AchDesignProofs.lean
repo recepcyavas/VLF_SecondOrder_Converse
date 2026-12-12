@@ -11,7 +11,8 @@ namespace VLF.Ach
 
 variable {X Y : Type} [Fintype X] [Fintype Y] [Nonempty X] [Nonempty Y]
 
-theorem max_kl_attained {W : X → Y → ℝ} (hf : finiteCOne W) :
+theorem max_kl_attained {X Y : Type} [Fintype X] [Fintype Y] [Nonempty X] [Nonempty Y]
+    {W : X → Y → ℝ} (hf : finiteCOne W) :
     ∃ a r, relEntropyReal (W a) (W r) = cOne W := by
   obtain ⟨⟨a,r⟩,_,hmax⟩ := Finset.exists_max_image (Finset.univ : Finset (X × X))
     (fun y => relEntropyReal (W y.1) (W y.2)) Finset.univ_nonempty
@@ -50,6 +51,7 @@ theorem designFacts_proof (W : X → Y → ℝ) : designFacts W := by
   rw [← hd.2.1,mutualInfoOf_eq_sum_relEntropy hd.1 hw,Fintype.sum_prod_type]
   simp [jointOf,communication,relEntropyReal, Finset.mul_sum,mul_assoc]
 
+omit [Nonempty X] [Nonempty Y] in
 private theorem tunedDuration_split {W : X → Y → ℝ} (p : X → ℝ) (a r : X) {M : ℕ}
     (hM : 2 ≤ M) {s : ℝ} (hs : 1 < s) :
     tunedDuration W p a r M s =
@@ -125,7 +127,7 @@ theorem durationEstimate_proof (W : X → Y → ℝ) : durationEstimate W := by
       nlinarith only [le_abs_self br,mul_le_mul_of_nonneg_left hs.le (abs_nonneg br)]
     have hl := (div_le_iff₀ hsp).mpr hh
     have h := div_le_div_of_nonneg_right hl hdpos.le
-    convert h using 1 <;> ring
+    convert h using 1; ring
   have hb := div_le_div_of_nonneg_right (le_abs_self bc) hc.le
   have ha := div_le_div_of_nonneg_right (add_le_add_right (le_abs_self ba) (log 2)) hC1.le
   have hsC : s/cOne W = t/cOne W+log 2/cOne W := by rw [hsd,add_div]

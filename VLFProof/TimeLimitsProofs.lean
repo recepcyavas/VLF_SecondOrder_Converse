@@ -11,16 +11,18 @@ namespace VLF
 variable {X Y : Type} [Fintype X] [Fintype Y] {M : ℕ}
 variable {W : X → Y → ℝ} {d : Code X Y M}
 
-theorem timeOn_integrable (hW : IsChannel W) (hd : regular W d) (B : Atom Y M 3 → Prop) :
+theorem timeOn_integrable {X Y : Type} [Fintype X] [Fintype Y] {M : ℕ}
+    {W : X → Y → ℝ} {d : Code X Y M} (hW : IsChannel W) (hd : regular W d) (B : Atom Y M 3 → Prop) :
     integrable W d (fun a => (τ a:ℝ) * flag (B a)) := by
   apply integrable_of_time_bound hW hd (K := 1)
   intro a
   rw [abs_of_nonneg (mul_nonneg (Nat.cast_nonneg _) (flag_nonneg _))]
   exact mul_le_mul_of_nonneg_left (flag_le_one _) (Nat.cast_nonneg _)
 
-theorem timeOn_nonneg (hW : IsChannel W) (hd : regular W d) (B : Atom Y M 3 → Prop) :
+theorem timeOn_nonneg {X Y : Type} [Fintype X] [Fintype Y] {M : ℕ}
+    {W : X → Y → ℝ} {d : Code X Y M} (hW : IsChannel W) (hd : regular W d) (B : Atom Y M 3 → Prop) :
     0 ≤ timeOn W d B :=
-  terminal_avg_nonneg hW hd fun a => mul_nonneg (Nat.cast_nonneg _) (flag_nonneg _)
+  terminal_avg_nonneg hW hd fun _ => mul_nonneg (Nat.cast_nonneg _) (flag_nonneg _)
 
 theorem timeOn_add_compl (hW : IsChannel W) (hd : regular W d) (B : Atom Y M 3 → Prop) :
     timeOn W d B + timeOn W d (fun a => ¬ B a) = mean W d := by
@@ -51,9 +53,10 @@ theorem timeOn_ambiguous_le_double_wrong (hW : dmc W) (hd : regular W d) :
       · rw [flag,ite_eq_right h,mul_zero]
         exact mul_nonneg (by norm_num) (mul_nonneg (Nat.cast_nonneg _) hr.1))
 
-theorem tailGiven_nonneg (hW : IsChannel W) (hd : regular W d) (B : Atom Y M 3 → Prop)
+theorem tailGiven_nonneg {X Y : Type} [Fintype X] [Fintype Y] {M : ℕ}
+    {W : X → Y → ℝ} {d : Code X Y M} (hW : IsChannel W) (hd : regular W d) (B : Atom Y M 3 → Prop)
     (x : ℝ) : 0 ≤ tailGiven W d B x :=
-  div_nonneg (terminal_avg_nonneg hW hd (fun a => mul_nonneg (flag_nonneg _) (flag_nonneg _)))
+  div_nonneg (terminal_avg_nonneg hW hd (fun _ => mul_nonneg (flag_nonneg _) (flag_nonneg _)))
     (terminal_prob_Icc hW hd B).1
 
 theorem tailGiven_le_normalized_time (hW : IsChannel W) (hd : regular W d)
@@ -103,7 +106,6 @@ theorem firstOrder_correct_time_ratio (W : X → Y → ℝ) {e : ℝ} {s : Famil
     have h := hRate.mul hInv
     simp only [mul_zero] at h
     refine h.congr fun j => ?_
-    change log (s.M j)/s.N j*(s.N j)⁻¹ = _
     ring
   have hsqrt : Tendsto (fun j => sqrt (log (s.M j))/s.N j) atTop (𝓝 0) := by
     have hh := Real.continuous_sqrt.continuousAt.tendsto.comp hz
@@ -173,7 +175,7 @@ theorem timeLimits_proof (W : X → Y → ℝ) {e : ℝ} {s : Family X Y}
       Tendsto (fun j => tailGiven W (d j) (B j) (ν*s.N j)) atTop (𝓝 0) := by
     have he := h.2.2.1.1
     have hbound := ht.div (hp.const_mul ν) (mul_pos hν he).ne'
-    simp only [zero_div,Pi.div_apply] at hbound
+    simp only [zero_div] at hbound
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hbound
     · exact Eventually.of_forall fun j => tailGiven_nonneg hw (hd j) _ _
     · filter_upwards [hp.eventually (lt_mem_nhds he)] with j hj

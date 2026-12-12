@@ -12,7 +12,7 @@ try {
     }
     foreach ($file in $tasks.Keys) {
         $log = Join-Path '.lake' $tasks[$file]
-        lake env lean $file > $log
+        lake env lean -DwarningAsError=true $file > $log
         if ($LASTEXITCODE -ne 0) {Get-Content -LiteralPath $log -First 30; throw "Failed $file"}
         Write-Output "$file passed"
     }

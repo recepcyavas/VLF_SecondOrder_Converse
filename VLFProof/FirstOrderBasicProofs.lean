@@ -75,7 +75,7 @@ theorem firstOrder_MAP_error_tendsto {W : X → Y → ℝ} {e : ℝ} {s : Family
     have heq : 1-capacity W/(capacity W/(1-e)) = e := by
       rw [div_div_eq_mul_div,mul_comm (capacity W),mul_div_cancel_right₀ _ hc.ne']
       ring
-    simp only [add_zero,heq,Pi.div_apply,Pi.sub_apply] at hh
+    simp only [add_zero,heq,Pi.div_apply] at hh
     exact hh
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le' hlower tendsto_const_nhds
   · filter_upwards [hRate.eventually (lt_mem_nhds hC)] with j hj

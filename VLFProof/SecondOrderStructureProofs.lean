@@ -130,7 +130,7 @@ theorem secondOrderStructure_proof (W : X → Y → ℝ) (hEJS : ejsInput Y) (hs
     filter_upwards [hDomain] with j hj
     exact regime_deficiencies hw hEJS (by omega) (hreg j) (r j)
   have hTotal := (hT.const_mul C1).sub hG
-  have hEq : C1*((1-e)/C1)-(1-e) = 0 := by field_simp [hc1.ne'] <;> ring
+  have hEq : C1*((1-e)/C1)-(1-e) = 0 := by field_simp [hc1.ne']; ring
   rw [hEq] at hTotal
   have hSmall (f : ℕ → ℝ) (hf : ∀ᶠ j in atTop, 0 ≤ f j ∧ f j ≤ H j+I j) :
       Tendsto (fun j => f j/l j) atTop (𝓝 0) := by

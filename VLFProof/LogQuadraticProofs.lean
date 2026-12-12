@@ -19,7 +19,9 @@ theorem neg_log_one_sub_le_quadratic {L z : ℝ} (hL : 0 < L) (hL1 : L ≤ 1)
     have hpos : 0 < 1-v := by have : v ≤ 1-L := hv; linarith
     have h₁ := (hasDerivAt_id v).add (((hasDerivAt_id v).pow 2).div_const (2*L^2))
     have h₂ := (((hasDerivAt_const v (1 : ℝ)).sub (hasDerivAt_id v)).log hpos.ne')
-    convert h₁.add h₂ using 1 <;> (try funext w) <;> simp [F, Pi.add_apply] <;> field_simp [hpos.ne', hden.ne'] <;> ring
+    convert h₁.add h₂ using 1 <;> (try funext w) <;> simp [F, Pi.add_apply]
+    field_simp [hpos.ne', hden.ne']
+    ring
   have hdiff (v : ℝ) (hv : v ≤ 1-L) :
       0 ≤ (1/L^2 - 1/(1-v)) := by
     have hv' : L ≤ 1-v := by linarith

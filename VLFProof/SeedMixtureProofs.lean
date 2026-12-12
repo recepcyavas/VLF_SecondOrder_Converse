@@ -32,6 +32,7 @@ abbrev SeedHistory (Y : Type) (M : ℕ) := Σ n : ℕ, Fin M × Hist Y n
   if first d a.1 u a.2.2 then
     fbLaw (uniformPMF (Fin M)) W (fun n m y => d.enc n (u,m) y) a.1 a.2 else 0
 
+omit [Fintype Y] in
 private theorem fbLaw_seed_factor (W : X → Y → ℝ) (d : Scheme X Y M S) (u : Fin S)
     (n : ℕ) (m : Fin M) (y : Hist Y n) :
     fbLaw (prior d) W d.enc n ((u,m),y) =
@@ -44,21 +45,23 @@ private theorem fbLaw_seed_factor (W : X → Y → ℝ) (d : Scheme X Y M S) (u 
         W (d.enc n (u,m) (Fin.init y)) (y (Fin.last n)))
     rw [ih,mul_assoc]
 
-theorem mass_seedAtom (W : X → Y → ℝ) (d : Scheme X Y M S) (u : Fin S)
+theorem mass_seedAtom {X Y : Type} [Fintype Y] {M S : ℕ}
+    (W : X → Y → ℝ) (d : Scheme X Y M S) (u : Fin S)
     (a : SeedHistory Y M) : mass W d (seedAtom u a) = d.seed u * fixedSeedMass W d u a := by
   rcases a with ⟨n,m,y⟩
   unfold mass fixedSeedMass seedAtom seedAt
   rw [fbLaw_seed_factor]
   split <;> simp
 
-theorem fixedSeedMass_reseed (W : X → Y → ℝ) (d : Scheme X Y M S) (f : Fin K → Fin S)
+theorem fixedSeedMass_reseed {X Y : Type} [Fintype Y] {M S K : ℕ}
+    (W : X → Y → ℝ) (d : Scheme X Y M S) (f : Fin K → Fin S)
     (q : Fin K → ℝ) (u : Fin K) (a : SeedHistory Y M) :
     fixedSeedMass W (reseed d f q) u a = fixedSeedMass W d (f u) a := by
   rfl
 
 theorem fixedSeedMass_nonneg {W : X → Y → ℝ} (hw : IsChannel W) {d : Scheme X Y M S}
     (hM : 0 < M) (u : Fin S) (a : SeedHistory Y M) : 0 ≤ fixedSeedMass W d u a := by
-  letI : Nonempty (Fin M) := ⟨⟨0,hM⟩⟩
+  let : Nonempty (Fin M) := ⟨⟨0,hM⟩⟩
   unfold fixedSeedMass
   split
   · exact (fbLaw_isPMF uniformPMF_isPMF hw a.1).nonneg _
@@ -68,10 +71,10 @@ theorem fixedSeedMass_nonneg {W : X → Y → ℝ} (hw : IsChannel W) {d : Schem
 theorem mass_summable_le_one {W : X → Y → ℝ} (hw : dmc W)
     {d : Scheme X Y M S} (hM : 0 < M) (hq : IsPMF d.seed) :
     Summable (mass W d) ∧ ∑' a, mass W d a ≤ 1 := by
-  letI : MeasurableSpace Y := ⊤
-  letI : MeasurableSingletonClass Y := ⟨fun _ => trivial⟩
+  let : MeasurableSpace Y := ⊤
+  let : MeasurableSingletonClass Y := ⟨fun _ => trivial⟩
   obtain ⟨μ,hμ⟩ := pathExistence_proof W inferInstance hw M S d hM hq
-  letI := hμ.1
+  let := hμ.1
   have hs : (∑' a, μ (terminalFiber d a)) ≤ 1 := by
     rw [← measure_iUnion (terminalFiber_disjoint d) (terminalFiber_measurable d)]
     exact prob_le_one
@@ -110,7 +113,7 @@ theorem fixedSeedMass_summable_le_one {W : X → Y → ℝ} (hw : dmc W)
   exact (tsum_congr h).symm.trans_le hle
 
 /-- Seed atoms expose the finite convex combination behind the terminal statistics. -/
-theorem seed_tsum {f : Atom Y M S → ℝ} (hf : Summable f) :
+theorem seed_tsum {Y : Type} [Fintype Y] {M S : ℕ} {f : Atom Y M S → ℝ} (hf : Summable f) :
     ∑' a, f a = ∑ u, ∑' a, f (seedAtom u a) := by
   rw [← seedAtomEquiv.tsum_eq]
   have hh : Summable (fun a => f (seedAtomEquiv a)) := seedAtomEquiv.summable_iff.mpr hf
@@ -135,7 +138,8 @@ theorem positive_seed_terminalMass_eq_one {W : X → Y → ℝ} (hw : dmc W)
   exact (sub_eq_zero.mp ((mul_eq_zero.mp hu0).resolve_left hu.ne')).symm
 
 
-theorem seed_tsum_nonneg_of_sections {f : Atom Y M S → ℝ} (hn : ∀ a, 0 ≤ f a)
+theorem seed_tsum_nonneg_of_sections {Y : Type} [Fintype Y] {M S : ℕ}
+    {f : Atom Y M S → ℝ} (hn : ∀ a, 0 ≤ f a)
     (hs : ∀ u, Summable (fun a => f (seedAtom u a))) : Summable f := by
   apply seedAtomEquiv.summable_iff.mp
   exact (summable_prod_of_nonneg (fun a => hn (seedAtomEquiv a))).mpr

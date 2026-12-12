@@ -45,10 +45,9 @@ theorem tuning_proof : tuning := by
     by linarith, hd, ?_, ?_, hg⟩
   · rw [residual, hga, hr]
     field_simp
-    <;> ring
+    ring
   · rw [gammaOne, exp_neg, exp_add, exp_log hm₀, exp_log hs₀]
     field_simp
-    <;> ring
 /-- The last step from the explicit feasible witness to the operational lower bound. -/
 theorem uniformAchievability_of_witness {X Y : Type} [Fintype X] [Fintype Y]
     [Nonempty X] [Nonempty Y] (W : X → Y → ℝ)

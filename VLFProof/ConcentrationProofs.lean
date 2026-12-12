@@ -98,7 +98,7 @@ theorem terminalConcentration_proof (W : X → Y → ℝ) (hsib : sibsonInput W)
   have hb : B*N = capacity W*N + bCh W p ^ 2*N/(4*width M) := by
     unfold B s
     field_simp
-    <;> ring
+    ring
   rw [hb] at hlow
   apply (le_div_iff₀ (mul_pos kappa_pos hD)).mpr
   have hnonneg := binEntropy_nonneg hd.2.1.1 hd.2.1.2

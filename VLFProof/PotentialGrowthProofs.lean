@@ -65,7 +65,7 @@ theorem posterior_complement_ge_power {W : X → Y → ℝ} (hw : mainChannel W)
 
 theorem potential_uniform {M : ℕ} (hM : 2 ≤ M) :
     potential (uniformPMF (Fin M)) = initialL M := by
-  letI : Nonempty (Fin M) := ⟨⟨0,by omega⟩⟩
+  let : Nonempty (Fin M) := ⟨⟨0,by omega⟩⟩
   have hm : (M : ℝ) ≠ 0 := by positivity
   unfold potential initialL
   have hs := (uniformPMF_isPMF (α := Fin M)).sum_eq_one
@@ -113,8 +113,8 @@ theorem stopped_potential_identity {W : X → Y → ℝ} (hw : mainChannel W) (h
     {d : Code X Y M} (hM : 2 ≤ M) (hd : regular W d) :
     integrable W d (fun a => potential (terminal W d a)) ∧
       terminalL W d - initialL M = accumulated W d gap := by
-  letI : MeasurableSpace Y := ⊤
-  letI : MeasurableSingletonClass Y := ⟨fun _ => trivial⟩
+  let : MeasurableSpace Y := ⊤
+  let : MeasurableSingletonClass Y := ⟨fun _ => trivial⟩
   have hc1 := capacity_lt_cOne hw.1 hw.2.1 hw.2.2
   obtain ⟨hLam,hLam1,hint⟩ := (supportFacts_proof W hw.1).2 hw.2.2
   have hchange (n : ℕ) (u : Fin 3) (y : Hist Y n) :

@@ -75,13 +75,14 @@ theorem otherWeights_isPMF {p : Fin M → ℝ} (hp : interior p) (m : Fin M) :
       have hh := Finset.sum_erase_add (Finset.univ : Finset (Fin M)) p (Finset.mem_univ m)
       rw [hp.1.sum_eq_one] at hh
       linarith
-    rw [← Finset.sum_erase_add _ _ (Finset.mem_univ m), if_pos rfl, add_zero]
+    rw [← Finset.sum_erase_add _ _ (Finset.mem_univ m), ite_eq_left rfl, add_zero]
     have he : (∑ j ∈ Finset.univ.erase m, if j = m then 0 else p j / (1-p m)) =
         ∑ j ∈ Finset.univ.erase m, p j / (1-p m) :=
       Finset.sum_congr rfl fun j hj => ite_eq_right (Finset.ne_of_mem_erase hj)
     rw [he,← Finset.sum_div,hsum,div_self hn.ne']
 
-theorem other_eq_outDist (p : Fin M → ℝ) (P : Fin M → Y → ℝ) (m : Fin M) :
+theorem other_eq_outDist {Y : Type} [Fintype Y] {M : ℕ}
+    (p : Fin M → ℝ) (P : Fin M → Y → ℝ) (m : Fin M) :
     other p P m = outDist (otherWeights p m) P := by
   funext y
   unfold other outDist otherWeights
@@ -91,7 +92,7 @@ theorem other_eq_outDist (p : Fin M → ℝ) (P : Fin M → Y → ℝ) (m : Fin 
       (Finset.mem_univ m)
     unfold S
     linarith
-  rw [hsplit,← Finset.sum_erase_add _ _ (Finset.mem_univ m), if_pos rfl,zero_mul,add_zero]
+  rw [hsplit,← Finset.sum_erase_add _ _ (Finset.mem_univ m), ite_eq_left rfl,zero_mul,add_zero]
   rw [Finset.sum_div]
   refine Finset.sum_congr rfl fun j hj => ?_
   rw [ite_eq_right (Finset.ne_of_mem_erase hj)]

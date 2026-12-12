@@ -27,7 +27,7 @@ theorem atomLaw_prob {W : X → Y → ℝ} (hw : IsChannel W) {d : Code X Y M}
   constructor
   unfold atomLaw
   rw [Measure.sum_apply _ MeasurableSet.univ]
-  simp only [Measure.smul_apply, Measure.dirac_apply_of_mem (Set.mem_univ _), smul_eq_mul, mul_one]
+  simp only [smul_apply, Measure.dirac_apply_of_mem (Set.mem_univ _), smul_eq_mul, mul_one]
   rw [← ENNReal.ofReal_tsum_of_nonneg (mass_nonneg hw hd) hd.2.2.1.summable,
     hd.2.2.1.tsum_eq, ENNReal.ofReal_one]
 
@@ -54,7 +54,7 @@ theorem atomLaw_integral {W : X → Y → ℝ} (hw : IsChannel W) {d : Code X Y 
 theorem atomLaw_integrable_bounded {W : X → Y → ℝ} (hw : IsChannel W) {d : Code X Y M}
     (hd : regular W d) {f : Atom Y M 3 → ℝ} (K : ℝ) (hf : ∀ a, |f a| ≤ K) :
     Integrable f (atomLaw W d) := by
-  letI := atomLaw_prob hw hd
+  let := atomLaw_prob hw hd
   exact Integrable.of_bound (measurable_of_countable f).aestronglyMeasurable K
     (ae_of_all _ fun a => by simpa [Real.norm_eq_abs] using hf a)
 
@@ -62,7 +62,7 @@ theorem atomLaw_integrable_bounded {W : X → Y → ℝ} (hw : IsChannel W) {d :
 theorem terminalFano_proof {W : X → Y → ℝ} (hw : IsChannel W) {d : Code X Y M}
     (hd : regular W d) :
     terminalH W d ≤ binEntropy (error W d) + error W d * width M := by
-  letI := atomLaw_prob hw hd
+  let := atomLaw_prob hw hd
   let e := fun a : Atom Y M 3 => 1 - terminal W d a (estimate d a)
   have hp (a : Atom Y M 3) : IsPMF (terminal W d a) :=
     rho_isPMF hw hd a.1 (seedAt a) a.2.2
@@ -99,10 +99,10 @@ variable [Fintype X]
 
 theorem stoppedShannon_proof (W : X → Y → ℝ) : stoppedShannon W := by
   intro hw M d hd
-  letI : Nonempty (Fin M) := ⟨⟨0,hd.1⟩⟩
-  letI : MeasurableSpace Y := ⊤
-  letI : MeasurableSingletonClass Y := ⟨fun _ => trivial⟩
-  haveI : Nonempty X := hw.1
+  let : Nonempty (Fin M) := ⟨⟨0,hd.1⟩⟩
+  let : MeasurableSpace Y := ⊤
+  let : MeasurableSingletonClass Y := ⟨fun _ => trivial⟩
+  have : Nonempty X := hw.1
   have hm (p : Fin M → ℝ) (hp : IsPMF p) (x : Fin M → X) :
       |mutualInfoOf p (W ∘ x)| ≤ capacity W := by
     obtain ⟨_,_,h0,hc⟩ := oneStepShannon_proof W hw M p x hp
@@ -172,7 +172,7 @@ theorem deficit_nonneg {W : X → Y → ℝ} (hw : dmc W) {d : Code X Y M}
 theorem deficitIdentity_proof (W : X → Y → ℝ) : deficitIdentity W := by
   intro hw M d N e hd hM he
   have hC : 0 ≤ capacity W := by
-    letI := hw.1
+    let := hw.1
     exact capacity_nonneg hw.2.2
   have hreg := hd.2.2.1
   have ⟨_,hmreg,_,hme,hmp,hmle,_⟩ := mapOptimality_proof W hw M d hreg

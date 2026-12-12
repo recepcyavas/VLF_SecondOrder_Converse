@@ -136,7 +136,7 @@ theorem renyi_extremal_power {M : ℕ} (hM : 3 ≤ M) {p : Fin M → ℝ} (hp : 
     change log ((M : ℝ)-1) * (1 - (1 + 2 / width M)) = -2
     change width M * (1 - (1 + 2 / width M)) = -2
     field_simp [(width_pos hM).ne']
-    <;> ring
+    ring
   have hkc : (k : ℝ) * ((k : ℝ)⁻¹)^α = exp (-2) := by
     rw [← rpow_neg_eq_inv_rpow]
     calc

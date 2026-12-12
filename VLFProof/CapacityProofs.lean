@@ -57,7 +57,7 @@ theorem rowOutput_le_one_sub_mul_cOne {p : X → ℝ} (hp : IsPMF p) {W : X → 
 
 theorem capacity_lt_cOne {W : X → Y → ℝ} (hw : dmc W) (hc : 0 < capacity W)
     (hfin : finiteCOne W) : capacity W < cOne W := by
-  letI := hw.1
+  let := hw.1
   obtain ⟨p,hp,hC⟩ := exists_capacity_eq hw.2.2
   have hsome : ∃ x, 0 < p x := by
     by_contra! hr
@@ -112,7 +112,7 @@ theorem lambdaMin_pos_le_one {W : X → Y → ℝ} (hw : dmc W) (hfin : finiteCO
   rw [hr]
   exact div_pos hx hy
 
-theorem observation_absCont_of_sameSupport {W : X → Y → ℝ}
+theorem observation_absCont_of_sameSupport {X Y : Type} [Fintype X] [Fintype Y] {W : X → Y → ℝ}
     (hs : sameSupport W) {M S : ℕ} (d : Scheme X Y M S) :
     ∀ n (u : Fin S) (y : Hist Y n) (m m' : Fin M),
       observation W d n m (u,y) = 0 → observation W d n m' (u,y) = 0 := by

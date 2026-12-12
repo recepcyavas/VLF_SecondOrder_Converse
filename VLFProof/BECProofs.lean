@@ -45,7 +45,7 @@ theorem minimumLength_of_stoppedCount (hz : devassyZeroInput) (hmix : guessMixtu
     have herror : (1-transmit M e) * (1 - 1/(M : ℝ)) = e := by
       unfold transmit
       field_simp
-      <;> ring
+      ring
     obtain ⟨c,hc,hce,hct⟩ := hmix M hM δ hδ z hzreg hzero _ hq
     rw [herror] at hce
     have hlower : ∀ d : Code Bool Erased M, regular (bec δ) d → error (bec δ) d ≤ e →

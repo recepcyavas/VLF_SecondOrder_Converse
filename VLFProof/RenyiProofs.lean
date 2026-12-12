@@ -65,7 +65,7 @@ theorem renyi_bounds {M : ℕ} {p : Fin M → ℝ} (hp : IsPMF p) {α : ℝ} (h�
   exact (div_le_iff_of_neg (by linarith : 1-α < 0)).mpr (by simpa [mul_comm] using hlog)
 
 theorem sibson_root_sum_pos {W : X → Y → ℝ} (hw : IsChannel W) {p : X → ℝ}
-    (hp : IsPMF p) {α : ℝ} (hα : 0 < α) : 0 < ∑ y, sibsonRoot W α p y := by
+    (hp : IsPMF p) {α : ℝ} (_hα : 0 < α) : 0 < ∑ y, sibsonRoot W α p y := by
   obtain ⟨x,hx⟩ := exists_pos_of_isPMF hp
   obtain ⟨y,hy⟩ := exists_pos_of_isPMF (hw x)
   have h : 0 < ∑ z, p z * (W z y)^α :=
@@ -79,7 +79,7 @@ theorem sibson_root_sum_pos {W : X → Y → ℝ} (hw : IsChannel W) {p : X → 
 
 theorem sibsonMaximum_proof (W : X → Y → ℝ) : sibsonMaximum W := by
   intro hw α hα
-  letI := hw.1
+  let := hw.1
   let P := {p : X → ℝ | IsPMF p}
   have hα' : 0 < α := by linarith
   have hcont : ContinuousOn (sibson W α) P := by
@@ -105,8 +105,8 @@ theorem sibsonMaximum_proof (W : X → Y → ℝ) : sibsonMaximum W := by
 /-- The stopped Rényi bound is obtained by summing the one-use bound in Appendix B. -/
 theorem stoppedRenyi_of_oneStep (W : X → Y → ℝ) (hstep : oneStepRenyi W) : stoppedRenyi W := by
   intro hw M d hd α hα
-  letI : MeasurableSpace Y := ⊤
-  letI : MeasurableSingletonClass Y := ⟨fun _ => trivial⟩
+  let : MeasurableSpace Y := ⊤
+  let : MeasurableSingletonClass Y := ⟨fun _ => trivial⟩
   have hM : 0 ≤ log (M : ℝ) := log_nonneg (by exact_mod_cast hd.1)
   have hf (p : Fin M → ℝ) (hp : IsPMF p) : |renyi α p| ≤ log (M : ℝ) := by
     rw [abs_of_nonneg (renyi_bounds hp hα).1]
@@ -154,7 +154,7 @@ theorem tilt_isPMF {M : ℕ} {p : Fin M → ℝ} (hp : IsPMF p) (α : ℝ) :
   rw [← Finset.sum_div,div_self h.ne']
 
 /-- The sum in the Sibson kernel is obtained by grouping the tilted message law by input. -/
-theorem tilted_row_sum {M : ℕ} (W : X → Y → ℝ) (x : Fin M → X)
+theorem tilted_row_sum {X Y : Type} [Fintype X] [Fintype Y] {M : ℕ} (W : X → Y → ℝ) (x : Fin M → X)
     {p : Fin M → ℝ} (hp : IsPMF p) (α : ℝ) (y : Y) :
     (∑ i, (p i)^α * (W (x i) y)^α) =
       (∑ i, (p i)^α) * ∑ z, InfoTheory.dist (tilt α p) x z * (W z y)^α := by
@@ -184,7 +184,7 @@ theorem renyi_bayes_power {M : ℕ} {p : Fin M → ℝ} (hp : IsPMF p) {W : X �
 
 /-- The root weights are positive wherever the next-output marginal has positive mass. -/
 theorem sibson_tilt_support {M : ℕ} {p : Fin M → ℝ} (hp : IsPMF p) {W : X → Y → ℝ}
-    (hw : IsChannel W) (x : Fin M → X) {α : ℝ} (hα : 0 < α) (y : Y)
+    (hw : IsChannel W) (x : Fin M → X) {α : ℝ} (_hα : 0 < α) (y : Y)
     (hq : 0 < outDist p (W ∘ x) y) :
     0 < sibsonRoot W α (InfoTheory.dist (tilt α p) x) y := by
   have hpost : IsPMF (posterior p (W ∘ x) y) :=
@@ -218,7 +218,7 @@ theorem renyi_posterior_difference {M : ℕ} {p : Fin M → ℝ} (hp : IsPMF p)
   rw [log_div (mul_pos hA ht).ne' hB.ne', log_mul hA.ne' ht.ne', log_rpow hq,
     log_div (rpow_pos_of_pos ht _).ne' hq.ne', log_rpow ht]
   field_simp [show α ≠ 0 by linarith,show 1-α ≠ 0 by linarith,show α-1 ≠ 0 by linarith]
-  <;> ring
+  ring
 
 
 theorem oneStepRenyi_proof (W : X → Y → ℝ) : oneStepRenyi W := by

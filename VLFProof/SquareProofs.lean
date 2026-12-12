@@ -29,7 +29,7 @@ theorem chiSq_eq_square_div_sub {p q : Y → ℝ} (hp : IsPMF p) (hq : IsPMF q)
     by_cases hy : q y = 0
     · simp [hy,hac y hy]
     · field_simp
-      <;> ring
+      ring
   unfold InfoTheory.chiSq
   simp_rw [h]
   rw [Finset.sum_add_distrib,Finset.sum_sub_distrib,← Finset.mul_sum, hp.sum_eq_one,hq.sum_eq_one]
@@ -63,7 +63,6 @@ theorem square_change_eq_chiSq {W : X → Y → ℝ} (hw : mainChannel W)
     · have hpq : posterior p P y m = p m * P m y / q y := ite_eq_right hy
       rw [hpq]
       field_simp
-      <;> ring
   simp_rw [he,← Finset.mul_sum,chiSq_eq_square_div_sub (hP m) hq (hac m)]
   ring
 
@@ -84,9 +83,9 @@ theorem square_bounds {p : Fin M → ℝ} (hp : IsPMF p) : 0 ≤ square p ∧ sq
 theorem stopped_square_change_le_one {W : X → Y → ℝ} (hw : dmc W) {d : Code X Y M}
     (hd : regular W d) :
     accumulated W d (fun p P => change p P square) ≤ 1 := by
-  letI : MeasurableSpace Y := ⊤
-  letI : MeasurableSingletonClass Y := ⟨fun _ => trivial⟩
-  letI : Nonempty (Fin M) := ⟨⟨0,hd.1⟩⟩
+  let : MeasurableSpace Y := ⊤
+  let : MeasurableSingletonClass Y := ⟨fun _ => trivial⟩
+  let : Nonempty (Fin M) := ⟨⟨0,hd.1⟩⟩
   have hf (p : Fin M → ℝ) (hp : IsPMF p) : |square p| ≤ 1 := by
     rw [abs_of_nonneg (square_bounds hp).1]
     exact (square_bounds hp).2

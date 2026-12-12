@@ -33,7 +33,7 @@ theorem finiteCOne_iff_sameSupport (W : X → Y → ℝ) :
         (Finset.single_le_sum (fun i _ => Finset.sum_nonneg fun j _ =>
           abs_nonneg (relEntropyReal (W i) (W j))) (Finset.mem_univ x)))
 
-theorem bayesStep_proof (W : X → Y → ℝ) : bayesStep W := by
+theorem bayesStep_proof {X Y : Type} [Fintype X] [Fintype Y] (W : X → Y → ℝ) : bayesStep W := by
   intro hw M d hd n u y z
   dsimp only
   intro hpos
@@ -41,7 +41,7 @@ theorem bayesStep_proof (W : X → Y → ℝ) : bayesStep W := by
   let A := outDist p (observation W d n) (u,y)
   let B := outDist p (observation W d (n+1)) (u,Fin.snoc y z)
   change 0 < B at hpos
-  letI : Nonempty (Fin M) := ⟨⟨0,hd.1⟩⟩
+  let : Nonempty (Fin M) := ⟨⟨0,hd.1⟩⟩
   have hp : IsPMF p := uniformPMF_isPMF
   have ho := observation_isChannel hw.2.2 hd.2.1 n
   have hA : 0 < A := by
@@ -55,7 +55,7 @@ theorem bayesStep_proof (W : X → Y → ℝ) : bayesStep W := by
     exact hpos.trans_le hAB
   have hρ : ∀ m, rho W d n u y m = p m * observation W d n m (u,y) / A := by
     intro m
-    exact if_neg hA.ne'
+    exact ite_eq_right hA.ne'
   have hmix : outDist (rho W d n u y) (fun m => W (d.enc n (u,m) y)) z = B / A := by
     unfold B outDist
     simp_rw [hρ, observation_snoc, Finset.sum_div]
@@ -73,7 +73,6 @@ theorem bayesStep_proof (W : X → Y → ℝ) : bayesStep W := by
   change p m * (observation W d n m (u,y) * W (d.enc n (u,m) y) z) / B =
     (p m * observation W d n m (u,y) / A) * W (d.enc n (u,m) y) z / (B / A)
   field_simp
-  <;> ring
 
 theorem oneStepShannon_proof (W : X → Y → ℝ) : oneStepShannon W := by
   intro hw M p x hp

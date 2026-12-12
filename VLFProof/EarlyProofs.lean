@@ -30,7 +30,8 @@ theorem layerCake_proof (W : X → Y → ℝ) : layerCake W := by
   let J := fun (a : Atom Y M 3) (n : ℕ) => if n < τ a then F a else 0
   have hJnonneg : ∀ a n, 0 ≤ J a n := by
     intro a n
-    by_cases hn : n < τ a <;> simp [J,hn,F,flag] <;> split <;> simp [hmass]
+    by_cases hn : n < τ a <;> simp [J,hn,F,flag]
+    split <;> simp [hmass]
   have hrow : ∀ a, HasSum (J a) (G a) := by
     intro a
     have hs : ∀ n ∉ Finset.range (τ a), J a n = 0 := by
@@ -115,7 +116,7 @@ theorem thresholdGap_proof (W : X → Y → ℝ) [Fintype X] : thresholdGap W :=
 theorem correctTime_of_aggregate (W : X → Y → ℝ) [Fintype X]
     (hChange : changeOfMeasure W) (hAggregate : aggregate W) : correctTime W := by
   intro hw hc
-  letI := hw.1
+  let := hw.1
   obtain ⟨p,hp,hcap⟩ := exists_capacity_eq hw.2.2
   have ho : optimal W p := ⟨hp,hcap⟩
   obtain ⟨K,hK,hTail⟩ := hAggregate hw hc p ho

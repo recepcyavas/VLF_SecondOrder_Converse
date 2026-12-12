@@ -37,11 +37,11 @@ theorem row_log_moment_le {W : X → Y → ℝ} (hw : dmc W) {p : X → ℝ} (hp
     (x : X) (s : ℝ) (hs : 0 < s) :
     log (expect (W x) (fun y => exp (s * density W p x y))) / s ≤
       capacity W + s * bCh W p ^ 2 / 8 := by
-  letI : MeasurableSpace Y := ⊤
-  letI : MeasurableSingletonClass Y := ⟨fun _ => trivial⟩
+  let : MeasurableSpace Y := ⊤
+  let : MeasurableSingletonClass Y := ⟨fun _ => trivial⟩
   let ν := finiteLaw (W x) (hw.2.2 x)
   let V := density W p x
-  letI : IsProbabilityMeasure ν := finiteLaw_probability _ _
+  let : IsProbabilityMeasure ν := finiteLaw_probability _ _
   obtain ⟨l,u,hlu,hb,hr⟩ := row_density_interval hw.2.2 p x
   have hae : ∀ᵐ y ∂ν, V y ∈ Set.Icc l u :=
     (finiteLaw_ae_support (hw.2.2 x)).mono hr

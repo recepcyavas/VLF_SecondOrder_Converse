@@ -20,11 +20,11 @@ Install Git and [elan](https://github.com/leanprover/elan). Clone the repository
 git clone https://github.com/recepcyavas/VLF_SecondOrder_Converse.git
 cd VLF_SecondOrder_Converse
 lake exe cache get
-lake build
-lake env lean Verify.lean
+lake --wfail build
+lake env lean -DwarningAsError=true Verify.lean
 ```
 
-Elan reads [lean-toolchain](lean-toolchain). Lake fetches the revisions in [lake-manifest.json](lake-manifest.json) and downloads the mathlib cache. The first local build compiles the proof modules. Later builds reuse the contents of `.lake/`.
+Elan reads [lean-toolchain](lean-toolchain). Lake fetches the revisions in [lake-manifest.json](lake-manifest.json) and downloads the mathlib cache. The first local build compiles the proof modules. Later builds reuse the contents of `.lake/`. The commands above treat warnings as errors during both compilation and the axiom audit.
 
 [Verify.lean](Verify.lean) checks that the root imports every source module, audits transitive axioms and checks a proof at each of the 77 goal types. The audit rejects proof placeholders, additional axioms, and unsafe or partial declarations in the proof project. It also checks the declarations and their source modules in the [statement index](verification/targets.tsv).
 
@@ -78,6 +78,6 @@ The uniform converse uses only the Sibson and EJS inputs. The proof of the erasu
 
 ## Verification
 
-The Windows build checked **1,595 project declarations across 93 modules**. The lean4lean replay reported zero exclusions. Nanoda, con-leche and con-ron accepted the same export with its transitive dependencies.
+The clean Windows build compiled all **93 modules** without warnings. The audit checked **1,594 project declarations**. The lean4lean replay reported zero exclusions. Nanoda, con-leche and con-ron accepted the same export with its transitive dependencies.
 
 [Verification record](verification/RESULTS.md) · [Build and lean4lean replay](verification/current-replay.log) · [Export checks](verification/external.log) · [Linux workflow](.github/workflows/verify.yml)

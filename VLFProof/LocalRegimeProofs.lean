@@ -56,7 +56,7 @@ theorem oneMessage_proof (W : X → Y → ℝ) : oneMessage W := by
     unfold S other t
     change (q y - p m * P m y)/(1-p m) = _
     field_simp [(sub_pos.mpr (hp.2 m).2).ne',hy.ne']
-    <;> ring
+    ring
   have hKL := relativeEntropy_sub_le_ratio_moments (hP m) hq hS hac hL hL1 hRatioS hSdef
   change relEntropyReal (P m) S - relEntropyReal (P m) q ≤
     (t + t^2/(2*L^3))*InfoTheory.chiSq (P m) q
@@ -67,7 +67,6 @@ theorem oneMessage_proof (W : X → Y → ℝ) : oneMessage W := by
   apply hKL.trans
   refine (add_le_add (le_refl (t * InfoTheory.chiSq (P m) q)) (mul_le_mul_of_nonneg_left hs ha)).trans_eq ?_
   field_simp [hL.ne']
-  <;> ring
 
 theorem potential_ge_peak_log {p : Fin M → ℝ} (hp : interior p) :
     (1 - θ p) * log (1 / θ p) ≤ potential p := by
@@ -106,7 +105,7 @@ private theorem low_posterior_information_gap_le {W : X → Y → ℝ} (hw : mai
   have ht' : t ≤ p m/r := div_le_div_of_nonneg_left (hp.1.nonneg m) hr hpmr
   have ht2 : t^2 ≤ (p m/r)^2 := pow_le_pow_left₀ ht ht' 2
   have hp2 : p m ^ 3 ≤ p m ^ 2 := by
-    convert mul_le_of_le_one_right (sq_nonneg (p m)) (hp.1.le_one m) using 1 <;> ring
+    convert mul_le_of_le_one_right (sq_nonneg (p m)) (hp.1.le_one m) using 1; ring
   have hcoef : p m * (t+t^2/(2*L^3)) ≤ penalty W r * p m^2 := by
     calc
       _ ≤ p m * (p m/r+(p m/r)^2/(2*L^3)) :=
@@ -114,13 +113,11 @@ private theorem low_posterior_information_gap_le {W : X → Y → ℝ} (hw : mai
           (div_le_div_of_nonneg_right ht2 (by positivity))) (hp.1.nonneg m)
       _ = (p m)^2/r + (p m)^3/(2*L^3*r^2) := by
         field_simp [hr.ne', hL.ne']
-        <;> ring
       _ ≤ (p m)^2/r + (p m)^2/(2*L^3*r^2) :=
         add_le_add_right (div_le_div_of_nonneg_right hp2 (by positivity)) _
       _ = _ := by
         unfold penalty L
         field_simp [hr.ne', hL.ne']
-        <;> ring
   have hmsg := ((oneMessage_proof W) hw M p x hp m).2.2
   change p m * (relEntropyReal (P m) (other p P m) - relEntropyReal (P m) q) ≤ _
   exact (mul_le_mul_of_nonneg_left hmsg (hp.1.nonneg m)).trans (by

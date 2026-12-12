@@ -201,7 +201,7 @@ theorem exponentialError_of_uniform (W : X → Y → ℝ) (hU : uniformExpansion
   unfold C
   field_simp [hd,show cOne W ≠ 0 from
     (hw.2.1.trans (capacity_lt_cOne hw.1 hw.2.1 hw.2.2)).ne']
-  <;> ring
+  ring
 
 
 theorem moderateDeviations_of_uniform (W : X → Y → ℝ) (hU : uniformExpansion W) :
@@ -337,6 +337,6 @@ theorem moderateDeviations_of_uniform (W : X → Y → ℝ) (hU : uniformExpansi
   rw [hn]
   unfold U k q
   field_simp [hden',hc.ne',hc1.ne']
-  <;> ring
+  ring
 
 end VLF

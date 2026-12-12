@@ -35,7 +35,7 @@ theorem gaussianSum_proof : gaussianSum := by
   simp only [zero_pow (by norm_num : (2:ℕ) ≠ 0),mul_zero,exp_zero,integral_gaussian_Ioi] at ht
   have hh : sqrt (π / b) = sqrt (π/c) * sqrt L := by
     unfold b
-    rw [show π/(c/L) = (π/c)*L by field_simp <;> ring,sqrt_mul (by positivity)]
+    rw [show π/(c/L) = (π/c)*L by field_simp ,sqrt_mul (by positivity)]
   rw [hh] at ht
   refine ⟨hs,ht.trans ?_⟩
   have hh' : 1 ≤ sqrt L := by simpa using sqrt_le_sqrt (show 1 ≤ L from hM)

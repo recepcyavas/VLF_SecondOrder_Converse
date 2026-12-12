@@ -43,7 +43,7 @@ theorem checkedConditional_null {W : X → Y → ℝ} {d : Code X Y M}
     {B : Atom Y M 3 → Prop} (h : prob W d B = 0) (f : Atom Y M 3 → ℝ) :
     checkedConditional W d B f = none := by simp [checkedConditional,h]
 
-theorem checkedConditional_iff {W : X → Y → ℝ} {d : Code X Y M}
+theorem checkedConditional_iff {X Y : Type} [Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : Code X Y M}
     {B : Atom Y M 3 → Prop} {f : Atom Y M 3 → ℝ} {v : ℝ} :
     checkedConditional W d B f = some v ↔
       0 < prob W d B ∧ HasSum (fun a => mass W d a*(f a * flag (B a))) (v * prob W d B) := by
@@ -101,7 +101,7 @@ def conditionalLimit (W : X → Y → ℝ) (s : Family X Y)
     checkedConditional W (s.code j) (B j) (f j) = some v ∧
     0 < scale j ∧ |v/scale j-c| < t
 
-omit [Fintype X] in
+omit [Fintype X] [Fintype Y] in
 private theorem conditionalLimit_of_tendsto {W : X → Y → ℝ} {s : Family X Y}
     {B : ∀ j, Atom Y (s.M j) 3 → Prop} {f : ∀ j, Atom Y (s.M j) 3 → ℝ}
     {scale : ℕ → ℝ} {c : ℝ} (hp : ∀ᶠ j in atTop, 0 < prob W (s.code j) (B j))

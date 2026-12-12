@@ -9,9 +9,10 @@ namespace VLF
 
 variable {X Y : Type} [Fintype Y] {M S : ℕ}
 
-theorem prior_isPMF {d : Scheme X Y M S} (hM : 0 < M) (hseed : IsPMF d.seed) :
+theorem prior_isPMF {X Y : Type} [Fintype Y] {M S : ℕ}
+    {d : Scheme X Y M S} (hM : 0 < M) (hseed : IsPMF d.seed) :
     IsPMF (prior d) := by
-  letI : Nonempty (Fin M) := ⟨⟨0, hM⟩⟩
+  let : Nonempty (Fin M) := ⟨⟨0, hM⟩⟩
   exact hseed.prodDist uniformPMF_isPMF
 
 theorem mass_nonneg {W : X → Y → ℝ} (hW : IsChannel W) {d : Scheme X Y M S}
@@ -28,16 +29,18 @@ theorem observation_isChannel {W : X → Y → ℝ} (hW : IsChannel W)
 
 theorem rho_isPMF {W : X → Y → ℝ} (hW : IsChannel W) {d : Scheme X Y M S}
     (hd : regular W d) (n : ℕ) (u : Fin S) (y : Hist Y n) : IsPMF (rho W d n u y) := by
-  letI : Nonempty (Fin M) := ⟨⟨0, hd.1⟩⟩
+  let : Nonempty (Fin M) := ⟨⟨0, hd.1⟩⟩
   exact posterior_isChannel uniformPMF_isPMF (observation_isChannel hW hd.2.1 n) (u,y)
 
-theorem observation_snoc (W : X → Y → ℝ) (d : Scheme X Y M S) (n : ℕ)
+theorem observation_snoc {X Y : Type} [Fintype Y] {M S : ℕ}
+    (W : X → Y → ℝ) (d : Scheme X Y M S) (n : ℕ)
     (u : Fin S) (m : Fin M) (y : Hist Y n) (z : Y) :
     observation W d (n+1) m (u,Fin.snoc y z) =
       observation W d n m (u,y) * W (d.enc n (u,m) y) z :=
   fbLaw_snoc n u y z
 
-theorem joint_law_factor (W : X → Y → ℝ) (d : Scheme X Y M S) (n : ℕ)
+theorem joint_law_factor {X Y : Type} [Fintype Y] {M S : ℕ}
+    (W : X → Y → ℝ) (d : Scheme X Y M S) (n : ℕ)
     (u : Fin S) (m : Fin M) (y : Hist Y n) :
     fbLaw (prior d) W d.enc n ((u,m),y) =
       uniformPMF (Fin M) m * observation W d n m (u,y) := by
@@ -79,15 +82,16 @@ theorem isLeast_chooseMAP {p : Fin M → ℝ} (fallback : Fin M) :
   let T := Finset.univ.filter (fun j => p j = peak p)
   have hn : T.Nonempty := ⟨m, by simp [T,hpeak]⟩
   change IsLeast _ (if h : T.Nonempty then T.min' h else fallback)
-  rw [dif_pos hn]
+  rw [dite_eq_left hn]
   refine ⟨?_, fun j hj => T.min'_le j (by simpa [T] using hj)⟩
   simpa [T] using T.min'_mem hn
 
-theorem map_regular_and_mean (W : X → Y → ℝ) (d : Scheme X Y M S)
+theorem map_regular_and_mean {X Y : Type} [Fintype Y] {M S : ℕ} (W : X → Y → ℝ) (d : Scheme X Y M S)
     (hd : regular W d) :
     regular W (mapCode W d) ∧ mean W (mapCode W d) = mean W d := ⟨hd,rfl⟩
 
-theorem historyRepresentation_proof [MeasurableSpace Y] : historyRepresentation (Y := Y) := by
+theorem historyRepresentation_proof {Y : Type} [Fintype Y]
+    [MeasurableSpace Y] : historyRepresentation (Y := Y) := by
   intro _ Ω U Yout T hT
   choose B _ hB using fun n => MeasurableSpace.measurableSet_comap.mp (hT n)
   exact ⟨fun n u y => (u,y) ∈ B n, fun w n => by
@@ -107,7 +111,7 @@ theorem terminal_fiber_bayes {W : X → Y → ℝ} (hW : IsChannel W)
   · simp only [ite_eq_left hf, joint_law_factor]
     change p m * obs m (u,y) = posterior p obs (u,y) m * q
     by_cases hq : q = 0
-    · letI : Nonempty (Fin M) := ⟨⟨0,hd.1⟩⟩
+    · let : Nonempty (Fin M) := ⟨⟨0,hd.1⟩⟩
       have hp : IsPMF p := uniformPMF_isPMF
       have hobs := observation_isChannel hW hd.2.1 n
       have hle : p m * obs m (u,y) ≤ q :=
@@ -120,7 +124,7 @@ theorem terminal_fiber_bayes {W : X → Y → ℝ} (hW : IsChannel W)
   · simp [hf]
 
 /-- An immediate decision on the only message is a valid code at any positive budget. -/
-theorem oneMessage_admissible (W : X → Y → ℝ) (x : X) {N e : ℝ}
+theorem oneMessage_admissible {X Y : Type} [Fintype Y] (W : X → Y → ℝ) (x : X) {N e : ℝ}
     (hN : 0 < N) (he : e ∈ Set.Icc (0 : ℝ) 1) : admissible W N 1 e := by
   let d : Code X Y 1 :=
     ⟨fun u => if u = 0 then 1 else 0, fun _ _ _ => x, fun _ _ _ => True, fun _ _ _ => 0⟩

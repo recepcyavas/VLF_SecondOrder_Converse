@@ -19,7 +19,7 @@ theorem likelihood_first_chiSq_moment {P Q : Y → ℝ} (hp : IsPMF P) (hq : IsP
   refine Finset.sum_congr rfl fun y _ => ?_
   ring
 
-theorem likelihood_second_chiSq_moment {P Q : Y → ℝ} (hp : IsPMF P) (hq : IsPMF Q)
+theorem likelihood_second_chiSq_moment {P Q : Y → ℝ} (_hp : IsPMF P) (hq : IsPMF Q)
     (hac : AbsCont P Q) {L : ℝ} (hL : 0 < L) (hRatio : ∀ y, L * P y ≤ Q y) :
     expect P (fun y => (P y / Q y - 1)^2) ≤ InfoTheory.chiSq P Q / L := by
   unfold expect InfoTheory.chiSq

@@ -17,7 +17,7 @@ try {
     $before = Get-FileHash -LiteralPath $files
     lean --version
     "Root object SHA-256 $((Get-FileHash -LiteralPath '.lake/build/lib/lean/VLFProof.olean').Hash)"
-    lean -c .lake/Export.c verification/Export.lean
+    lean -DwarningAsError=true -c .lake/Export.c verification/Export.lean
     if ($LASTEXITCODE -ne 0) { throw 'Export driver compilation failed' }
     & (Join-Path $bin 'leanc.exe') -O2 -o .lake/Export.exe .lake/Export.c -lLeanExport
     if ($LASTEXITCODE -ne 0) { throw 'Export driver linking failed' }

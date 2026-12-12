@@ -73,7 +73,6 @@ theorem growth_proof (W : X → Y → ℝ) : growth W := by
   have hcoef : capacity W/cOne W * κ = capacity W-c := by
     unfold κ c
     field_simp
-    <;> ring
   have ha : c*n-D*log n ≤ exponent W K n e := by
     unfold exponent D
     change (capacity W/cOne W)*scale n e ≤ (capacity W/cOne W)*(κ*n) at hmain
@@ -88,7 +87,7 @@ theorem growth_proof (W : X → Y → ℝ) : growth W := by
     rw [abs_of_nonneg (zero_le_one.trans hlog),abs_of_nonneg hn'.le] at hh
     exact hh
   have hh := mul_le_mul_of_nonneg_left hlin' hD.le
-  have hh' : D*(c/(2*D))*n = c*n/2 := by field_simp <;> ring
+  have hh' : D*(c/(2*D))*n = c*n/2 := by field_simp
   rw [← mul_assoc,hh'] at hh
   exact ⟨ha,(show 0 < c*n-D*log n by
     linarith only [hh,mul_pos hc' hn']).trans_le ha⟩
@@ -134,7 +133,6 @@ theorem uniformWitness_proof (W : X → Y → ℝ) (hY : yavasTanInput W) (hseed
         (1/capacity W-1/cOne W)*log (scale n e) - (K+1) := by
       unfold Γ exponent
       field_simp
-      <;> ring
     rw [hΓ'] at hl
     exact (h : N' ≤ _).trans (by linarith only [hl])
   have he'e : e' < e := lt_of_le_of_lt herr (by linarith only [he.1])
@@ -145,12 +143,12 @@ theorem uniformWitness_proof (W : X → Y → ℝ) (hY : yavasTanInput W) (hseed
   have hc₀ : 1-e₀ = (1-e)/(1-e') := by
     change 1-(e-e')/(1-e') = (1-e)/(1-e')
     field_simp [hden'.ne']
-    <;> ring
+    ring
   have hε : e₀+(1-e₀)*e' = e := by
     rw [hc₀]
     change (e-e')/(1-e') + (1-e)/(1-e')*e' = e
     field_simp [hden'.ne']
-    <;> ring
+    ring
   have hBudget : (1-e₀)*timeBudget n e = n := by
     rw [hc₀]
     change ((1-e)/(1-e'))*((n:ℝ)*(1-e')/(1-e)) = n
@@ -168,7 +166,7 @@ theorem uniformWitness_proof (W : X → Y → ℝ) (hY : yavasTanInput W) (hseed
       capacity W*(n*e')/(1-e) := by
     change (n:ℝ)*capacity W/(1-e)-capacity W*((n:ℝ)*(1-e')/(1-e)) = _
     field_simp [hden.ne']
-    <;> ring
+    ring
   have hCost₀ : 0 ≤ (n:ℝ)*capacity W/(1-e)-capacity W*timeBudget n e := by
     rw [hCost]; positivity
   have hCost₁ : (n:ℝ)*capacity W/(1-e)-capacity W*timeBudget n e ≤
@@ -179,7 +177,7 @@ theorem uniformWitness_proof (W : X → Y → ℝ) (hY : yavasTanInput W) (hseed
         div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hlength hc.le) hden.le
       _ ≤ (capacity W*(1/2))/(1-bar) :=
         div_le_div_of_nonneg_left (by positivity) hb (sub_le_sub_left he.2.1 _)
-      _ = _ := by field_simp [hb.ne'] <;> ring
+      _ = _ := by field_simp [hb.ne']
   have hFinal : lower W n e-loss W K bar < log M := by
     apply lt_of_le_of_lt _ hlogM
     unfold lower center loss

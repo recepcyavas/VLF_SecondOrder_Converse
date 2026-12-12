@@ -10,7 +10,7 @@ namespace VLF.Early
 
 variable {X Y : Type} [Fintype X] [Fintype Y] {M n : ℕ}
 
-theorem infoSum_snoc (W : X → Y → ℝ) (p : X → ℝ)
+theorem infoSum_snoc {X Y : Type} [Fintype X] [Fintype Y] {M n : ℕ} (W : X → Y → ℝ) (p : X → ℝ)
     (d : Code X Y M) (z : Window Y M n) (y : Y) :
     infoSum W p d (n := n+1) (z.1,Fin.snoc z.2 y) =
       infoSum W p d z + density W p (d.enc n z.1 z.2) y := by
@@ -133,7 +133,7 @@ theorem fixedTimeTail_proof (W : X → Y → ℝ) : fixedTimeTail W := by
     congr 1
     unfold s
     field_simp
-    <;> ring
+    ring
   · intro hb z hz
     by_contra! hbad
     let a := f z

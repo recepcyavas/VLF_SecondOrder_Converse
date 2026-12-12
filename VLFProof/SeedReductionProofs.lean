@@ -13,7 +13,8 @@ namespace VLF.Ach
 
 variable {X Y : Type} [Fintype X] [Fintype Y]
 
-theorem reduceSeeds_proof [Nonempty X] [Nonempty Y] (W : X → Y → ℝ) : reduceSeeds W := by
+theorem reduceSeeds_proof {X Y : Type} [Fintype X] [Fintype Y]
+    [Nonempty X] [Nonempty Y] (W : X → Y → ℝ) : reduceSeeds W := by
   intro hw M S d hd
   have hdmc : dmc W := ⟨inferInstance,inferInstance,hw⟩
   let T := Finset.univ.filter fun u : Fin S => 0 < d.seed u
@@ -37,7 +38,7 @@ theorem reduceSeeds_proof [Nonempty X] [Nonempty Y] (W : X → Y → ℝ) : redu
       rw [hz,zero_smul]
     rwa [heq,← performance_eq_seed_sum hw hd] at h
   obtain ⟨ι,hi,z,w,hz,hind,hwpos,hwsum,hcomb⟩ := eq_pos_convex_span_of_mem_convexHull hxy
-  letI : Fintype ι := hi
+  let : Fintype ι := hi
   have hdim : Module.finrank ℝ (ℝ × ℝ) = 2 := by
     rw [Module.finrank_prod,Module.finrank_self]
   have hcard : Fintype.card ι ≤ 3 := by

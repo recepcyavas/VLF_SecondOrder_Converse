@@ -8,7 +8,7 @@ open scoped Classical
 namespace VLF
 variable {X Y : Type} [Fintype X] [Fintype Y]
 
-theorem lambdaMin_mul_row_le {W : X → Y → ℝ} (hw : IsChannel W)
+theorem lambdaMin_mul_row_le {X Y : Type} [Fintype X] [Fintype Y] {W : X → Y → ℝ} (hw : IsChannel W)
     (x z : X) (y : Y) : lambdaMin W * W z y ≤ W x y := by
   by_cases hz : 0 < W z y
   · let A := {l : ℝ | ∃ a b t, 0 < W b t ∧ l = W a t / W b t}
@@ -40,7 +40,8 @@ theorem lambdaMin_mul_mixture_le_mixture {W : X → Y → ℝ} (hw : IsChannel W
     _ ≤ _ := Finset.sum_le_sum fun x _ => mul_le_mul_of_nonneg_left (hrow x) (hp.nonneg x)
 
 
-theorem outDist_comp_action {M : ℕ} (W : X → Y → ℝ) (p : Fin M → ℝ)
+theorem outDist_comp_action {X Y : Type} [Fintype X] [Fintype Y]
+    {M : ℕ} (W : X → Y → ℝ) (p : Fin M → ℝ)
     (x : Fin M → X) (y : Y) :
     outDist p (W ∘ x) y = outDist (InfoTheory.dist p x) W y := by
   exact (sum_dist_mul p x (fun a => W a y)).symm

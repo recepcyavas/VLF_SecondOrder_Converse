@@ -25,7 +25,7 @@ theorem reception_isPMF {δ : ℝ} (hδ : δ ∈ Set.Ico (0:ℝ) 1) : IsPMF (rec
   · cases b
     · exact hδ.1
     · exact sub_nonneg.mpr hδ.2.le
-  · simp [Fintype.sum_bool,reception]
+  · simp [reception]
 
 def maskMeasure (δ : ℝ) (hδ : δ ∈ Set.Ico (0:ℝ) 1) : Measure Mask :=
   Measure.infinitePi fun _ => finiteLaw (reception δ) (reception_isPMF hδ)
@@ -170,7 +170,7 @@ instance messageMeasure_probability (M : ℕ) (hM : 0 < M) :
 
 theorem messageMeasure_singleton {M : ℕ} (hM : 0 < M) (m : Fin M) :
     messageMeasure M hM {m} = ENNReal.ofReal (1 / (M : ℝ)) := by
-  letI : Nonempty (Fin M) := ⟨m⟩
+  let : Nonempty (Fin M) := ⟨m⟩
   rw [messageMeasure,finiteLaw_apply_singleton]
   simp [uniformPMF]
 
@@ -196,14 +196,14 @@ theorem coupled_physical {δ : ℝ} (hδ : δ ∈ Set.Ico (0:ℝ) 1) {d : Scheme
     dsimp only [v]
     simp only [Prod.mk.injEq]
     by_cases h : compatible
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       simp only [Set.mem_prod,Set.mem_singleton_iff]
       constructor
       · rintro ⟨⟨rfl,rfl⟩,he⟩
         exact ⟨rfl,rfl,((generated_history_condition d v b n y).mp he).2⟩
       · rintro ⟨rfl,rfl,hb⟩
         exact ⟨⟨rfl,rfl⟩,(generated_history_condition d v b n y).mpr ⟨h,hb⟩⟩
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       constructor
       · rintro ⟨⟨rfl,rfl⟩,he⟩
         exact (h ((generated_history_condition d v b n y).mp he).1).elim
@@ -216,16 +216,16 @@ theorem coupled_physical {δ : ℝ} (hδ : δ ∈ Set.Ico (0:ℝ) 1) {d : Scheme
   change (μ (if compatible then {m} ×ˢ ({u} ×ˢ B) else ∅)).toReal =
     prior d v * ∏ i : Fin n, bec δ (d.enc i.val v (take i.isLt.le y)) (y i)
   by_cases h : compatible
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     have hrow (i : Fin n) : bec δ (d.enc i.val v (take i.isLt.le y)) (y i) =
         reception δ (y i).isSome := by
       have hi := h i
       cases hY : y i with
-      | none => simp [hY,bec,reception]
+      | none => simp [bec,reception]
       | some x =>
         rw [hY] at hi
         have hx : x = d.enc i.val v (take i.isLt.le y) := by simpa using hi
-        simp [hY,bec,reception,hx]
+        simp [bec,reception,hx]
     simp_rw [hrow]
     unfold μ environmentMeasure
     rw [Measure.prod_prod,Measure.prod_prod,ENNReal.toReal_mul,ENNReal.toReal_mul,
@@ -234,11 +234,11 @@ theorem coupled_physical {δ : ℝ} (hδ : δ ∈ Set.Ico (0:ℝ) 1) {d : Scheme
     change (1/(M:ℝ))*(d.seed u*(maskMeasure δ hδ).real B) = _
     rw [maskMeasure_prefix hδ (fun i => (y i).isSome)]
     simp [prior,v,prodDist,uniformPMF]
-    <;> ring
-  · rw [if_neg h,measure_empty,ENNReal.toReal_zero]
+    ring
+  · rw [ite_eq_right h,measure_empty,ENNReal.toReal_zero]
     have h' : ¬ ∀ i : Fin n, y i =
         if (y i).isSome then some (d.enc i.val v (take i.isLt.le y)) else none := h
-    push_neg at h'
+    push Not at h'
     obtain ⟨i,hi⟩ := h'
     have hz : bec δ (d.enc i.val v (take i.isLt.le y)) (y i) = 0 := by
       cases hY : y i with
@@ -246,7 +246,7 @@ theorem coupled_physical {δ : ℝ} (hδ : δ ∈ Set.Ico (0:ℝ) 1) {d : Scheme
       | some x =>
         rw [hY] at hi
         have hne : x ≠ d.enc i.val v (take i.isLt.le y) := by simpa using hi
-        simp [hY,bec,Ne.symm hne]
+        simp [bec,Ne.symm hne]
     rw [Finset.prod_eq_zero (Finset.mem_univ i) hz,mul_zero]
 
 end VLF.BEC

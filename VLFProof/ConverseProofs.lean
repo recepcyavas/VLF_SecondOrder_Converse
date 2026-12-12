@@ -91,7 +91,7 @@ theorem operationalMaximum_of_stoppedShannon (W : X → Y → ℝ)
     have hm : (0 : ℝ) < M := by exact_mod_cast hd.1
     have hlo : 0 ≤ log (M : ℝ) := log_nonneg (by exact_mod_cast hd.1)
     have hc : 0 ≤ capacity W := by
-      letI := hw.1
+      let := hw.1
       exact capacity_nonneg hw.2.2
     have hf := (hShannon hw M d hd).2.2.2
     have hf' : (1-e) * log (M : ℝ) ≤ capacity W * N + log 2 :=

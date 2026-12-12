@@ -21,7 +21,7 @@ private def reassociate : TerminalHistory Y × Fin M ≃ Atom Y M 3 where
   left_inv := by rintro ⟨⟨n,u,y⟩,m⟩; rfl
   right_inv := by rintro ⟨n,⟨u,m⟩,y⟩; rfl
 
-private theorem padded_history_injective (m : Fin M) :
+private theorem padded_history_injective {Y : Type} [Fintype Y] {M : ℕ} (m : Fin M) :
     Function.Injective (fun h : TerminalHistory Y => padded (atomOf h m)) := by
   rintro ⟨n,u,y⟩ ⟨k,v,z⟩ h
   have hu : u = v := congrArg Prod.fst h
@@ -66,8 +66,8 @@ private theorem measurable_on_history {A : Type} [MeasurableSpace A]
       f (atomOf t m) = f (atomOf t m')) :
     @Measurable _ _ (observed Y M 3) _ f := by
   classical
-  letI : MeasurableSpace (Option Y) := ⊤
-  letI : MeasurableSingletonClass (Option Y) := ⟨fun _ => trivial⟩
+  let : MeasurableSpace (Option Y) := ⊤
+  let : MeasurableSingletonClass (Option Y) := ⟨fun _ => trivial⟩
   intro B _
   apply MeasurableSpace.measurableSet_comap.mpr
   let D := padded '' (f ⁻¹' B)

@@ -14,7 +14,7 @@ private theorem total_closed {s : ℕ} (hs : 0 < s) :
   unfold total ell
   rw [pow_succ]
   field_simp [hs']
-  <;> ring
+  ring
 
 private theorem two_pow_linear (t : ℕ) :
     t+2 ≤ 2^(t+1) ∧ (0 < t → t+2 < 2^(t+1)) := by
@@ -128,9 +128,8 @@ theorem pathIncrement_proof : pathIncrement := by
   have hstep : total (s+1)/(s : ℝ)-total s/((s : ℝ)-1) =
       ((2 : ℝ)^(b+1)-((b : ℝ)+2))/((s : ℝ)*((s : ℝ)-1)) := by
     rw [hnext,total_closed hs']
-    change _ = ((2 : ℝ)^(b+1)-((b : ℝ)+2))/_
     field_simp [hpos.ne',hd.ne']
-    <;> ring
+    ring
   refine ⟨hstep,?_⟩
   rw [hstep]
   apply div_pos _ (mul_pos hpos hd)

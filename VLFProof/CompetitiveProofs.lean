@@ -14,7 +14,8 @@ variable {X Y : Type} [Fintype X] [Fintype Y]
 theorem log_nat_tendsto_atTop : Tendsto (fun n : ℕ => log (n:ℝ)) atTop atTop :=
   tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
 
-theorem scale_eventually_linear_bound (W : X → Y → ℝ) {η : ℝ} (hη : η < cOne W) :
+theorem scale_eventually_linear_bound {X Y : Type} [Fintype X] [Fintype Y]
+    (W : X → Y → ℝ) {η : ℝ} (hη : η < cOne W) :
     ∀ᶠ n : ℕ in atTop, ∀ bar e, inRange W bar η n e →
       scale n e ≤ (cOne W - η) * (n : ℝ) := by
   have hc : 0 < cOne W-η := sub_pos.mpr hη
@@ -24,7 +25,7 @@ theorem scale_eventually_linear_bound (W : X → Y → ℝ) {η : ℝ} (hη : η
   intro bar e he
   exact max_le (by
     have hn0 : (0:ℝ) ≤ n := Nat.cast_nonneg n
-    simp only [Function.comp_apply,id_eq,Real.norm_eq_abs,abs_of_nonneg hn0] at hn
+    simp only [id_eq,Real.norm_eq_abs,abs_of_nonneg hn0] at hn
     exact (le_abs_self _).trans hn) he.2.2
 
 theorem competitiveScale_proof (W : X → Y → ℝ) : competitiveScale W := by

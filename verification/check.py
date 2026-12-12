@@ -12,6 +12,8 @@ root = Path(__file__).resolve().parents[1]
 records = root / "verification"
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 expected = {"goal": 77, "source": 4, "bundle": 3, "proof": 181}
+
+
 def require(condition, message):
     if not condition:
         raise SystemExit(message)
@@ -72,6 +74,7 @@ def evidence(modules):
     results = read(records / "result-audit.log")
     alignment = read(records / "alignment.log")
     for log in [replay, external, results, alignment, read(records / "statements.txt")]:
+        require("warning:" not in log.lower() and "⚠" not in log, "Unexpected warning in a success log")
         require("error:" not in log and "sorryAx" not in log and "declaration uses 'sorry'" not in log,
                 "Errors or proof placeholders in a success log")
     built = re.findall(r"\] Built (VLFProof(?:\.\w+)*) \(", replay)
@@ -142,7 +145,7 @@ def main():
     modules = inventory()
     evidence(modules)
     if args.live:
-        run = subprocess.run(["lake", "env", "lean", "Inspect.lean"], cwd=root, check=True,
+        run = subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", "Inspect.lean"], cwd=root, check=True,
                              stdout=subprocess.PIPE, encoding="utf8")
         require(run.stdout == read(records / "statements.txt"), "Fresh statement listing differs")
         print("The current compiled statement listing matches the saved listing.")

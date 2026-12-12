@@ -11,7 +11,8 @@ namespace VLF.Early
 
 variable {X Y : Type} [Fintype X] [Fintype Y] {M n : ℕ}
 
-theorem doneAs_eq_of_doneAs {d : Code X Y M} {u : Fin 3} {y : Hist Y n} {m j : Fin M}
+theorem doneAs_eq_of_doneAs {X Y : Type} [Fintype X] [Fintype Y] {M n : ℕ}
+    {d : Code X Y M} {u : Fin 3} {y : Hist Y n} {m j : Fin M}
     (hm : doneAs d u y m) (hj : doneAs d u y j) : m = j := by
   obtain ⟨k,hk,hstop,hdec⟩ := hm
   obtain ⟨l,hl,hstop',hdec'⟩ := hj
@@ -31,14 +32,15 @@ theorem hit_iff_truncatedDecoder {d : Code X Y M} (hM : 0 < M) (z : Window Y M n
   · intro hz
     have hh : ∃ m, doneAs d z.1.1 z.2 m := ⟨z.1.2,hz⟩
     refine ⟨hh,?_⟩
-    rw [truncatedDecoder,dif_pos hh]
+    rw [truncatedDecoder,dite_eq_left hh]
     exact doneAs_eq_of_doneAs (Classical.choose_spec hh) hz
   · rintro ⟨h,he⟩
-    rw [truncatedDecoder,dif_pos h] at he
+    rw [truncatedDecoder,dite_eq_left h] at he
     change doneAs d z.1.1 z.2 z.1.2
     rw [← he]
     exact Classical.choose_spec h
 
+omit [Fintype X] [Fintype Y] in
 private theorem physicalAt_prod (W : X → Y → ℝ) (d : Code X Y M) (z : Window Y M n) :
     physicalAt W d n z = prior d z.1 * ∏ i, W (inputAt d z i) (z.2 i) := by
   rcases z with ⟨m,y⟩
@@ -61,7 +63,7 @@ theorem likelihood_factor {W : X → Y → ℝ} (hw : IsChannel W) {p : X → �
   exact congrArg (prior d z.1 * ·) (Finset.prod_congr rfl fun i _ => h i)
 
 theorem log_likelihood_of_positive {W : X → Y → ℝ} (hw : IsChannel W) {p : X → ℝ}
-    (hp : optimal W p) {d : Code X Y M} (hd : regular W d) (z : Window Y M n)
+    (hp : optimal W p) {d : Code X Y M} (_hd : regular W d) (z : Window Y M n)
     (hz : 0 < physicalAt W d n z) :
     0 < likelihood W p d z ∧ log (likelihood W p d z) = infoSum W p d z := by
   have rowpos (i : Fin n) : 0 < W (inputAt d z i) (z.2 i) := by
@@ -81,13 +83,14 @@ theorem log_likelihood_of_positive {W : X → Y → ℝ} (hw : IsChannel W) {p :
   rw [Real.log_prod (fun i _ => (div_pos (rowpos i) (qpos i)).ne')]
   rfl
 
-theorem earlySuccess_eq_physicalAt {W : X → Y → ℝ} (hw : dmc W)
+theorem earlySuccess_eq_physicalAt {X Y : Type} [Fintype X] [Fintype Y] {M : ℕ}
+    {W : X → Y → ℝ} (hw : dmc W)
     {d : Code X Y M} (hd : regular W d) (n : ℕ) :
     earlySuccess W d n = eventProb (physicalAt W d n) (hit d) := by
-  letI : MeasurableSpace Y := ⊤
-  letI : MeasurableSingletonClass Y := ⟨fun _ => trivial⟩
+  let : MeasurableSpace Y := ⊤
+  let : MeasurableSingletonClass Y := ⟨fun _ => trivial⟩
   obtain ⟨μ,hμ⟩ := pathExistence_proof W inferInstance hw M 3 d hd.1 hd.2.1
-  letI := hμ.1
+  let := hμ.1
   have hstop := (hasSum_mass_iff_ae_stops hμ).mp hd.2.2.1
   let f := fun w : Path Y M 3 => flag (hit d (cylinder n w))
   have hh (a : Atom Y M 3) (w : Path Y M 3) (ha : w ∈ terminalFiber d a) :
@@ -193,10 +196,10 @@ theorem lawComparison_proof (W : X → Y → ℝ) : lawComparison W := by
     refine Finset.sum_le_sum fun z _ => ?_
     by_cases hz : B z
     · have hh := hz.1
-      simp only [if_pos hz,if_pos hh]
+      simp only [ite_eq_left hz,ite_eq_left hh]
       rw [hL z,mul_comm (Q z)]
       exact mul_le_mul_of_nonneg_right hz.2.le (hQ.nonneg z)
-    · rw [if_neg hz]
+    · rw [ite_eq_right hz]
       split
       · exact mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (exp_pos _).le) (hQ.nonneg z)
       · simp

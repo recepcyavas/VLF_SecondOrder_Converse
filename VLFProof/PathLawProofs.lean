@@ -25,7 +25,7 @@ instance finiteLaw_probability {A : Type} [Fintype A] [MeasurableSpace A]
 theorem finiteLaw_apply_singleton {A : Type} [Fintype A] [MeasurableSpace A]
     [MeasurableSingletonClass A] {p : A → ℝ} (hp : IsPMF p) (a : A) :
     finiteLaw p hp {a} = ENNReal.ofReal (p a) := by
-  simp [finiteLaw, PMF.toMeasure_apply_singleton, measurableSet_singleton]
+  simp [finiteLaw]
 
 theorem finiteLaw_map {A B : Type} [Fintype A] [Fintype B] [MeasurableSpace A]
     [MeasurableSpace B] [MeasurableSingletonClass A] [MeasurableSingletonClass B]
@@ -66,6 +66,7 @@ private instance (n : ℕ) : BorelSpace (Coord Z Y n) := by
 
 private def gather (x : ∀ n, Coord Z Y n) : Z × (ℕ → Y) := (x 0,fun i => x (i+1))
 
+omit [Fintype Z] [Fintype Y] [MeasurableSingletonClass Z] [MeasurableSingletonClass Y] in
 private theorem gather_measurable : Measurable (gather (Z := Z) (Y := Y)) :=
   (measurable_pi_apply 0).prodMk (Measurable.of_eval fun i => measurable_pi_apply (i+1))
 
@@ -78,9 +79,11 @@ private def joinPrefix (n : ℕ) (z : Z × Hist Y n) :
   | ⟨0,_⟩ => z.1
   | ⟨k+1,h⟩ => z.2 ⟨k,Finset.mem_Iic.mp h⟩
 
+omit [Fintype Z] [Fintype Y] [MeasurableSpace Z] [MeasurableSpace Y] [MeasurableSingletonClass Z] [MeasurableSingletonClass Y] in
 private theorem prefix_roundtrip (n : ℕ) (z : Z × Hist Y n) :
     splitPrefix n (joinPrefix n z) = z := rfl
 
+omit [Fintype Z] [Fintype Y] [MeasurableSpace Z] [MeasurableSpace Y] [MeasurableSingletonClass Z] [MeasurableSingletonClass Y] in
 private theorem prefix_compatible {a b : ℕ} (hab : a ≤ b) :
     frestrictLe₂ hab ∘ joinPrefix (Z := Z) (Y := Y) b =
       joinPrefix a ∘ (fun z : Z × Hist Y b => (z.1,take hab z.2)) := by
@@ -94,13 +97,13 @@ variable {X Y : Type} [Fintype Y] [MeasurableSpace Y]
 
 theorem pathExistence_proof (W : X → Y → ℝ) : pathExistence W := by
   intro hms hw M S d hM hseed
-  letI : MeasurableSingletonClass Y := hms
+  let : MeasurableSingletonClass Y := hms
   let Z := Fin S × Fin M
   let μ (n : ℕ) := finiteLaw (fbLaw (prior d) W d.enc n)
     (fbLaw_isPMF (prior_isPMF hM hseed) hw.2.2 n)
   let P (n : ℕ) := (μ n).map (joinPrefix (Z := Z) (Y := Y) n)
-  haveI (n : ℕ) : IsProbabilityMeasure (μ n) := finiteLaw_probability _ _
-  haveI (n : ℕ) : IsProbabilityMeasure (P n) :=
+  have (n : ℕ) : IsProbabilityMeasure (μ n) := finiteLaw_probability _ _
+  have (n : ℕ) : IsProbabilityMeasure (P n) :=
     (Measure.isProbabilityMeasure_map_iff (measurable_of_countable _).aemeasurable).2 inferInstance
   have hprojective : IsProjectiveMeasureFamily (inducedFamily P) := by
     apply isProjectiveMeasureFamily_inducedFamily
@@ -114,7 +117,7 @@ theorem pathExistence_proof (W : X → Y → ℝ) : pathExistence W := by
     congr 1
     exact dist_fbLaw_prefix hw.2.2 a b hab
   let Q := projectiveLimit (inducedFamily P) hprojective
-  haveI : IsProbabilityMeasure Q := isProbabilityMeasure_projectiveLimit hprojective
+  have : IsProbabilityMeasure Q := isProbabilityMeasure_projectiveLimit hprojective
   let ν := Q.map (gather (Z := Z) (Y := Y))
   refine ⟨ν, (Measure.isProbabilityMeasure_map_iff gather_measurable.aemeasurable).2 inferInstance, ?_⟩
   intro n z
@@ -146,7 +149,7 @@ theorem physical_prefix_map {M S : ℕ} [MeasurableSingletonClass Y] {W : X → 
     (hM : 0 < M) (hseed : IsPMF d.seed) (hμ : physical W d μ) (n : ℕ) :
     μ.map (cylinder n) = finiteLaw (fbLaw (prior d) W d.enc n)
       (fbLaw_isPMF (prior_isPMF hM hseed) hw n) := by
-  letI := hμ.1
+  let := hμ.1
   apply Measure.ext_of_singleton
   intro a
   rw [Measure.map_apply (cylinder_measurable n) (measurableSet_singleton _), finiteLaw_apply_singleton]
@@ -165,7 +168,7 @@ theorem physical_prefix_integral {M S : ℕ} [MeasurableSingletonClass Y] {W : X
     (hM : 0 < M) (hseed : IsPMF d.seed) (hμ : physical W d μ) (n : ℕ)
     (f : (Fin S × Fin M) × Hist Y n → ℝ) :
     (∫ w, f (cylinder n w) ∂μ) = ∑ a, fbLaw (prior d) W d.enc n a * f a := by
-  letI := hμ.1
+  let := hμ.1
   rw [← integral_map (cylinder_measurable n).aemeasurable
     (measurable_of_countable f).aestronglyMeasurable,
     physical_prefix_map hw hM hseed hμ]
@@ -186,13 +189,12 @@ theorem finiteLaw_ae_support {A : Type} [Fintype A] [MeasurableSpace A]
     [MeasurableSingletonClass A] {p : A → ℝ} (hp : IsPMF p) :
     ∀ᵐ a ∂finiteLaw p hp, 0 < p a := by
   rw [ae_iff]
-  change finiteLaw p hp {a | ¬ 0 < p a} = 0
   unfold finiteLaw
   rw [PMF.toMeasure_apply_fintype]
   refine Finset.sum_eq_zero fun a _ => ?_
   by_cases ha : 0 < p a
-  · simp [Set.indicator,ha]
+  · simp [Set.indicator]
   · have hz : p a = 0 := le_antisymm (le_of_not_gt ha) (hp.nonneg a)
-    simp [Set.indicator,ha,hz]
+    simp [Set.indicator,hz]
 
 end VLF

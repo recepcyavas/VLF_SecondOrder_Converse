@@ -52,7 +52,7 @@ theorem secondOrder_fano_ratio {W : X → Y → ℝ} {e : ℝ} {s : Family X Y}
   change c + binEntropy e/l j - (1-e)*(R j/l j) = fanoDeficit W (s.N j) (s.M j) e/l j
   unfold fanoDeficit R c
   field_simp [hj.ne',(sub_pos.mpr h.1.2.2.1.2).ne']
-  <;> ring
+  ring
 
 theorem saturation_proof (W : X → Y → ℝ) (hEJS : ejsInput Y) (hsib : sibsonInput W) :
     saturation W := by
@@ -181,7 +181,6 @@ theorem saturation_proof (W : X → Y → ℝ) (hEJS : ejsInput Y) (hsib : sibso
     have hEq : C1*(A/C) = 1-e := by
       unfold A
       field_simp [hc.ne',hc1.ne']
-      <;> ring
     rw [hEq] at hUpper
     apply tendsto_of_tendsto_of_tendsto_of_le_of_le' hLower hUpper
     · filter_upwards [hReg,hLBound,hl] with j hr hL hl'

@@ -11,7 +11,7 @@ variable {Y : Type} [Fintype Y]
 
 /-- Compare two denominators in relative entropy using a uniform lower bound on their ratio. -/
 theorem relativeEntropy_sub_le_ratio_moments {P Q S : Y → ℝ}
-    (hp : IsPMF P) (hq : IsPMF Q) (hS : IsPMF S)
+    (hp : IsPMF P) (hq : IsPMF Q) (_hS : IsPMF S)
     (hac : AbsCont P Q) {L a : ℝ} (hL : 0 < L) (hL1 : L ≤ 1)
     (hRatio : ∀ y, L * Q y ≤ S y)
     (hSdef : ∀ y, 0 < Q y → S y = Q y * (1-a*(P y/Q y-1))) :

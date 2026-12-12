@@ -56,7 +56,7 @@ private theorem negative_log_tangent {z e : ℝ} (hz : 0 < z) (hz' : z ≤ 1)
   simp only [one_div,log_inv]
   have heq : (1-z)*(z/e-1)+(1-1/e)*(z-e) = -(z-e)^2/e := by
     field_simp
-    <;> ring
+    ring
   have hh' : (1-z)*(log z-log e) ≤ (1-z)*(z/e-1) := by
     linarith only [h]
   apply sub_nonneg.mp
@@ -72,7 +72,7 @@ theorem reliabilityPotential_proof (W : X → Y → ℝ) (hEJS : ejsInput Y) :
   intro hw M d N e hM hd he he'
   have hM2 : 2 ≤ M := by omega
   have hreg := hd.2.2.1
-  letI := atomLaw_prob hw.1.2.2 hreg
+  let := atomLaw_prob hw.1.2.2 hreg
   let Z := risk W d
   let c := log e+1-1/e
   have hc : c ≤ 0 := by
@@ -104,7 +104,7 @@ theorem reliabilityPotential_proof (W : X → Y → ℝ) (hEJS : ejsInput Y) :
   have h₁ := integral_add (integrable_const (μ := atomLaw W d) ((1-e)*log (1/e)))
     ((hZint.sub (integrable_const e)).const_mul c)
   have h₂ := integral_sub hZint (integrable_const e)
-  simp only [Pi.add_apply,Pi.sub_apply] at h₁ h₂
+  simp only [Pi.sub_apply] at h₁ h₂
   rw [h₁,integral_const_mul c (fun a => Z a-e),h₂,integral_const,integral_const,
     probReal_univ,one_smul,one_smul,hLmean] at hmono
   exact (le_add_of_nonneg_right (mul_nonneg_of_nonpos_of_nonpos hc
@@ -115,7 +115,7 @@ theorem terminalPotential_of_scalar {W : X → Y → ℝ} (hw : mainChannel W)
     {e : ℝ} (he : avg W d (risk W d) ≤ e) (hv : polarMoment W d < (1-e)/4) :
     (1-e-2*polarMoment W d)*log ((1-e-2*polarMoment W d)/(2*polarMoment W d)) -
       exp (-1) ≤ terminalL W d := by
-  letI := atomLaw_prob hw.1.2.2 hd
+  let := atomLaw_prob hw.1.2.2 hd
   let Z := risk W d
   let A := fun a => potential (terminal W d a)
   have hZ (a : Atom Y M 3) := risk_mem_Ioo_of_finiteCOne hw.1 hw.2.2 hM hd a

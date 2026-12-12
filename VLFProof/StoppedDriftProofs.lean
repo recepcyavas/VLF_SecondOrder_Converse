@@ -22,7 +22,8 @@ variable {X Y : Type} [Fintype X] [Fintype Y] {M S : ℕ}
     (y : Hist Y n) : Fin M → Y → ℝ :=
   fun m => W (d.enc n (u,m) y)
 
-theorem historyMass_eq_sum (W : X → Y → ℝ) (d : Scheme X Y M S)
+theorem historyMass_eq_sum {X Y : Type} [Fintype X] [Fintype Y] {M S : ℕ}
+    (W : X → Y → ℝ) (d : Scheme X Y M S)
     (n : ℕ) (u : Fin S) (y : Hist Y n) :
     historyMass W d n u y = ∑ m, fbLaw (prior d) W d.enc n ((u,m),y) := by
   unfold historyMass outDist
@@ -57,9 +58,10 @@ theorem historyMass_snoc {W : X → Y → ℝ} (hw : IsChannel W) {d : Scheme X 
     rw [hr, ← mul_assoc, mul_div_cancel₀ _ h]
     rfl
 
-theorem initial_rho {W : X → Y → ℝ} {d : Scheme X Y M S} (hM : 0 < M)
+theorem initial_rho {X Y : Type} [Fintype X] [Fintype Y] {M S : ℕ}
+    {W : X → Y → ℝ} {d : Scheme X Y M S} (hM : 0 < M)
     (u : Fin S) (y : Hist Y 0) : rho W d 0 u y = uniformPMF (Fin M) := by
-  letI : Nonempty (Fin M) := ⟨⟨0,hM⟩⟩
+  let : Nonempty (Fin M) := ⟨⟨0,hM⟩⟩
   have hs : ∑ j : Fin M, uniformPMF (Fin M) j = 1 := uniformPMF_isPMF.sum_eq_one
   have hq : outDist (uniformPMF (Fin M)) (observation W d 0) (u,y) = d.seed u := by
     simp only [outDist, observation, fbLaw, ← Finset.sum_mul, hs, one_mul]
@@ -100,7 +102,8 @@ theorem average_next_posterior {W : X → Y → ℝ} (hw : dmc W) {d : Code X Y 
 def aliveAt (d : Scheme X Y M S) (n : ℕ) (u : Fin S) (y : Hist Y n) : Prop :=
   ∀ k : ℕ, ∀ hk : k ≤ n, ¬ d.halt k u (take hk y)
 
-theorem aliveAt_iff_lt_timeIndex {d : Scheme X Y M S} {w : Path Y M S} (hs : stops d w)
+theorem aliveAt_iff_lt_timeIndex {X Y : Type} [Fintype X] [Fintype Y] {M S : ℕ}
+    {d : Scheme X Y M S} {w : Path Y M S} (hs : stops d w)
     (n : ℕ) : aliveAt d n w.1.1 (cylinder n w).2 ↔ n < timeIndex d w := by
   obtain ⟨k,hk⟩ := hs
   rw [timeIndex_eq_of_reaches hk]
@@ -165,7 +168,7 @@ theorem path_step (hw : dmc W) (hd : regular W d) {μ : Measure (Path Y M 3)}
     (hμ : physical W d μ) (n : ℕ) (f : (Fin M → ℝ) → ℝ) :
     (∫ w, pathAlive d n w * (f (pathRho W d (n+1) w) - f (pathRho W d n w)) ∂μ) =
       ∫ w, pathAlive d n w * change (pathRho W d n w) (pathRows W d n w) f ∂μ := by
-  letI := hμ.1
+  let := hμ.1
   let A := fun u y => flag (aliveAt d n u y)
   let G := fun q : (Fin 3 × Fin M) × Hist Y (n+1) =>
     A q.1.1 (Fin.init q.2) * f (rho W d (n+1) q.1.1 q.2)
@@ -191,8 +194,7 @@ private theorem sum_clipped_increments (v : ℕ → ℝ) (T k : ℕ) :
   | succ k ih =>
     rw [Finset.sum_range_succ,ih]
     by_cases hk : k < T
-    · have hks : k+1 ≤ T := hk
-      simp [flag,hk,min_eq_left hk.le,min_eq_left hks]
+    · simp [flag,hk,min_eq_left hk.le]
     · have htk : T ≤ k := le_of_not_gt hk
       simp [flag,hk,min_eq_right htk,min_eq_right (htk.trans (Nat.le_succ k))]
 
@@ -203,8 +205,7 @@ private theorem sum_clipped_values (v : ℕ → ℝ) (T k : ℕ) :
   | succ k ih =>
     rw [Finset.sum_range_succ,ih]
     by_cases hk : k < T
-    · have hks : k+1 ≤ T := hk
-      simp [flag,hk,min_eq_left hk.le,min_eq_left hks,Finset.sum_range_succ]
+    · simp [flag,hk,min_eq_left hk.le,Finset.sum_range_succ]
     · have htk : T ≤ k := le_of_not_gt hk
       simp [flag,hk,min_eq_right htk,min_eq_right (htk.trans (Nat.le_succ k))]
 
@@ -217,7 +218,7 @@ theorem stopped_posterior_drift_of_growth (hw : dmc W) (hd : regular W d)
     avg W d (fun a => f (terminal W d a)) - f (uniformPMF (Fin M)) =
       accumulated W d (fun p P => change p P f) := by
   obtain ⟨μ,hμ⟩ := pathExistence_proof W inferInstance hw M 3 d hd.1 hd.2.1
-  letI := hμ.1
+  let := hμ.1
   obtain ⟨_,hreg,_⟩ := finiteTerminalLaw_proof W inferInstance hw M 3 d hd.1 hd.2.1 μ hμ
   obtain ⟨hstop,hint⟩ := hreg.mp hd
   let T := timeIndex d
@@ -390,7 +391,8 @@ theorem stopped_posterior_drift (hw : dmc W) (hd : regular W d)
 end MeasurablePaths
 
 /-- A uniform bound on an action statistic controls the stopped sum by the time moment. -/
-theorem integrable_stopped_of_bound (hw : IsChannel W) (hd : regular W d)
+theorem integrable_stopped_of_bound {X Y : Type} [Fintype X] [Fintype Y] {M : ℕ}
+    {W : X → Y → ℝ} {d : Code X Y M} (hw : IsChannel W) (hd : regular W d)
     {g : (Fin M → ℝ) → (Fin M → Y → ℝ) → ℝ} {K : ℝ}
     (hg : ∀ p : Fin M → ℝ, IsPMF p → ∀ x : Fin M → X, |g p (W ∘ x)| ≤ K) :
     integrable W d (stopped W d g) := by
@@ -422,7 +424,8 @@ theorem accumulated_le_mul_mean (hw : IsChannel W) (hd : regular W d)
   · exact hd.2.2.2.mul_left K
 
 
-theorem accumulated_le_mul_mean_of_le (hw : IsChannel W) (hd : regular W d)
+theorem accumulated_le_mul_mean_of_le {X Y : Type} [Fintype X] [Fintype Y] {M : ℕ}
+    {W : X → Y → ℝ} {d : Code X Y M} (hw : IsChannel W) (hd : regular W d)
     {g : (Fin M → ℝ) → (Fin M → Y → ℝ) → ℝ} {K : ℝ}
     (hint : integrable W d (stopped W d g))
     (hg : ∀ p : Fin M → ℝ, IsPMF p → ∀ x : Fin M → X, g p (W ∘ x) ≤ K) :

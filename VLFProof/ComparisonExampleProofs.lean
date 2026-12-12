@@ -40,7 +40,6 @@ theorem comparisonExample_proof : comparisonExample := by
     refine ⟨fun j => ?_,?_⟩
     · by_cases h : j=i <;> simp [p,h,hc.le]
     · rw [show (∑ j, p j) = (1/2:ℝ)+A*c from hsum id]
-      change (1/2:ℝ)+A*c=1
       rw [hAc]
       norm_num
   have hp : peak p = 1/2 := by
@@ -66,10 +65,10 @@ theorem comparisonExample_proof : comparisonExample := by
       entropy p - renyi (1+t) p = log (cosh (t*w/2))/t := by
     have hPowHalf : (1/2:ℝ)^(1+t) = (1/2)*exp (-t*b) := by
       rw [rpow_add (by norm_num : 0 < (1/2:ℝ)),rpow_one,rpow_def_of_pos (by norm_num : 0 < (1/2:ℝ)),hb]
-      ring
+      ring_nf
     have hPowRest : c^(1+t) = c*exp (-t*(b+w)) := by
       rw [rpow_add hc,rpow_one,rpow_def_of_pos hc,hd]
-      ring
+      ring_nf
     have hsum' : (∑ j, (p j)^(1+t)) = exp (-t*(b+w/2))*cosh (t*w/2) := by
       rw [hsum (fun x => x^(1+t)),hPowHalf,hPowRest,← mul_assoc,hAc,cosh_eq,← mul_div_assoc,
         mul_add (exp (-t*(b+w/2))),← exp_add,← exp_add]
@@ -78,7 +77,7 @@ theorem comparisonExample_proof : comparisonExample := by
     rw [hEntropy,renyi,hsum',log_mul (exp_pos _).ne' (cosh_pos _).ne',log_exp]
     rw [show 1-(1+t) = -t by ring]
     field_simp [ht.ne']
-    <;> ring
+    ring
   change IsPMF p ∧ θ p = 1/2 ∧ entropy p-renyi (1+s) p = _ ∧ entropy p-renyi (orderM M) p = _
   refine ⟨hPMF,by rw [θ,hp]; norm_num,hGap s hs,?_⟩
   have hw : 0 < w := by

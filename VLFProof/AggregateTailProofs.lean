@@ -38,7 +38,7 @@ private theorem tail_zero_time (W : X → Y → ℝ) (p : X → ℝ) {M : ℕ} (
 
 private theorem tail_at_reverse_index {W : X → Y → ℝ} (hw : dmc W) (hc : 0 < capacity W)
     {p : X → ℝ} (hp : optimal W p) {M : ℕ} (d : Code X Y M) (hd : regular W d)
-    (hM : 1 ≤ M) (hL : 0 < log M) (hξ : 0 < slack M) (hξ' : slack M < log M)
+    (_hM : 1 ≤ M) (hL : 0 < log M) (hξ : 0 < slack M) (hξ' : slack M < log M)
     {n j : ℕ} (hIndex : n+1+j = cutoff W M) (hJ : 2*slack M/capacity W ≤ j)
     {B : ℝ} (hB : 0 < B) (hB' : bCh W p ≤ B) :
     tail W p d n (slack M) ≤
@@ -98,7 +98,7 @@ private theorem tail_at_reverse_index {W : X → Y → ℝ} (hw : dmc W) (hc : 0
     have h₁ : (capacity W^3/(2*B^2)*(j:ℝ)^2)*((n:ℝ)*bCh W p^2) =
         (capacity W^2*(j:ℝ)^2/(2*B^2))*((n:ℝ)*bCh W p^2*capacity W) := by ring
     have h₂ : 2*(capacity W*(j:ℝ)/2)^2*log M =
-        (capacity W^2*(j:ℝ)^2/(2*B^2))*(B^2*log M) := by field_simp <;> ring
+        (capacity W^2*(j:ℝ)^2/(2*B^2))*(B^2*log M) := by field_simp
     rwa [h₁,h₂]
 
 theorem aggregate_of_gaussian (W : X → Y → ℝ) (hG : gaussianSum) : aggregate W := by
@@ -125,14 +125,14 @@ theorem aggregate_of_gaussian (W : X → Y → ℝ) (hG : gaussianSum) : aggrega
   have hrs : 1 ≤ sqrt L := by simpa using sqrt_le_sqrt hM.le
   have hsqrt : ξ ≤ sqrt L := by
     change ‖log L‖ ≤ ((1:ℝ)/2)*‖L^((1:ℝ)/2)‖ at hsl
-    simp only [Real.norm_eq_abs,abs_of_nonneg hLogL.le,
+    simp only [Real.norm_eq_abs,
       abs_of_nonneg (rpow_nonneg hL.le _)] at hsl
     change 2*log L ≤ sqrt L
     rw [sqrt_eq_rpow]
     linarith only [(le_abs_self (log L)).trans hsl]
   have hξ' : ξ < L := by
     change ‖log L‖ ≤ ((1:ℝ)/4)*‖L‖ at hsl'
-    simp only [id_eq,Real.norm_eq_abs,abs_of_nonneg hLogL.le,abs_of_nonneg hL.le] at hsl'
+    simp only [Real.norm_eq_abs,abs_of_nonneg hL.le] at hsl'
     change 2*log L < L
     linarith only [(le_abs_self (log L)).trans hsl',hL]
   have hcut : (cutoff W M : ℝ) ≤ L/capacity W :=

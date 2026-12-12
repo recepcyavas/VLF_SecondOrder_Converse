@@ -27,7 +27,7 @@ theorem initialL_le_log_two {M : ℕ} (hM : 2 ≤ M) : initialL M ≤ log 2 := b
 
 theorem cost_nonneg_of_channel {W : X → Y → ℝ} (hw : dmc W) (hc : 0 < capacity W)
     {r : ℝ} (hr : r ∈ Set.Icc (0:ℝ) 1) : 0 ≤ cost X r := by
-  letI := hw.1
+  let := hw.1
   have hpos := hc.trans_le (capacity_le_log_card_input hw.2.2)
   have hi : 2 ≤ Fintype.card X := by
     by_contra! h

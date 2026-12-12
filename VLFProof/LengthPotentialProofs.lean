@@ -82,7 +82,7 @@ private theorem scalar_log_length_estimate {b K : ℝ} (hb : 0 < b) (hK : 0 < K)
 theorem lengthPotential_proof (W : X → Y → ℝ) (hEJS : ejsInput Y) (hsib : sibsonInput W) :
     lengthPotential W := by
   intro hw bar hbar c D hc hD
-  letI := hw.1.1
+  let := hw.1.1
   obtain ⟨p,hp,hcap⟩ := exists_capacity_eq hw.1.2.2
   let b := 1-bar
   have hb : 0 < b := sub_pos.mpr hbar.2
