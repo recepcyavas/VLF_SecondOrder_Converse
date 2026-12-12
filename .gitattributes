@@ -1,0 +1,2 @@
+# Preserve the exact bytes of the checked Lean files and verification receipts.
+* -text

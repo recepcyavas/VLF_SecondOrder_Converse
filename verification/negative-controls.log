@@ -1,0 +1,7 @@
+(52) rejected at line 110 by a type mismatch
+(25) rejected at line 125 by a type mismatch
+(34), (36) rejected at line 135 by a type mismatch
+(49) rejected at line 144 by a type mismatch
+(110) rejected at line 167 by a type mismatch
+(112) rejected at line 177 by a type mismatch
+All six changed targets were rejected at the expected proof applications.

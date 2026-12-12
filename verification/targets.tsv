@@ -1,0 +1,266 @@
+kind	locator	file	declaration
+goal	Def. 1	VLFProof/Observation.lean	VLF.historyRepresentation
+goal	Def. 1	VLFProof/Observation.lean	VLF.pathExistence
+goal	Def. 1	VLFProof/ExtendedStoppingProofs.lean	VLF.terminalLaw
+goal	(12)-(13), (21)	VLFProof/Main.lean	VLF.strictCapacityGap
+goal	(12)-(13), (21)	VLFProof/Main.lean	VLF.operationalMaximum
+goal	Theorem 1 (22)-(26)	VLFProof/Main.lean	VLF.uniformAchievability
+goal	Theorem 1 (22)-(26)	VLFProof/Main.lean	VLF.uniformConverse
+goal	Theorem 1 (22)-(26)	VLFProof/Main.lean	VLF.uniformExpansion
+goal	Theorem 1 (22)-(26)	VLFProof/Main.lean	VLF.fundamentalExpansion
+goal	Theorem 1 (22)-(26)	VLFProof/Main.lean	VLF.sequenceExpansion
+goal	Corollary 1 (27)-(29)	VLFProof/Main.lean	VLF.fixedError
+goal	Corollary 1 (27)-(29)	VLFProof/Main.lean	VLF.polynomialError
+goal	Corollary 1 (27)-(29)	VLFProof/Main.lean	VLF.exponentialError
+goal	Corollary 1 (27)-(29)	VLFProof/Main.lean	VLF.threeRegimes
+goal	(30)-(31)	VLFProof/Main.lean	VLF.moderateDeviations
+goal	Section I-A	VLFProof/Main.lean	VLF.stopFeedbackUpper
+goal	Theorem 2 (32)-(49)	VLFProof/Structure.lean	VLF.firstOrderStructure
+goal	Theorem 2 (32)-(49)	VLFProof/Structure.lean	VLF.secondOrderStructure
+goal	Theorem 2 (32)-(49)	VLFProof/Structure.lean	VLF.optimalCodeStructure
+goal	Theorem 3 (50)-(52)	VLFProof/BEC.lean	VLF.BEC.minimumLength
+goal	Theorem 3 (50)-(52)	VLFProof/BEC.lean	VLF.BEC.fixedErrorExpansion
+goal	Lemma 1 (53)-(65)	VLFProof/Observation.lean	VLF.paddedPosterior
+goal	Lemma 1 (53)-(65)	VLFProof/Observation.lean	VLF.mapOptimality
+goal	(66)-(72)	VLFProof/Drift.lean	VLF.bayesStep
+goal	(66)-(72)	VLFProof/Drift.lean	VLF.oneStepShannon
+goal	(77)-(80), Lemma 2	VLFProof/Support.lean	VLF.sibsonMaximum
+goal	(77)-(80), Lemma 2	VLFProof/Support.lean	VLF.stoppedRenyi
+goal	(77)-(80), Lemma 2	VLFProof/Support.lean	VLF.sibsonExcess
+goal	(86), Appendix C	VLFProof/Drift.lean	VLF.comparisonExample
+goal	(86), Appendix C	VLFProof/Drift.lean	VLF.endpointPenalty
+goal	Lemma 3 (87)	VLFProof/Support.lean	VLF.pointwiseRenyi
+goal	(89)-(97)	VLFProof/Drift.lean	VLF.stoppedShannon
+goal	(89)-(97)	VLFProof/Drift.lean	VLF.deficitIdentity
+goal	Lemma 4 (89), Lemma 5 (102)	VLFProof/Support.lean	VLF.terminalConcentration
+goal	Lemma 4 (89), Lemma 5 (102)	VLFProof/Support.lean	VLF.scalarBound
+goal	(103)-(137)	VLFProof/Drift.lean	VLF.supportFacts
+goal	(103)-(137)	VLFProof/Drift.lean	VLF.oneStepDrifts
+goal	(103)-(137)	VLFProof/Drift.lean	VLF.oneMessage
+goal	(103)-(137)	VLFProof/Drift.lean	VLF.stoppedDrifts
+goal	Lemma 6 (112)	VLFProof/Support.lean	VLF.driftComparison
+goal	Section VI (138)-(155)	VLFProof/Converse.lean	VLF.competitiveScale
+goal	Section VI (138)-(155)	VLFProof/Converse.lean	VLF.lengthPotential
+goal	Section VI (138)-(155)	VLFProof/Converse.lean	VLF.reliabilityPotential
+goal	Section VI (138)-(155)	VLFProof/Converse.lean	VLF.thresholdLimits
+goal	Section VI (138)-(155)	VLFProof/Converse.lean	VLF.uniformDeficit
+goal	Lemma 7 (156)	VLFProof/Support.lean	VLF.correctTime
+goal	Section VII (157)-(184)	VLFProof/Converse.lean	VLF.branchMeans
+goal	Section VII (157)-(184)	VLFProof/Converse.lean	VLF.saturation
+goal	Section VIII (185)-(195)	VLFProof/BEC.lean	VLF.BEC.uniformPrefixLength
+goal	Section VIII (185)-(195)	VLFProof/BEC.lean	VLF.BEC.pathIncrement
+goal	Section VIII (185)-(195)	VLFProof/BEC.lean	VLF.BEC.pathwiseLength
+goal	Section VIII (185)-(195)	VLFProof/BEC.lean	VLF.BEC.counterfactualPrefix
+goal	Section VIII (185)-(195)	VLFProof/BEC.lean	VLF.BEC.stoppedCount
+goal	Section VIII (185)-(195)	VLFProof/BEC.lean	VLF.BEC.guessMixture
+goal	Appendix A (196)-(223)	VLFProof/Achievability.lean	VLF.Ach.designFacts
+goal	Appendix A (196)-(223)	VLFProof/Achievability.lean	VLF.Ach.reduceSeeds
+goal	Appendix A (196)-(223)	VLFProof/Achievability.lean	VLF.Ach.tuning
+goal	Appendix A (196)-(223)	VLFProof/Achievability.lean	VLF.Ach.durationEstimate
+goal	Appendix A (196)-(223)	VLFProof/Achievability.lean	VLF.Ach.growth
+goal	Appendix A (196)-(223)	VLFProof/Achievability.lean	VLF.Ach.rounding
+goal	Appendix A (196)-(223)	VLFProof/Achievability.lean	VLF.Ach.uniformWitness
+goal	Appendix B (224)-(238)	VLFProof/Drift.lean	VLF.oneStepRenyi
+goal	Appendix B (224)-(238)	VLFProof/Drift.lean	VLF.rowRenyi
+goal	Appendix E (259)-(278)	VLFProof/Early.lean	VLF.Early.martingaleSteps
+goal	Appendix E (259)-(278)	VLFProof/Early.lean	VLF.Early.fixedTimeTail
+goal	Appendix E (259)-(278)	VLFProof/Early.lean	VLF.Early.lawComparison
+goal	Appendix E (259)-(278)	VLFProof/Early.lean	VLF.Early.changeOfMeasure
+goal	Appendix E (259)-(278)	VLFProof/Early.lean	VLF.Early.thresholdGap
+goal	Appendix E (259)-(278)	VLFProof/Early.lean	VLF.Early.gaussianSum
+goal	Appendix E (259)-(278)	VLFProof/Early.lean	VLF.Early.aggregate
+goal	Appendix E (259)-(278)	VLFProof/Early.lean	VLF.Early.layerCake
+source	Yavas-Tan Th. 1	VLFProof/Achievability.lean	VLF.Ach.yavasTanInput
+source	Sibson Th. 2.2 and Cor. 2.3	VLFProof/Drift.lean	VLF.sibsonInput
+source	Naghshvar et al. Lemma 2	VLFProof/Drift.lean	VLF.ejsInput
+source	Devassy et al. (13), error 0	VLFProof/BEC.lean	VLF.BEC.devassyZeroInput
+bundle	Paper-level bundles	VLFProof.lean	VLF.mainStatements
+bundle	Paper-level bundles	VLFProof.lean	VLF.lemmaStatements
+goal	Def. 1	VLFProof/Observation.lean	VLF.finiteTerminalLaw
+goal	(27), real budgets	VLFProof/RealBudgetProofs.lean	VLF.realFixedError
+goal	Section I-A, real budgets	VLFProof/RealBudgetProofs.lean	VLF.realStopFeedbackUpper
+goal	(1), operational recovery	VLFProof/AllIndexRegimeProofs.lean	VLF.Operational.burnashevAll
+goal	(30)-(31), operational recovery	VLFProof/AllIndexRegimeProofs.lean	VLF.Operational.moderateAll
+goal	Section IV-C, Devassy et al.	VLFProof/BECComparisonProofs.lean	VLF.BEC.devassyComparison
+bundle	Consolidated paper results	VLFProof.lean	VLF.paperStatements
+proof	Def. 1, (14)-(20)	VLFProof/CodeEquivalenceProofs.lean	VLF.DefinitionOne.sourceLaw_iff_physical
+proof	Def. 1, (14)-(20)	VLFProof/CodeEquivalenceProofs.lean	VLF.DefinitionOne.choose_halts
+proof	Def. 1, (14)-(20)	VLFProof/CodeEquivalenceProofs.lean	VLF.DefinitionOne.stopping_of_reaches
+proof	Def. 1, (14)-(20)	VLFProof/CodeEquivalenceProofs.lean	VLF.DefinitionOne.ae_stop
+proof	Def. 1, (14)-(20)	VLFProof/CodeEquivalenceProofs.lean	VLF.DefinitionOne.transfer
+proof	Def. 1, (14)-(20)	VLFProof/CodeEquivalenceProofs.lean	VLF.DefinitionOne.terminal_probability
+proof	Def. 1, (14)-(20)	VLFProof/CodeEquivalenceProofs.lean	VLF.DefinitionOne.regular_iff_integrable
+proof	Def. 1, (14)-(20)	VLFProof/CodeEquivalenceProofs.lean	VLF.DefinitionOne.event_probability
+proof	Def. 1, (14)-(20)	VLFProof/CodeEquivalenceProofs.lean	VLF.DefinitionOne.posterior_eq
+proof	Def. 1, (14)-(20)	VLFProof/CodeEquivalenceProofs.lean	VLF.DefinitionOne.posterior_test
+proof	Def. 1, (14)-(20)	VLFProof/CodeEquivalenceProofs.lean	VLF.DefinitionOne.canonicalize
+proof	Def. 1, (14)-(20)	VLFProof/CodeEquivalenceProofs.lean	VLF.DefinitionOne.realize
+proof	Def. 1, (14)-(20)	VLFProof/CodeEquivalenceProofs.lean	VLF.DefinitionOne.admissible_iff
+proof	Def. 1, (19)-(21)	VLFProof/ManuscriptLawProofs.lean	VLF.DefinitionOne.Corresponds.extended
+proof	Def. 1, (19)-(21)	VLFProof/ManuscriptLawProofs.lean	VLF.DefinitionOne.sizes_eq_manuscript
+proof	Def. 1, (19)-(21)	VLFProof/ManuscriptLawProofs.lean	VLF.DefinitionOne.manuscript_maximum
+proof	Def. 1, (19)-(21)	VLFProof/ManuscriptLawProofs.lean	VLF.DefinitionOne.valid_iff_path_budgets
+proof	Def. 1, (19)-(21)	VLFProof/ManuscriptLawProofs.lean	VLF.DefinitionOne.original_terminal_test
+proof	Def. 1, Appendix E (266)-(272)	VLFProof/ExtendedStoppingProofs.lean	VLF.hitTime_eq_iff
+proof	Def. 1, Appendix E (266)-(272)	VLFProof/ExtendedStoppingProofs.lean	VLF.hitTime_eq_top_iff
+proof	Def. 1, Appendix E (266)-(272)	VLFProof/ExtendedStoppingProofs.lean	VLF.decision_eq_none_iff
+proof	Def. 1, Appendix E (266)-(272)	VLFProof/ExtendedStoppingProofs.lean	VLF.decision_of_reaches
+proof	Def. 1, Appendix E (266)-(272)	VLFProof/ExtendedStoppingProofs.lean	VLF.hitTime_le_iff
+proof	Def. 1, Appendix E (266)-(272)	VLFProof/ExtendedStoppingProofs.lean	VLF.hit_iff_extended
+proof	Def. 1, Appendix E (266)-(272)	VLFProof/ExtendedStoppingProofs.lean	VLF.decoderPrefix_measurable
+proof	Def. 1, Appendix E (266)-(272)	VLFProof/ExtendedStoppingProofs.lean	VLF.hitTime_slice
+proof	Def. 1, Appendix E (266)-(272)	VLFProof/ExtendedStoppingProofs.lean	VLF.hitTime_stopping
+proof	Def. 1, Appendix E (266)-(272)	VLFProof/ExtendedStoppingProofs.lean	VLF.hitTime_measurable
+proof	Def. 1, Appendix E (266)-(272)	VLFProof/ExtendedStoppingProofs.lean	VLF.decision_measurable
+proof	Def. 1, Appendix E (266)-(272)	VLFProof/ExtendedStoppingProofs.lean	VLF.finite_mean_stops
+proof	Def. 1, Appendix E (266)-(272)	VLFProof/ExtendedStoppingProofs.lean	VLF.regular_iff_extendedMean
+proof	Def. 1, Appendix E (266)-(272)	VLFProof/ExtendedStoppingProofs.lean	VLF.extended_performance
+proof	Def. 1, Appendix E (266)-(272)	VLFProof/ExtendedStoppingProofs.lean	VLF.terminalLaw_proof
+proof	(9)-(10), (110), (236)	VLFProof/DivergenceProofs.lean	VLF.chiSq_eq_top_iff
+proof	(9)-(10), (110), (236)	VLFProof/DivergenceProofs.lean	VLF.renyiD_eq_top_iff
+proof	(9)-(10), (110), (236)	VLFProof/DivergenceProofs.lean	VLF.ejs_eq_top_iff
+proof	(9)-(10), (110), (236)	VLFProof/DivergenceProofs.lean	VLF.renyiD_eq_real_at_capacity
+proof	(9)-(10), (110), (236)	VLFProof/DivergenceProofs.lean	VLF.row_information_le_extrinsic
+proof	(9)-(10), (110), (236)	VLFProof/DivergenceProofs.lean	VLF.information_lt_ejs
+proof	(9)-(10), (110), (236)	VLFProof/DivergenceProofs.lean	VLF.potential_drift_strict
+proof	(9)-(10), (236)-(238)	VLFProof/ExtendedFormulaProofs.lean	VLF.other_isPMF_of_lt_one
+proof	(9)-(10), (236)-(238)	VLFProof/ExtendedFormulaProofs.lean	VLF.other_eq_excluding
+proof	(9)-(10), (236)-(238)	VLFProof/ExtendedFormulaProofs.lean	VLF.ejs_eq_sum_relEntropy
+proof	(9)-(10), (236)-(238)	VLFProof/ExtendedFormulaProofs.lean	VLF.ejs_formula
+proof	(9)-(10), (236)-(238)	VLFProof/ExtendedFormulaProofs.lean	VLF.chiSq_eq_sum_of_absCont
+proof	(9)-(10), (236)-(238)	VLFProof/ExtendedFormulaProofs.lean	VLF.chiSq_formula
+proof	(9)-(10), (236)-(238)	VLFProof/ExtendedFormulaProofs.lean	VLF.ejsInput_iff_finite
+proof	(9)-(10), (236)-(238)	VLFProof/ExtendedFormulaProofs.lean	VLF.sibsonInput_iff_finite
+proof	(53), (110), (114)	VLFProof/PosteriorMartingaleProofs.lean	VLF.posterior_mean
+proof	(53), (110), (114)	VLFProof/PosteriorMartingaleProofs.lean	VLF.square_change_eq_mean_squared_increment
+proof	(53), (110), (114)	VLFProof/PosteriorMartingaleProofs.lean	VLF.adapted_prefix
+proof	(53), (110), (114)	VLFProof/PosteriorMartingaleProofs.lean	VLF.posterior_update_condExp
+proof	(53), (110), (114)	VLFProof/PosteriorMartingaleProofs.lean	VLF.posterior_martingale
+proof	(53), (110), (114)	VLFProof/PosteriorMartingaleProofs.lean	VLF.posterior_square_conditional
+proof	(53), (110), (114)	VLFProof/PosteriorMartingaleProofs.lean	VLF.drift_conditional
+proof	(53), (110), (114)	VLFProof/PosteriorMartingaleProofs.lean	VLF.potential_conditional
+proof	(90)-(91)	VLFProof/PaddedPrefixProofs.lean	VLF.Padded.prefixObs_live
+proof	(90)-(91)	VLFProof/PaddedPrefixProofs.lean	VLF.Padded.prefixPosterior_live
+proof	(90)-(91)	VLFProof/PaddedPrefixProofs.lean	VLF.Padded.prefixPosterior_ended
+proof	(90)-(91)	VLFProof/PaddedPrefixProofs.lean	VLF.Padded.prefixPosterior_observable
+proof	(90)-(91)	VLFProof/PaddedPrefixProofs.lean	VLF.Padded.prefixPosterior_limit
+proof	(90)-(91)	VLFProof/PaddedPrefixProofs.lean	VLF.Padded.prefixPosterior_isPMF
+proof	(90)-(91)	VLFProof/PaddedPrefixProofs.lean	VLF.Padded.prefixPosterior_test
+proof	(90)-(95), (98)	VLFProof/PaddedInformationProofs.lean	VLF.Padded.wholeInfo_eq
+proof	(90)-(95), (98)	VLFProof/PaddedInformationProofs.lean	VLF.Padded.prefixH_zero
+proof	(90)-(95), (98)	VLFProof/PaddedInformationProofs.lean	VLF.Padded.prefixH_limit
+proof	(90)-(95), (98)	VLFProof/PaddedInformationProofs.lean	VLF.Padded.prefixInfo_limit
+proof	(90)-(95), (98)	VLFProof/PaddedInformationProofs.lean	VLF.Padded.prefix_chain
+proof	(90)-(95), (98)	VLFProof/PaddedInformationProofs.lean	VLF.Padded.seed_independent
+proof	(90)-(95), (98)	VLFProof/PaddedInformationProofs.lean	VLF.Padded.message_marginal
+proof	(90)-(95), (98)	VLFProof/PaddedInformationProofs.lean	VLF.Padded.wholeInfo_from_law
+proof	(90)-(95), (98)	VLFProof/PaddedInformationProofs.lean	VLF.Padded.increment_eq_active
+proof	(90)-(95), (98)	VLFProof/PaddedInformationProofs.lean	VLF.Padded.increment_nonneg
+proof	(90)-(95), (98)	VLFProof/PaddedInformationProofs.lean	VLF.Padded.padded_information_chain
+proof	(90)-(95), (98)	VLFProof/PaddedInformationProofs.lean	VLF.Padded.padded_fano_chain
+proof	(90)-(95), (98)	VLFProof/PaddedInformationProofs.lean	VLF.Padded.shannon_renyi_difference
+proof	(94)	VLFProof/PaddedFanoProofs.lean	VLF.Padded.decisionJoint_eq
+proof	(94)	VLFProof/PaddedFanoProofs.lean	VLF.Padded.decisionJoint_average
+proof	(94)	VLFProof/PaddedFanoProofs.lean	VLF.Padded.decisionJoint_isPMF
+proof	(94)	VLFProof/PaddedFanoProofs.lean	VLF.Padded.decisionJoint_error
+proof	(94)	VLFProof/PaddedFanoProofs.lean	VLF.Padded.terminalH_le_decisionH
+proof	(94)	VLFProof/PaddedFanoProofs.lean	VLF.Padded.decisionH_fano
+proof	(74)-(80), (94), (196)-(201), (224)-(238)	VLFProof/DomainCertificateProofs.lean	VLF.Domain.overshoot_domain
+proof	(74)-(80), (94), (196)-(201), (224)-(238)	VLFProof/DomainCertificateProofs.lean	VLF.Domain.positive_seed_series
+proof	(74)-(80), (94), (196)-(201), (224)-(238)	VLFProof/DomainCertificateProofs.lean	VLF.Domain.singleton_fano
+proof	(74)-(80), (94), (196)-(201), (224)-(238)	VLFProof/DomainCertificateProofs.lean	VLF.Domain.renyiD_normalizer_pos
+proof	(74)-(80), (94), (196)-(201), (224)-(238)	VLFProof/DomainCertificateProofs.lean	VLF.Domain.posterior_power_domain
+proof	(74)-(80), (94), (196)-(201), (224)-(238)	VLFProof/DomainCertificateProofs.lean	VLF.Domain.bCh_attained
+proof	(74)-(80), (94), (196)-(201), (224)-(238)	VLFProof/DomainCertificateProofs.lean	VLF.Domain.sibson_domain
+proof	(74)-(80), (94), (196)-(201), (224)-(238)	VLFProof/DomainCertificateProofs.lean	VLF.Domain.design_domains
+proof	(74)-(80), (94), (196)-(201), (224)-(238)	VLFProof/DomainCertificateProofs.lean	VLF.Domain.actual_error_interior
+proof	(21), (37)-(39)	VLFProof/GuardedStatisticsProofs.lean	VLF.checkedAverage_iff
+proof	(21), (37)-(39)	VLFProof/GuardedStatisticsProofs.lean	VLF.checkedConditional_null
+proof	(21), (37)-(39)	VLFProof/GuardedStatisticsProofs.lean	VLF.checkedConditional_iff
+proof	(21), (37)-(39)	VLFProof/GuardedStatisticsProofs.lean	VLF.checkedConditional_some
+proof	(21), (37)-(39)	VLFProof/GuardedStatisticsProofs.lean	VLF.maximum_spec
+proof	(21), (37)-(39)	VLFProof/GuardedStatisticsProofs.lean	VLF.conditional_branches
+proof	(1), (29)-(31)	VLFProof/OperationalRegimeProofs.lean	VLF.Operational.burnashev_of_uniform
+proof	(1), (29)-(31)	VLFProof/OperationalRegimeProofs.lean	VLF.Operational.burnashev_proof
+proof	(1), (29)-(31)	VLFProof/OperationalRegimeProofs.lean	VLF.Operational.moderate_of_uniform
+proof	(1), (29)-(31)	VLFProof/OperationalRegimeProofs.lean	VLF.Operational.moderate_proof
+proof	(1), (29)-(31)	VLFProof/OperationalRegimeProofs.lean	VLF.Operational.backoff_of_sqrt
+proof	(1), (29)-(31)	VLFProof/OperationalRegimeProofs.lean	VLF.Operational.truongTan_proof
+proof	(1), (29)-(31), all indices	VLFProof/AllIndexRegimeProofs.lean	VLF.Operational.burnashevAll_of_tail
+proof	(1), (29)-(31), all indices	VLFProof/AllIndexRegimeProofs.lean	VLF.Operational.immediateGuess
+proof	(1), (29)-(31), all indices	VLFProof/AllIndexRegimeProofs.lean	VLF.Operational.moderateAll_of_tail
+proof	(1), (29)-(31), all indices	VLFProof/AllIndexRegimeProofs.lean	VLF.Operational.burnashevAll_proof
+proof	(1), (29)-(31), all indices	VLFProof/AllIndexRegimeProofs.lean	VLF.Operational.moderateAll_proof
+proof	(1), (29)-(31), all indices	VLFProof/AllIndexRegimeProofs.lean	VLF.Operational.truongTanAll_proof
+proof	(84)-(87), endpoint concentration	VLFProof/OrderComparisonProofs.lean	VLF.OrderComparison.map_error_range
+proof	(84)-(87), endpoint concentration	VLFProof/OrderComparisonProofs.lean	VLF.OrderComparison.flat_valid
+proof	(84)-(87), endpoint concentration	VLFProof/OrderComparisonProofs.lean	VLF.OrderComparison.fixed_peak_maximum
+proof	(84)-(87), endpoint concentration	VLFProof/OrderComparisonProofs.lean	VLF.OrderComparison.order_cost
+proof	(84)-(87), endpoint concentration	VLFProof/OrderComparisonProofs.lean	VLF.OrderComparison.large_increment
+proof	(84)-(87), endpoint concentration	VLFProof/OrderComparisonProofs.lean	VLF.OrderComparison.log_cosh_quadratic
+proof	(84)-(87), endpoint concentration	VLFProof/OrderComparisonProofs.lean	VLF.OrderComparison.gain_bounds
+proof	(84)-(87), endpoint concentration	VLFProof/OrderComparisonProofs.lean	VLF.OrderComparison.half_example
+proof	(84)-(87), endpoint concentration	VLFProof/OrderComparisonProofs.lean	VLF.OrderComparison.width_sandwich
+proof	(84)-(87), endpoint concentration	VLFProof/OrderComparisonProofs.lean	VLF.OrderComparison.small_increment
+proof	(84)-(87), endpoint concentration	VLFProof/OrderComparisonProofs.lean	VLF.OrderComparison.selected_order
+proof	(84)-(87), endpoint concentration	VLFProof/OrderComparisonProofs.lean	VLF.OrderComparison.interior_gain
+proof	(84)-(87), endpoint concentration	VLFProof/OrderComparisonProofs.lean	VLF.OrderComparison.zero_error
+proof	(84)-(87), endpoint concentration	VLFProof/OrderComparisonProofs.lean	VLF.OrderComparison.uniform_endpoint
+proof	(84)-(87), endpoint concentration	VLFProof/OrderComparisonProofs.lean	VLF.OrderComparison.near_one
+proof	(84)-(87), endpoint concentration	VLFProof/OrderComparisonProofs.lean	VLF.OrderComparison.near_capacity_size
+proof	(84)-(87), endpoint concentration	VLFProof/OrderComparisonProofs.lean	VLF.OrderComparison.middle_probability
+proof	(84)-(87), endpoint concentration	VLFProof/OrderComparisonProofs.lean	VLF.OrderComparison.endpoint_concentration
+proof	(84)-(87), endpoint concentration	VLFProof/OrderComparisonProofs.lean	VLF.OrderComparison.selected_cost
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.devassyLength_nat
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.devassy_chord
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.immediate_facts
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.devassy_lower_le
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.devassy_upper_gap
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.ell_pos
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.devassy_strict
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.devassy_zero
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.normalized_curves
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.ell_power_two
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.zero_error_power_two
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.normalized_power_gap
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.figure_inset
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.stop_zero_probability
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.no_zero_error_initial_halt
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.addGuess_stop_zero
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.guessing_family
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.devassyComparison_proof
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.power_two_minimum
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.checkedSolution_domain
+proof	(50)-(52), Fig. 1	VLFProof/BECComparisonProofs.lean	VLF.BEC.checkedSolution_spec
+proof	Section IV-C, Yang-Wesel	VLFProof/StopFeedbackComparisonProofs.lean	VLF.BEC.receivedCDF_sum
+proof	Section IV-C, Yang-Wesel	VLFProof/StopFeedbackComparisonProofs.lean	VLF.BEC.systematic_strict_comparison
+proof	(27), Section I-A	VLFProof/RealBudgetProofs.lean	VLF.valid_budget_mono
+proof	(27), Section I-A	VLFProof/RealBudgetProofs.lean	VLF.logM_budget_mono
+proof	(27), Section I-A	VLFProof/RealBudgetProofs.lean	VLF.realStopFeedbackUpper_of_integer
+proof	(27), Section I-A	VLFProof/RealBudgetProofs.lean	VLF.realFixedError_of_integer
+proof	(27), Section I-A	VLFProof/RealBudgetProofs.lean	VLF.realStopFeedbackUpper_proof
+proof	(27), Section I-A	VLFProof/RealBudgetProofs.lean	VLF.realFixedError_proof
+proof	Section I, (13), (110)	VLFProof/SupplementaryProofs.lean	VLF.mutualInfo_le_collision_gap
+proof	Section I, (13), (110)	VLFProof/SupplementaryProofs.lean	VLF.potential_strictConvexOn
+proof	Section I, (13), (110)	VLFProof/SupplementaryProofs.lean	VLF.posterior_moves
+proof	Section I, (13), (110)	VLFProof/SupplementaryProofs.lean	VLF.capacity_use
+proof	Section I, (13), (110)	VLFProof/SupplementaryProofs.lean	VLF.Operational.polynomial_normalized
+proof	Section I, (13), (110)	VLFProof/SupplementaryProofs.lean	VLF.Operational.superpolynomial_of_lower
+proof	Section I, (13), (110)	VLFProof/SupplementaryProofs.lean	VLF.Operational.superpolynomial_of_liminf
+proof	Section I, (13), (110)	VLFProof/SupplementaryProofs.lean	VLF.Operational.superpolynomial_of_extended_liminf
+proof	Section IV-B	VLFProof/StructureExamplesProofs.lean	VLF.StructureExamples.delay_first
+proof	Section IV-B	VLFProof/StructureExamplesProofs.lean	VLF.StructureExamples.delay_prefix
+proof	Section IV-B	VLFProof/StructureExamplesProofs.lean	VLF.StructureExamples.delay_valid
+proof	Section IV-B	VLFProof/StructureExamplesProofs.lean	VLF.StructureExamples.delay_firstOrder
+proof	Section IV-B	VLFProof/StructureExamplesProofs.lean	VLF.StructureExamples.repetition_valid
+proof	Section IV-B	VLFProof/StructureExamplesProofs.lean	VLF.StructureExamples.separated_positive
+proof	Section IV-B	VLFProof/StructureExamplesProofs.lean	VLF.StructureExamples.separated_example
+proof	Section IV-B	VLFProof/StructureExamplesProofs.lean	VLF.StructureExamples.separated_at_radius
+proof	Section I, PPV threshold	VLFProof/PPVComparisonProofs.lean	VLF.PPV.fano_bounds
+proof	Section I, PPV threshold	VLFProof/PPVComparisonProofs.lean	VLF.PPV.threshold_upper
+proof	Section I, PPV threshold	VLFProof/PPVComparisonProofs.lean	VLF.PPV.threshold_sandwich
+proof	Section I, PPV threshold	VLFProof/PPVComparisonProofs.lean	VLF.PPV.finite_upper
+proof	Section I, PPV threshold	VLFProof/PPVComparisonProofs.lean	VLF.PPV.permitted_finite
+proof	Section I, PPV threshold	VLFProof/PPVComparisonProofs.lean	VLF.PPV.optimized_bounds
+proof	Section I, PPV threshold	VLFProof/PPVComparisonProofs.lean	VLF.PPV.optimized_fixed_error
+proof	Section I, PPV threshold	VLFProof/PPVComparisonProofs.lean	VLF.PPV.channel_comparison

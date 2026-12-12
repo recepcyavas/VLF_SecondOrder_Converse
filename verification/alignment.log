@@ -1,0 +1,60 @@
+'VLFAlignment173.attainingFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+mainStatements_proof : (∀ (Y : Type) [inst : Fintype Y], ejsInput Y) →
+  (∀ (X Y : Type) [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ), sibsonInput W) →
+    (∀ (X Y : Type) [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ), Ach.yavasTanInput W) →
+      BEC.devassyZeroInput → mainStatements
+lemmaStatements_proof : (∀ (Y : Type) [inst : Fintype Y], ejsInput Y) →
+  (∀ (X Y : Type) [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ), sibsonInput W) → lemmaStatements
+@uniformConverse_proof : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+  ejsInput Y → sibsonInput W → uniformConverse W
+@firstOrderStructure_proof : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+  sibsonInput W → firstOrderStructure W
+@secondOrderStructure_proof : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+  ejsInput Y → sibsonInput W → secondOrderStructure W
+BEC.stoppedCount_proof : BEC.stoppedCount
+BEC.minimumLength_proof : BEC.devassyZeroInput → BEC.minimumLength
+@Early.correctTime_proof : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ), correctTime W
+@Ach.reduceSeeds_proof : ∀ {X Y : Type} [Fintype X] [inst : Fintype Y] [Nonempty X] [Nonempty Y] (W : X → Y → ℝ),
+  Ach.reduceSeeds W
+def VLF.Ach.yavasTanInput : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  IsChannel W →
+    0 < capacity W →
+      finiteCOne W →
+        ∀ (p : X → ℝ) (a r : X),
+          Ach.design W p a r →
+            ∀ (M : ℕ) (g₁ g₂ aA aR e₀ : ℝ),
+              2 ≤ M →
+                0 < g₁ →
+                  g₁ < g₂ →
+                    0 < aA →
+                      0 < aR →
+                        0 < e₀ →
+                          e₀ < 1 →
+                            ∃ S d,
+                              regular W d ∧
+                                error W d ≤ e₀ + (1 - e₀) * Ach.residual M g₁ g₂ aA ∧
+                                  mean W d ≤ (1 - e₀) * Ach.duration W p a r M g₁ g₂ aA aR
+def VLF.BEC.devassyZeroInput : Prop :=
+∀ (M : ℕ),
+  2 ≤ M →
+    ∀ δ ∈ Set.Ico 0 1,
+      ∃ d,
+        regular (CoverThomas.bec δ) d ∧
+          error (CoverThomas.bec δ) d = 0 ∧ mean (CoverThomas.bec δ) d ≤ BEC.ell M / (1 - δ)
+def VLF.ejsInput : (Y : Type) → [Fintype Y] → Prop :=
+fun Y [Fintype Y] =>
+  ∀ (M : ℕ) (p : Fin M → ℝ) (P : Fin M → Y → ℝ),
+    VLF.interior p →
+      IsChannel P →
+        sameSupport P →
+          mutualInfoOf p P / log 2 ≤ (ejs p P).toReal / log 2 ∧
+            negativeOddsBits p - updateAvg p P negativeOddsBits = (ejs p P).toReal / log 2
+def VLF.sibsonInput : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  dmc W →
+    ∀ (p : X → ℝ) (q : Y → ℝ),
+      IsPMF p →
+        IsPMF q →
+          (∀ (x : X), AbsCont (W x) q) →
+            ∀ (s : ℝ), 0 < s → sibson W (1 + s) p ≤ log (∑ x, p x * rexp (s * (renyiD s (W x) q).toReal)) / s

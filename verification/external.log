@@ -1,0 +1,64 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Root object SHA-256 5D349D2E8A81D47AA5D3B957489841B7EA17B20320A6EB0C775ADFAAD40DBC31
+Exporting all 1595 distinct project declarations from 93 modules with transitive dependencies.
+Export bytes 504299048
+NDJSON SHA-256 07FDFBB305C1D85B333BBD6EAA13D426EE6E4BAB581A329604746177DF18EBD0
+All 1595 requested project declarations are present in the Nanoda export.
+Distinct exported declarations including dependencies: 64250
+Exported axioms: Classical.choice, Quot.sound, propext
+nanoda_bin binary SHA-256 A76BED8BC1091842EA7F85996464687CA3945EDC6F8194237BF6963503D2D31B
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 64250 declarations with no errors
+nanoda_bin exit code 0
+con-leche binary SHA-256 5DC6D10F2608E217464B92FBCF823DBFF3FC82F80F2610654DA5D0B5F58E8538
+con-leche --verified --jobs=3 --progress=10000
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: parse done: 62051 fold records — 62043 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=2.8s (parse 2.8s)
+con-leche: install 0/62051 basis block ConLeche.BasisKind.eqK t=2.8s
+con-leche: install 10000/62051 theorem Trunc.induction_on₂ t=7.1s
+con-leche: install 20000/62051 theorem _private.Mathlib.MeasureTheory.Constructions.Cylinders.0.MeasureTheory.mem_measurableCylinders._simp_1_4 t=8.0s
+con-leche: install 30000/62051 theorem Ordinal.instSuccAddOrder._proof_1 t=9.1s
+con-leche: install 40000/62051 theorem HasDerivAt.comp_hasDerivWithinAt t=10.8s
+con-leche: install 50000/62051 theorem MeasureTheory.lintegral_fn_integral_sub t=13.2s
+con-leche: install 60000/62051 theorem Equiv.restrictPreimageFinset._proof_3 t=14.4s
+con-leche: install done: 62051/62051 declarations installed, 60974 checks pending t=14.7s (install 11.9s)
+con-leche: check 10000/60974 theorem Filter.mem_comap_iff_compl t=17.4s
+con-leche: check 20000/60974 theorem MeasureTheory.sdiff_cylinder_same t=19.8s
+con-leche: check 30000/60974 definition Shrink.instNSMul t=23.6s
+con-leche: check 40000/60974 definition instZeroTensorProduct._aux_1 t=29.3s
+con-leche: check 50000/60974 theorem BoxIntegral.Prepartition.iUnion_def' t=41.2s
+con-leche: check 60000/60974 theorem MeasureTheory.mem_lpMeas_indicatorConstLp t=49.2s
+con-leche: check done: 60974/60974 t=50.5s (check 35.8s)
+con-leche: done: parse 2.8s, install 11.9s, check 35.8s, 3 workers t=50.5s
+con-leche: accepted 62021 declarations (--verified)
+con-leche exit code 0
+con-ron binary SHA-256 D9CFDA21442DA3B5151DA9387CECF7AB64FF6A82CEDE8F6689A36AB92D204F74
+con-ron --verified --jobs=3 --progress=10000
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: parse done: 62051 fold records — 62043 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=2.351s (parse 2.351s)
+con-ron: install 0/62051 basis t=2.351s
+con-ron: install 10000/62051 thm Trunc.induction_on₂ t=6.528s
+con-ron: install 20000/62051 thm _private.Mathlib.MeasureTheory.Constructions.Cylinders.0.MeasureTheory.mem_measurableCylinders._simp_1_4 t=8.632s
+con-ron: install 30000/62051 thm Ordinal.instSuccAddOrder._proof_1 t=11.569s
+con-ron: install 40000/62051 thm HasDerivAt.comp_hasDerivWithinAt t=14.778s
+con-ron: install 50000/62051 thm MeasureTheory.lintegral_fn_integral_sub t=19.847s
+con-ron: install 60000/62051 thm Equiv.restrictPreimageFinset._proof_3 t=23.643s
+con-ron: install done: 62051/62051 declarations installed, 60974 checks pending t=24.352s (install 22.001s)
+con-ron: check 10000/60974 theorem Filter.mem_comap_iff_compl t=26.711s
+con-ron: check 20000/60974 theorem Set.union_eq_left t=29.492s
+con-ron: check 30000/60974 definition Shrink.instNSMul t=33.939s
+con-ron: check 40000/60974 definition instZeroTensorProduct t=40.520s
+con-ron: check 50000/60974 theorem BoxIntegral.Prepartition.iUnion_def' t=53.490s
+con-ron: check 60000/60974 theorem MeasureTheory.mem_lpMeas_indicatorConstLp t=62.896s
+con-ron: check done: 60974/60974 t=64.240s (check 39.888s)
+con-ron: done: parse 2.351s, install 22.001s, check 39.888s, 3 workers t=64.240s
+con-ron: accepted 62021 declarations (--verified)
+con-ron exit code 0
+Verified unchanged sources, objects and NDJSON SHA-256 07FDFBB305C1D85B333BBD6EAA13D426EE6E4BAB581A329604746177DF18EBD0

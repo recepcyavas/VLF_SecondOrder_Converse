@@ -1,0 +1,2036 @@
+structure VLF.Scheme (X Y : Type) (M S : ℕ) : Type
+number of parameters: 4
+fields:
+  VLF.Scheme.seed : Fin S → ℝ
+  VLF.Scheme.enc : (k : ℕ) → Fin S × Fin M → VLF.Hist Y k → X
+  VLF.Scheme.halt : (k : ℕ) → Fin S → VLF.Hist Y k → Prop
+  VLF.Scheme.dec : (k : ℕ) → Fin S → VLF.Hist Y k → Fin M
+constructor:
+  VLF.Scheme.mk {X Y : Type} {M S : ℕ} (seed : Fin S → ℝ) (enc : (k : ℕ) → Fin S × Fin M → VLF.Hist Y k → X)
+    (halt : (k : ℕ) → Fin S → VLF.Hist Y k → Prop) (dec : (k : ℕ) → Fin S → VLF.Hist Y k → Fin M) : VLF.Scheme X Y M S
+def VLF.prior : {X Y : Type} → {M S : ℕ} → VLF.Scheme X Y M S → Fin S × Fin M → ℝ :=
+fun {X Y} {M S} d v => InfoTheory.prodDist d.seed (InfoTheory.uniformPMF (Fin M)) v
+def VLF.first : {X Y : Type} → {M S : ℕ} → VLF.Scheme X Y M S → (n : ℕ) → Fin S → VLF.Hist Y n → Prop :=
+fun {X Y} {M S} d n u y => d.halt n u y ∧ ∀ (i : Fin n), ¬d.halt (↑i) u (VLF.take ⋯ y)
+def VLF.mass : {X Y : Type} → {M S : ℕ} → (X → Y → ℝ) → VLF.Scheme X Y M S → VLF.Atom Y M S → ℝ :=
+fun {X Y} {M S} W d a =>
+  if VLF.first d a.fst (VLF.seedAt a) a.snd.2 then InfoTheory.fbLaw (VLF.prior d) W d.enc a.fst a.snd else 0
+def VLF.regular : {X Y : Type} → {M S : ℕ} → (X → Y → ℝ) → VLF.Scheme X Y M S → Prop :=
+fun {X Y} {M S} W d =>
+  0 < M ∧ InfoTheory.IsPMF d.seed ∧ HasSum (VLF.mass W d) 1 ∧ VLF.integrable W d fun a => ↑(VLF.τ a)
+def VLF.valid : {X Y : Type} → {M : ℕ} → (X → Y → ℝ) → VLF.Code X Y M → ℝ → ℝ → Prop :=
+fun {X Y} {M} W d N e => 0 < N ∧ e ∈ Set.Icc 0 1 ∧ VLF.regular W d ∧ VLF.mean W d ≤ N ∧ VLF.error W d ≤ e
+def VLF.sizes : {X Y : Type} → (X → Y → ℝ) → ℝ → ℝ → Set ℕ :=
+fun {X Y} W N e => {m | VLF.admissible W N m e}
+def VLF.mStar : {X Y : Type} → (X → Y → ℝ) → ℝ → ℝ → ℕ :=
+fun {X Y} W N e => sSup (VLF.sizes W N e)
+def VLF.maxKL : {X Y : Type} → [Fintype Y] → (X → Y → ℝ) → EReal :=
+fun {X Y} [Fintype Y] W => ⨆ x, ⨆ z, InfoTheory.relEntropy (W x) (W z)
+def VLF.observation : {X Y : Type} →
+  {M S : ℕ} → (X → Y → ℝ) → VLF.Scheme X Y M S → (n : ℕ) → Fin M → Fin S × VLF.Hist Y n → ℝ :=
+fun {X Y} {M S} W d n m z => InfoTheory.fbLaw d.seed W (fun k u => d.enc k (u, m)) n z
+def VLF.rho : {X Y : Type} →
+  {M S : ℕ} → (X → Y → ℝ) → VLF.Scheme X Y M S → (n : ℕ) → Fin S → VLF.Hist Y n → Fin M → ℝ :=
+fun {X Y} {M S} W d n u y => InfoTheory.posterior (InfoTheory.uniformPMF (Fin M)) (VLF.observation W d n) (u, y)
+def VLF.chooseMAP : {M : ℕ} → (Fin M → ℝ) → Fin M → Fin M :=
+fun {M} p fallback =>
+  have s := {m | p m = VLF.peak p};
+  if h : s.Nonempty then s.min' h else fallback
+def VLF.mapCode : {X Y : Type} → {M S : ℕ} → (X → Y → ℝ) → VLF.Scheme X Y M S → VLF.Scheme X Y M S :=
+fun {X Y} {M S} W d =>
+  { seed := d.seed, enc := d.enc, halt := d.halt, dec := fun n u y => VLF.chooseMAP (VLF.rho W d n u y) (d.dec n u y) }
+def VLF.stopped : {X Y : Type} →
+  {M S : ℕ} → (X → Y → ℝ) → VLF.Scheme X Y M S → ((Fin M → ℝ) → (Fin M → Y → ℝ) → ℝ) → VLF.Atom Y M S → ℝ :=
+fun {X Y} {M S} W d f a =>
+  ∑ i,
+    have y := VLF.take ⋯ a.snd.2;
+    f (VLF.rho W d (↑i) (VLF.seedAt a) y) fun m => W (d.enc ↑i (VLF.seedAt a, m) y)
+def VLF.scale : ℕ → ℝ → ℝ :=
+fun n e => max (Real.log ↑n) (Real.log (1 / e))
+def VLF.inRange : {X Y : Type} → [Fintype Y] → (X → Y → ℝ) → ℝ → ℝ → ℕ → ℝ → Prop :=
+fun {X Y} [Fintype Y] W bar η n e => 0 < e ∧ e ≤ bar ∧ Real.log (1 / e) ≤ (VLF.cOne W - η) * ↑n
+def VLF.center : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → ℕ → ℝ → ℝ :=
+fun {X Y} [Fintype X] [Fintype Y] W n e =>
+  ↑n * InfoTheory.capacity W / (1 - e) - InfoTheory.capacity W / VLF.cOne W * VLF.scale n e
+def VLF.lower : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → ℕ → ℝ → ℝ :=
+fun {X Y} [Fintype X] [Fintype Y] W n e =>
+  VLF.center W n e - (1 - InfoTheory.capacity W / VLF.cOne W) * Real.log (VLF.scale n e)
+def VLF.upper : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → ℕ → ℝ → ℝ :=
+fun {X Y} [Fintype X] [Fintype Y] W n e =>
+  (↑n * InfoTheory.capacity W + Real.binEntropy e) / (1 - e) - InfoTheory.capacity W / VLF.cOne W * VLF.scale n e
+def VLF.firstOrder : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → ℝ → VLF.Family X Y → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W e s =>
+  VLF.dmc W ∧
+    0 < InfoTheory.capacity W ∧
+      e ∈ Set.Ioo 0 1 ∧
+        (∀ (j : ℕ), VLF.valid W (s.code j) (s.N j) e) ∧
+          Filter.Tendsto s.N Filter.atTop Filter.atTop ∧
+            Filter.Tendsto (fun j => Real.log ↑(s.M j) / s.N j) Filter.atTop (nhds (InfoTheory.capacity W / (1 - e)))
+def VLF.terminalLimits : {X Y : Type} → (X → Y → ℝ) → ℝ → VLF.Family X Y → Prop :=
+fun {X Y} W e s =>
+  have d := s.code;
+  Filter.Tendsto (fun j => VLF.prob W (d j) (VLF.wrong W (d j))) Filter.atTop (nhds e) ∧
+    Filter.Tendsto (fun j => VLF.polarMoment W (d j)) Filter.atTop (nhds 0) ∧
+      Filter.Tendsto (fun j => VLF.prob W (d j) (VLF.ambiguous W (d j))) Filter.atTop (nhds e) ∧
+        Filter.Tendsto (fun j => VLF.prob W (d j) fun a => ¬(VLF.ambiguous W (d j) a ↔ VLF.wrong W (d j) a))
+            Filter.atTop (nhds 0) ∧
+          (∀ᶠ (j : ℕ) in Filter.atTop,
+              0 < VLF.prob W (d j) (VLF.wrong W (d j)) ∧
+                0 < VLF.prob W (d j) (VLF.ambiguous W (d j)) ∧ 0 < VLF.prob W (d j) (VLF.clearEvent W (d j))) ∧
+            Filter.Tendsto (fun j => VLF.conditional W (d j) (VLF.clearEvent W (d j)) (VLF.risk W (d j))) Filter.atTop
+                (nhds 0) ∧
+              Filter.Tendsto (fun j => VLF.conditional W (d j) (VLF.ambiguous W (d j)) fun a => 1 - VLF.risk W (d j) a)
+                Filter.atTop (nhds 0)
+def VLF.timeLimits : {X Y : Type} → (X → Y → ℝ) → VLF.Family X Y → Prop :=
+fun {X Y} W s =>
+  have d := s.code;
+  Filter.Tendsto (fun j => VLF.mean W (d j) / s.N j) Filter.atTop (nhds 1) ∧
+    Filter.Tendsto (fun j => VLF.timeOn W (d j) (VLF.wrong W (d j)) / s.N j) Filter.atTop (nhds 0) ∧
+      Filter.Tendsto (fun j => VLF.timeOn W (d j) (VLF.ambiguous W (d j)) / s.N j) Filter.atTop (nhds 0) ∧
+        Filter.Tendsto (fun j => VLF.timeOn W (d j) (VLF.clearEvent W (d j)) / s.N j) Filter.atTop (nhds 1) ∧
+          ∀ (ν : ℝ),
+            0 < ν →
+              Filter.Tendsto (fun j => VLF.tailGiven W (d j) (VLF.wrong W (d j)) (ν * s.N j)) Filter.atTop (nhds 0) ∧
+                Filter.Tendsto (fun j => VLF.tailGiven W (d j) (VLF.ambiguous W (d j)) (ν * s.N j)) Filter.atTop
+                  (nhds 0)
+def VLF.secondOrder : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → ℝ → VLF.Family X Y → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W e s =>
+  VLF.firstOrder W e s ∧
+    VLF.finiteCOne W ∧
+      (fun j =>
+          Real.log ↑(s.M j) -
+            (InfoTheory.capacity W * s.N j / (1 - e) -
+              InfoTheory.capacity W / VLF.cOne W * Real.log (s.N j))) =o[Filter.atTop]
+        fun j => Real.log (s.N j)
+def VLF.high : {M : ℕ} → ℝ → (Fin M → ℝ) → Prop :=
+fun {M} r p => 1 - r < VLF.peak p
+def VLF.radius : ℝ → ℝ :=
+fun a => (a * Real.log a) ^ (-1 / 3)
+def VLF.BEC.lengths : ℕ → ℝ → ℝ → Set ℝ :=
+fun M δ e =>
+  {t |
+    ∃ d,
+      VLF.regular (InfoTheory.CoverThomas.bec δ) d ∧
+        VLF.error (InfoTheory.CoverThomas.bec δ) d ≤ e ∧ VLF.mean (InfoTheory.CoverThomas.bec δ) d = t}
+def VLF.BEC.optimum : ℕ → ℝ → ℝ → ℝ :=
+fun M δ e => VLF.BEC.transmit M e * (VLF.BEC.ell M / (1 - δ))
+def VLF.BEC.checkedSolution : ℕ → ℝ → ℝ → Option (ℝ × ℝ) :=
+fun M δ e =>
+  if 2 ≤ M ∧ δ ∈ Set.Ico 0 1 ∧ e ∈ Set.Icc 0 1 then
+    if e ≤ 1 - 1 / ↑M then some (VLF.BEC.transmit M e, VLF.BEC.optimum M δ e) else some (0, 0)
+  else none
+def VLF.BEC.ell : ℕ → ℝ :=
+fun M => ↑(VLF.BEC.k M) + 2 * (1 - 2 ^ VLF.BEC.k M / ↑M)
+def VLF.bCh : {X Y : Type} → [Fintype X] → (X → Y → ℝ) → (X → ℝ) → ℝ :=
+fun {X Y} [Fintype X] W p => sSup {b | ∃ x y z, 0 < W x y ∧ 0 < W x z ∧ b = VLF.density W p x y - VLF.density W p x z}
+def VLF.weightedLog : ℝ → ENNReal :=
+fun z => if z = 0 then ⊤ else ENNReal.ofReal ((1 - z) * Real.log (1 / z))
+def VLF.lambdaMin : {X Y : Type} → (X → Y → ℝ) → ℝ :=
+fun {X Y} W => sInf {l | ∃ x z y, 0 < W z y ∧ l = W x y / W z y}
+def VLF.penalty : {X Y : Type} → (X → Y → ℝ) → ℝ → ℝ :=
+fun {X Y} W r => 1 / r + 1 / (2 * VLF.lambdaMin W ^ 3 * r ^ 2)
+def VLF.Ach.duration : {X Y : Type} →
+  [Fintype X] → [Fintype Y] → (X → Y → ℝ) → (X → ℝ) → X → X → ℕ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun {X Y} [Fintype X] [Fintype Y] W p a r M g₁ g₂ aA aR =>
+  have bc := VLF.Ach.overshoot (InfoTheory.jointOf p W) (VLF.Ach.communication W p);
+  have bA := VLF.Ach.overshoot (W a) (VLF.Ach.confirmation W a r);
+  have bR := VLF.Ach.overshoot (W r) (VLF.Ach.confirmation W r a);
+  (g₁ + bc) / InfoTheory.capacity W +
+        (VLF.Ach.mTilde M * Real.exp (-g₁) + Real.exp (-aR)) * ((g₂ - g₁ + bc) / InfoTheory.capacity W) +
+      (aA + bA) / VLF.cOne W +
+    VLF.Ach.mTilde M * Real.exp (-g₁) * ((aR + bR) / InfoTheory.relEntropyReal (W r) (W a))
+def VLF.historyRepresentation : {Y : Type} → [MeasurableSpace Y] → Prop :=
+fun {Y} [MeasurableSpace Y] =>
+  MeasurableSingletonClass Y →
+    ∀ (Ω : Type) (U : Ω → Fin 3) (Yout : Ω → ℕ → Y) (T : Ω → ℕ),
+      (∀ (n : ℕ), MeasurableSet {w | T w = n}) → ∃ h, ∀ (w : Ω) (n : ℕ), T w = n ↔ h n (U w) fun i => Yout w ↑i
+def VLF.pathExistence : {X Y : Type} → [Fintype Y] → [MeasurableSpace Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype Y] [MeasurableSpace Y] W =>
+  MeasurableSingletonClass Y →
+    VLF.dmc W → ∀ (M S : ℕ) (d : VLF.Scheme X Y M S), 0 < M → InfoTheory.IsPMF d.seed → ∃ μ, VLF.physical W d μ
+def VLF.hitTime : {X Y : Type} → {M S : ℕ} → VLF.Scheme X Y M S → VLF.Path Y M S → ℕ∞ :=
+fun {X Y} {M S} d w => if h : VLF.stops d w then ↑(Nat.find h) else ⊤
+def VLF.decision : {X Y : Type} → {M S : ℕ} → VLF.Scheme X Y M S → VLF.Path Y M S → Option (Fin M) :=
+fun {X Y} {M S} d w =>
+  if h : VLF.stops d w then some (d.dec (Nat.find h) w.1.1 (VLF.cylinder (Nat.find h) w).2) else none
+def VLF.extendedMean : {X Y : Type} →
+  {M S : ℕ} → [inst : MeasurableSpace Y] → VLF.Scheme X Y M S → MeasureTheory.Measure (VLF.Path Y M S) → ENNReal :=
+fun {X Y} {M S} [MeasurableSpace Y] d μ => ∫⁻ (w : VLF.Path Y M S), ↑(VLF.hitTime d w) ∂μ
+def VLF.finiteTerminalLaw : {X Y : Type} → [Fintype Y] → [MeasurableSpace Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype Y] [MeasurableSpace Y] W =>
+  MeasurableSingletonClass Y →
+    VLF.dmc W →
+      ∀ (M S : ℕ) (d : VLF.Scheme X Y M S),
+        0 < M →
+          InfoTheory.IsPMF d.seed →
+            ∀ (μ : MeasureTheory.Measure (VLF.Path Y M S)),
+              VLF.physical W d μ →
+                (∀ (a : VLF.Atom Y M S),
+                    μ.real {w | VLF.reaches d w a.fst ∧ VLF.cylinder a.fst w = a.snd} = VLF.mass W d a) ∧
+                  (VLF.regular W d ↔
+                      (∀ᵐ (w : VLF.Path Y M S) ∂μ, VLF.stops d w) ∧
+                        MeasureTheory.Integrable (fun w => ↑(VLF.timeIndex d w)) μ) ∧
+                    (VLF.regular W d →
+                      VLF.mean W d = ∫ (w : VLF.Path Y M S), ↑(VLF.timeIndex d w) ∂μ ∧
+                        VLF.error W d = μ.real {w | VLF.decisionAtIndex d w ≠ w.1.2})
+def VLF.terminalLaw : {X Y : Type} →
+  [Fintype Y] → [inst : MeasurableSpace Y] → [MeasurableSingletonClass Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype Y] [MeasurableSpace Y] [MeasurableSingletonClass Y] W =>
+  VLF.dmc W →
+    ∀ (M S : ℕ) (d : VLF.Scheme X Y M S),
+      0 < M →
+        InfoTheory.IsPMF d.seed →
+          ∀ (μ : MeasureTheory.Measure (VLF.Path Y M S)),
+            VLF.physical W d μ →
+              MeasureTheory.IsStoppingTime (VLF.decoderFiltration Y M S) (VLF.hitTime d) ∧
+                Measurable (VLF.hitTime d) ∧
+                  (∀ (w : VLF.Path Y M S), VLF.hitTime d w = ⊤ ↔ ¬VLF.stops d w) ∧
+                    (∀ (w : VLF.Path Y M S), VLF.decision d w = none ↔ VLF.hitTime d w = ⊤) ∧
+                      (∀ (a : VLF.Atom Y M S), μ.real (VLF.terminalFiber d a) = VLF.mass W d a) ∧
+                        (VLF.regular W d ↔ VLF.extendedMean d μ ≠ ⊤) ∧
+                          (VLF.regular W d →
+                            (∀ᵐ (w : VLF.Path Y M S) ∂μ, VLF.stops d w) ∧
+                              VLF.extendedMean d μ = ENNReal.ofReal (VLF.mean W d) ∧
+                                μ.real {w | VLF.decision d w ≠ some w.1.2} = VLF.error W d)
+structure VLF.DefinitionOne.Manuscript {X Y Ω : Type} {M : ℕ} [MeasurableSpace Ω] [MeasurableSpace Y] (W : X → Y → ℝ)
+  (a : VLF.DefinitionOne.Maps X Y M) (N e : ℝ) (μ : MeasureTheory.Measure Ω) (z : Ω → VLF.Path Y M 3) (T : Ω → ℕ) : Prop
+number of parameters: 13
+fields:
+  VLF.DefinitionOne.Manuscript.positive : 0 < M
+  VLF.DefinitionOne.Manuscript.budget : 0 < N
+  VLF.DefinitionOne.Manuscript.tolerance : e ∈ Set.Icc 0 1
+  VLF.DefinitionOne.Manuscript.seedPMF : InfoTheory.IsPMF a.seed
+  VLF.DefinitionOne.Manuscript.probability : MeasureTheory.IsProbabilityMeasure μ
+  VLF.DefinitionOne.Manuscript.measurable : Measurable z
+  VLF.DefinitionOne.Manuscript.law : VLF.DefinitionOne.sourceLaw W a μ z
+  VLF.DefinitionOne.Manuscript.stopping : VLF.DefinitionOne.stoppingTime z T
+  VLF.DefinitionOne.Manuscript.finiteMean : MeasureTheory.Integrable (fun w => ↑(T w)) μ
+  VLF.DefinitionOne.Manuscript.meanBound : ∫ (w : Ω), ↑(T w) ∂μ ≤ N
+  VLF.DefinitionOne.Manuscript.errorBound : μ.real {w | VLF.DefinitionOne.guess a z T w ≠ (z w).1.2} ≤ e
+constructor:
+  VLF.DefinitionOne.Manuscript.mk {X Y Ω : Type} {M : ℕ} [MeasurableSpace Ω] [MeasurableSpace Y] {W : X → Y → ℝ}
+    {a : VLF.DefinitionOne.Maps X Y M} {N e : ℝ} {μ : MeasureTheory.Measure Ω} {z : Ω → VLF.Path Y M 3} {T : Ω → ℕ}
+    (positive : 0 < M) (budget : 0 < N) (tolerance : e ∈ Set.Icc 0 1) (seedPMF : InfoTheory.IsPMF a.seed)
+    (probability : MeasureTheory.IsProbabilityMeasure μ) (measurable : Measurable z)
+    (law : VLF.DefinitionOne.sourceLaw W a μ z) (stopping : VLF.DefinitionOne.stoppingTime z T)
+    (finiteMean : MeasureTheory.Integrable (fun w => ↑(T w)) μ) (meanBound : ∫ (w : Ω), ↑(T w) ∂μ ≤ N)
+    (errorBound : μ.real {w | VLF.DefinitionOne.guess a z T w ≠ (z w).1.2} ≤ e) :
+    VLF.DefinitionOne.Manuscript W a N e μ z T
+structure VLF.DefinitionOne.Corresponds {X Y Ω : Type} {M : ℕ} [MeasurableSpace Ω] [MeasurableSpace Y] (W : X → Y → ℝ)
+  (d : VLF.Code X Y M) (μ : MeasureTheory.Measure Ω) (z : Ω → VLF.Path Y M 3) (T : Ω → ℕ) : Prop
+number of parameters: 11
+fields:
+  VLF.DefinitionOne.Corresponds.reachesIff : ∀ (w : Ω) (n : ℕ), T w = n ↔ VLF.reaches d (z w) n
+  VLF.DefinitionOne.Corresponds.pathLaw : VLF.physical W d (MeasureTheory.Measure.map z μ)
+  VLF.DefinitionOne.Corresponds.atoms : ∀ (a : VLF.Atom Y M 3),
+      μ.real {w | VLF.DefinitionOne.finalAtom z T w = a} = VLF.mass W d a
+  VLF.DefinitionOne.Corresponds.events : ∀ (P : VLF.Atom Y M 3 → Prop),
+      μ.real {w | P (VLF.DefinitionOne.finalAtom z T w)} = VLF.prob W d P
+  VLF.DefinitionOne.Corresponds.expectedTime : ∫ (w : Ω), ↑(T w) ∂μ = VLF.mean W d
+  VLF.DefinitionOne.Corresponds.actualError : μ.real
+        {w | VLF.DefinitionOne.guess (VLF.DefinitionOne.maps d) z T w ≠ (z w).1.2} =
+      VLF.error W d
+  VLF.DefinitionOne.Corresponds.finitePosterior : ∀ (n : ℕ) (u : Fin 3) (y : VLF.Hist Y n),
+      VLF.DefinitionOne.posteriorAt μ z n u y = VLF.rho W d n u y
+  VLF.DefinitionOne.Corresponds.stoppedPosterior : ∀ (w : Ω),
+      VLF.DefinitionOne.posteriorAt μ z (T w) (z w).1.1 (VLF.cylinder (T w) (z w)).2 =
+        VLF.terminal W d (VLF.DefinitionOne.finalAtom z T w)
+  VLF.DefinitionOne.Corresponds.terminalTest : ∀ (m : Fin M) (B : Set (VLF.Atom Y M 3)),
+      MeasurableSet B →
+        μ.real {w | (z w).1.2 = m ∧ VLF.DefinitionOne.finalAtom z T w ∈ B} =
+          ∫ (w : Ω),
+            VLF.DefinitionOne.posteriorAt μ z (T w) (z w).1.1 (VLF.cylinder (T w) (z w)).2 m *
+              VLF.flag (VLF.DefinitionOne.finalAtom z T w ∈ B) ∂μ
+constructor:
+  VLF.DefinitionOne.Corresponds.mk {X Y Ω : Type} {M : ℕ} [MeasurableSpace Ω] [MeasurableSpace Y] {W : X → Y → ℝ}
+    {d : VLF.Code X Y M} {μ : MeasureTheory.Measure Ω} {z : Ω → VLF.Path Y M 3} {T : Ω → ℕ}
+    (reachesIff : ∀ (w : Ω) (n : ℕ), T w = n ↔ VLF.reaches d (z w) n)
+    (pathLaw : VLF.physical W d (MeasureTheory.Measure.map z μ))
+    (atoms : ∀ (a : VLF.Atom Y M 3), μ.real {w | VLF.DefinitionOne.finalAtom z T w = a} = VLF.mass W d a)
+    (events : ∀ (P : VLF.Atom Y M 3 → Prop), μ.real {w | P (VLF.DefinitionOne.finalAtom z T w)} = VLF.prob W d P)
+    (expectedTime : ∫ (w : Ω), ↑(T w) ∂μ = VLF.mean W d)
+    (actualError : μ.real {w | VLF.DefinitionOne.guess (VLF.DefinitionOne.maps d) z T w ≠ (z w).1.2} = VLF.error W d)
+    (finitePosterior :
+      ∀ (n : ℕ) (u : Fin 3) (y : VLF.Hist Y n), VLF.DefinitionOne.posteriorAt μ z n u y = VLF.rho W d n u y)
+    (stoppedPosterior :
+      ∀ (w : Ω),
+        VLF.DefinitionOne.posteriorAt μ z (T w) (z w).1.1 (VLF.cylinder (T w) (z w)).2 =
+          VLF.terminal W d (VLF.DefinitionOne.finalAtom z T w))
+    (terminalTest :
+      ∀ (m : Fin M) (B : Set (VLF.Atom Y M 3)),
+        MeasurableSet B →
+          μ.real {w | (z w).1.2 = m ∧ VLF.DefinitionOne.finalAtom z T w ∈ B} =
+            ∫ (w : Ω),
+              VLF.DefinitionOne.posteriorAt μ z (T w) (z w).1.1 (VLF.cylinder (T w) (z w)).2 m *
+                VLF.flag (VLF.DefinitionOne.finalAtom z T w ∈ B) ∂μ) :
+    VLF.DefinitionOne.Corresponds W d μ z T
+def VLF.DefinitionOne.manuscriptSizes : {X Y : Type} → [MeasurableSpace Y] → (X → Y → ℝ) → ℝ → ℝ → Set ℕ :=
+fun {X Y} [MeasurableSpace Y] W N e => {m | ∃ a Ω x μ z T, VLF.DefinitionOne.Manuscript W a N e μ z T}
+def VLF.ejs : {Y : Type} → {M : ℕ} → [Fintype Y] → (Fin M → ℝ) → (Fin M → Y → ℝ) → EReal :=
+fun {Y} {M} [Fintype Y] p P =>
+  if ∀ (i : Fin M), 0 < p i → InfoTheory.AbsCont (P i) (VLF.other p P i) then ↑(VLF.ejsReal p P) else ⊤
+def VLF.chiSq : {Y : Type} → [Fintype Y] → (Y → ℝ) → (Y → ℝ) → EReal :=
+fun {Y} [Fintype Y] p q => if InfoTheory.AbsCont p q then ↑(InfoTheory.chiSq p q) else ⊤
+def VLF.renyiD : {Y : Type} → [Fintype Y] → ℝ → (Y → ℝ) → (Y → ℝ) → EReal :=
+fun {Y} [Fintype Y] s p q => if InfoTheory.AbsCont p q then ↑(VLF.renyiDReal s p q) else ⊤
+def VLF.checkedConditional : {X Y : Type} →
+  {M : ℕ} → (X → Y → ℝ) → VLF.Code X Y M → (VLF.Atom Y M 3 → Prop) → (VLF.Atom Y M 3 → ℝ) → Option ℝ :=
+fun {X Y} {M} W d B f =>
+  if 0 < VLF.prob W d B then
+    Option.map (fun x => x / VLF.prob W d B) (VLF.checkedAverage W d fun a => f a * VLF.flag (B a))
+  else none
+def VLF.conditionalLimit : {X Y : Type} →
+  (X → Y → ℝ) →
+    (s : VLF.Family X Y) →
+      ((j : ℕ) → VLF.Atom Y (s.M j) 3 → Prop) → ((j : ℕ) → VLF.Atom Y (s.M j) 3 → ℝ) → (ℕ → ℝ) → ℝ → Prop :=
+fun {X Y} W s B f scale c =>
+  ∀ (t : ℝ),
+    0 < t →
+      ∀ᶠ (j : ℕ) in Filter.atTop,
+        ∃ v, VLF.checkedConditional W (s.code j) (B j) (f j) = some v ∧ 0 < scale j ∧ |v / scale j - c| < t
+def VLF.checkedAverage : {X Y : Type} →
+  {M S : ℕ} → (X → Y → ℝ) → VLF.Scheme X Y M S → (VLF.Atom Y M S → ℝ) → Option ℝ :=
+fun {X Y} {M S} W d f => if VLF.integrable W d f then some (VLF.avg W d f) else none
+def VLF.checkedMaximum : {X Y : Type} → [Fintype Y] → (X → Y → ℝ) → ℝ → ℝ → Option ℕ :=
+fun {X Y} [Fintype Y] W N e => if VLF.dmc W ∧ 0 < N ∧ e ∈ Set.Ico 0 1 then some (VLF.mStar W N e) else none
+def VLF.strictCapacityGap : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W => VLF.dmc W → 0 < InfoTheory.capacity W → ↑(InfoTheory.capacity W) < VLF.maxKL W
+def VLF.operationalMaximum : {X Y : Type} → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype Y] W =>
+  VLF.dmc W → ∀ (N e : ℝ), 0 < N → e ∈ Set.Ico 0 1 → IsGreatest (VLF.sizes W N e) (VLF.mStar W N e)
+def VLF.uniformAchievability : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ bar ∈ Set.Ioo 0 1,
+      ∃ K,
+        0 ≤ K ∧
+          ∀ η ∈ Set.Ioo 0 (VLF.cOne W),
+            ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (e : ℝ), VLF.inRange W bar η n e → VLF.lower W n e - K ≤ VLF.logM W (↑n) e
+def VLF.uniformConverse : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ bar ∈ Set.Ioo 0 1,
+      ∀ η ∈ Set.Ioo 0 (VLF.cOne W),
+        ∀ (δ : ℝ),
+          0 < δ →
+            ∀ᶠ (n : ℕ) in Filter.atTop,
+              ∀ (e : ℝ), VLF.inRange W bar η n e → VLF.logM W (↑n) e ≤ VLF.upper W n e + δ * VLF.scale n e
+def VLF.uniformExpansion : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ bar ∈ Set.Ioo 0 1,
+      ∀ η ∈ Set.Ioo 0 (VLF.cOne W),
+        ∀ (δ : ℝ),
+          0 < δ →
+            ∀ᶠ (n : ℕ) in Filter.atTop,
+              ∀ (e : ℝ), VLF.inRange W bar η n e → |VLF.logM W (↑n) e - VLF.center W n e| ≤ δ * VLF.scale n e
+def VLF.fundamentalExpansion : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W => VLF.uniformAchievability W ∧ VLF.uniformConverse W ∧ VLF.uniformExpansion W
+def VLF.sequenceExpansion : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ bar ∈ Set.Ioo 0 1,
+      ∀ η ∈ Set.Ioo 0 (VLF.cOne W),
+        ∀ (e : ℕ → ℝ),
+          (∀ (n : ℕ), 0 < n → 0 < e n) →
+            (∀ᶠ (n : ℕ) in Filter.atTop, VLF.inRange W bar η n (e n)) →
+              (fun n => VLF.logM W (↑n) (e n) - VLF.center W n (e n)) =o[Filter.atTop] fun n => VLF.scale n (e n)
+def VLF.fixedError : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ e ∈ Set.Ioo 0 1,
+      (fun n =>
+          VLF.logM W (↑n) e -
+            (↑n * InfoTheory.capacity W / (1 - e) - InfoTheory.capacity W / VLF.cOne W * Real.log ↑n)) =o[Filter.atTop]
+        fun n => Real.log ↑n
+def VLF.polynomialError : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ (β : ℝ),
+      0 < β →
+        (fun n =>
+            have e := ↑n ^ (-β);
+            VLF.logM W (↑n) e -
+              (↑n * InfoTheory.capacity W / (1 - e) -
+                InfoTheory.capacity W / VLF.cOne W * max 1 β * Real.log ↑n)) =o[Filter.atTop]
+          fun n => Real.log ↑n
+def VLF.exponentialError : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ E ∈ Set.Ioo 0 (VLF.cOne W),
+      ∀ (e r : ℕ → ℝ),
+        (r =o[Filter.atTop] fun n => ↑n) →
+          (∀ᶠ (n : ℕ) in Filter.atTop, e n = Real.exp (-E * ↑n + r n)) →
+            (fun n => VLF.logM W (↑n) (e n) - ↑n * InfoTheory.capacity W * (1 - E / VLF.cOne W)) =o[Filter.atTop]
+              fun n => ↑n
+def VLF.threeRegimes : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W => VLF.fixedError W ∧ VLF.polynomialError W ∧ VLF.exponentialError W
+def VLF.moderateDeviations : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ (r e : ℕ → ℝ),
+      (∀ (n : ℕ), 0 < n → 0 < r n) →
+        Filter.Tendsto r Filter.atTop (nhds 0) →
+          Filter.Tendsto (fun n => ↑n * r n / Real.log ↑n) Filter.atTop Filter.atTop →
+            (∀ᶠ (n : ℕ) in Filter.atTop, 0 < e n) →
+              ((fun n => Real.log (1 / e n) - VLF.cOne W / InfoTheory.capacity W * ↑n * r n) =o[Filter.atTop] fun n =>
+                  ↑n * r n) →
+                (fun n => VLF.logM W (↑n) (e n) - ↑n * (InfoTheory.capacity W - r n)) =o[Filter.atTop] fun n => ↑n * r n
+def VLF.stopFeedbackUpper : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ e ∈ Set.Ioo 0 1,
+      ∀ (δ : ℝ),
+        0 < δ →
+          ∀ᶠ (n : ℕ) in Filter.atTop,
+            ∀ (M : ℕ) (d : VLF.Code X Y M),
+              VLF.valid W d (↑n) e →
+                VLF.stopFeedback d →
+                  Real.log ↑M ≤
+                    ↑n * InfoTheory.capacity W / (1 - e) - InfoTheory.capacity W / VLF.cOne W * Real.log ↑n +
+                      δ * Real.log ↑n
+def VLF.firstOrderStructure : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  ∀ (e : ℝ) (s : VLF.Family X Y), VLF.firstOrder W e s → VLF.terminalLimits W e s ∧ VLF.timeLimits W s
+def VLF.secondOrderStructure : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  ∀ (e : ℝ) (s : VLF.Family X Y),
+    VLF.secondOrder W e s →
+      have l := fun j => Real.log (s.N j);
+      have r := fun j => VLF.radius (l j);
+      (fun j => s.N j - VLF.mean W (s.code j)) =o[Filter.atTop] l ∧
+        (fun j => VLF.confTime W (s.code j) (r j) - (1 - e) / VLF.cOne W * l j) =o[Filter.atTop] l ∧
+          (fun j => VLF.lowLoss W (s.code j) (r j)) =o[Filter.atTop] l ∧
+            (fun j => VLF.highInfo W (s.code j) (r j)) =o[Filter.atTop] l ∧
+              (fun j => VLF.highLoss W (s.code j) (r j)) =o[Filter.atTop] l
+def VLF.optimalCodeStructure : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W => VLF.firstOrderStructure W ∧ VLF.secondOrderStructure W
+def VLF.BEC.minimumLength : Prop :=
+∀ (M : ℕ),
+  2 ≤ M →
+    ∀ δ ∈ Set.Ico 0 1,
+      ∀ (e : ℝ),
+        (e ∈ Set.Icc 0 (1 - 1 / ↑M) → IsLeast (VLF.BEC.lengths M δ e) (VLF.BEC.optimum M δ e)) ∧
+          (e ∈ Set.Icc (1 - 1 / ↑M) 1 → IsLeast (VLF.BEC.lengths M δ e) 0)
+def VLF.BEC.fixedErrorExpansion : Prop :=
+∀ δ ∈ Set.Ico 0 1,
+  ∀ e ∈ Set.Ico 0 1,
+    (fun N =>
+        VLF.logM (InfoTheory.CoverThomas.bec δ) N e -
+          N * InfoTheory.capacity (InfoTheory.CoverThomas.bec δ) / (1 - e)) =O[Filter.atTop]
+      fun x => 1
+def VLF.paddedPosterior : {X Y : Type} → [Fintype Y] → [MeasurableSpace Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype Y] [MeasurableSpace Y] W =>
+  MeasurableSingletonClass Y →
+    VLF.dmc W →
+      ∀ (M : ℕ) (d : VLF.Code X Y M),
+        VLF.regular W d →
+          Measurable VLF.τ ∧
+            Measurable (VLF.estimate d) ∧
+              ∀ (m : Fin M),
+                (Measurable fun a => VLF.terminal W d a m) ∧
+                  ∀ (B : Set (VLF.Atom Y M 3)),
+                    MeasurableSet B →
+                      (VLF.prob W d fun a => VLF.msg a = m ∧ a ∈ B) =
+                        VLF.avg W d fun a => VLF.terminal W d a m * VLF.flag (a ∈ B)
+def VLF.mapOptimality : {X Y : Type} → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype Y] W =>
+  VLF.dmc W →
+    ∀ (M : ℕ) (d : VLF.Code X Y M),
+      VLF.regular W d →
+        (∀ (n : ℕ) (u : Fin 3) (y : VLF.Hist Y n),
+            have p := VLF.rho W d n u y;
+            InfoTheory.IsPMF p ∧ IsLeast {m | p m = VLF.peak p} ((VLF.mapCode W d).dec n u y)) ∧
+          VLF.regular W (VLF.mapCode W d) ∧
+            VLF.mean W (VLF.mapCode W d) = VLF.mean W d ∧
+              VLF.error W (VLF.mapCode W d) = VLF.prob W d (VLF.wrong W d) ∧
+                VLF.prob W d (VLF.wrong W d) = VLF.avg W d (VLF.risk W d) ∧
+                  VLF.avg W d (VLF.risk W d) ≤ VLF.error W d ∧
+                    ∀ (f : VLF.Atom Y M 3 → ℝ),
+                      (∀ (a b : VLF.Atom Y M 3), VLF.padded a = VLF.padded b → f a = f b) →
+                        VLF.integrable W d f →
+                          VLF.onEvent W d (VLF.wrong W d) f = VLF.avg W d fun a => f a * VLF.risk W d a
+def VLF.bayesStep : {X Y : Type} → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype Y] W =>
+  VLF.dmc W →
+    ∀ (M : ℕ) (d : VLF.Code X Y M),
+      VLF.regular W d →
+        ∀ (n : ℕ) (u : Fin 3) (y : VLF.Hist Y n) (z : Y),
+          have obs := VLF.observation W d (n + 1);
+          have past := VLF.rho W d n u y;
+          have P := fun m => W (d.enc n (u, m) y);
+          0 < InfoTheory.outDist (InfoTheory.uniformPMF (Fin M)) obs (u, Fin.snoc y z) →
+            0 < InfoTheory.outDist past P z ∧ VLF.rho W d (n + 1) u (Fin.snoc y z) = InfoTheory.posterior past P z
+def VLF.oneStepShannon : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.dmc W →
+    ∀ (M : ℕ) (p : Fin M → ℝ) (x : Fin M → X),
+      InfoTheory.IsPMF p →
+        have P := W ∘ x;
+        -VLF.change p P InfoTheory.entropy = InfoTheory.mutualInfoOf p P ∧
+          InfoTheory.mutualInfoOf p P = ∑ m, p m * InfoTheory.relEntropyReal (P m) (InfoTheory.outDist p P) ∧
+            0 ≤ InfoTheory.mutualInfoOf p P ∧ InfoTheory.mutualInfoOf p P ≤ InfoTheory.capacity W
+def VLF.sibsonMaximum : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.dmc W →
+    ∀ (α : ℝ), 1 < α → IsGreatest {z | ∃ p, InfoTheory.IsPMF p ∧ VLF.sibson W α p = z} (VLF.sibsonCapacity W α)
+def VLF.stoppedRenyi : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.dmc W →
+    ∀ (M : ℕ) (d : VLF.Code X Y M),
+      VLF.regular W d → ∀ (α : ℝ), 1 < α → Real.log ↑M - VLF.terminalR W d α ≤ VLF.sibsonCapacity W α * VLF.mean W d
+def VLF.sibsonExcess : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.dmc W →
+    ∀ (p : X → ℝ),
+      VLF.optimal W p →
+        ∀ (s : ℝ), 0 < s → VLF.sibsonCapacity W (1 + s) ≤ InfoTheory.capacity W + s * VLF.bCh W p ^ 2 / 8
+def VLF.comparisonExample : Prop :=
+∀ (M : ℕ),
+  3 ≤ M →
+    ∀ (i : Fin M) (s : ℝ),
+      0 < s →
+        have p := fun j => if j = i then 1 / 2 else 1 / (2 * (↑M - 1));
+        InfoTheory.IsPMF p ∧
+          VLF.θ p = 1 / 2 ∧
+            InfoTheory.entropy p - VLF.renyi (1 + s) p = Real.log (Real.cosh (s * VLF.width M / 2)) / s ∧
+              InfoTheory.entropy p - VLF.renyi (VLF.orderM M) p = VLF.kappa * VLF.width M / 2
+def VLF.endpointPenalty : Prop :=
+0 < VLF.kappa ∧
+  (∀ t ∈ Set.Icc 0 1, VLF.kappa * t * (1 - t) ≤ VLF.kappa * min t (1 - t) ∧ VLF.kappa * min t (1 - t) ≤ t - VLF.psi t) ∧
+    ∀ (M : ℕ),
+      3 ≤ M →
+        ∀ (p : Fin M → ℝ), InfoTheory.IsPMF p → VLF.renyi (VLF.orderM M) p ≤ VLF.width M * VLF.psi (VLF.θ p) + VLF.cZero
+def VLF.pointwiseRenyi : Prop :=
+∀ (M : ℕ),
+  3 ≤ M →
+    ∀ (p : Fin M → ℝ),
+      InfoTheory.IsPMF p →
+        VLF.renyi (VLF.orderM M) p ≤
+          VLF.θ p * VLF.width M - VLF.kappa * VLF.θ p * (1 - VLF.θ p) * VLF.width M + VLF.cZero
+def VLF.stoppedShannon : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.dmc W →
+    ∀ (M : ℕ) (d : VLF.Code X Y M),
+      VLF.regular W d →
+        VLF.integrable W d (VLF.stopped W d InfoTheory.mutualInfoOf) ∧
+          Real.log ↑M - VLF.terminalH W d = VLF.accumulated W d InfoTheory.mutualInfoOf ∧
+            VLF.terminalH W d ≤ Real.binEntropy (VLF.error W d) + VLF.error W d * VLF.width M ∧
+              (1 - VLF.error W d) * Real.log ↑M ≤ InfoTheory.capacity W * VLF.mean W d + Real.binEntropy (VLF.error W d)
+def VLF.deficitIdentity : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.dmc W →
+    ∀ (M : ℕ) (d : VLF.Code X Y M) (N e : ℝ),
+      VLF.valid W d N e →
+        3 ≤ M →
+          e < 1 - 1 / ↑M →
+            have slack := Real.binEntropy e + e * Real.log ↑M - VLF.terminalH W d;
+            VLF.fanoDeficit W N M e = InfoTheory.capacity W * (N - VLF.mean W d) + VLF.deficit W d + slack ∧
+              0 ≤ slack ∧ 0 ≤ VLF.deficit W d ∧ VLF.deficit W d ≤ VLF.fanoDeficit W N M e
+def VLF.terminalConcentration : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.dmc W →
+    0 < InfoTheory.capacity W →
+      ∀ (p : X → ℝ),
+        VLF.optimal W p →
+          ∀ (M : ℕ) (d : VLF.Code X Y M) (N e : ℝ),
+            VLF.valid W d N e →
+              3 ≤ M →
+                e < 1 - 1 / ↑M →
+                  VLF.polarMoment W d ≤
+                    (VLF.bCh W p ^ 2 * N / (4 * VLF.width M) + VLF.fanoDeficit W N M e + VLF.cZero) /
+                      (VLF.kappa * VLF.width M)
+def VLF.scalarBound : Prop :=
+∀ (Ω : Type) [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ] (Z : Ω → ℝ)
+  (e : ℝ),
+  Measurable Z →
+    (∀ᵐ (w : Ω) ∂μ, Z w ∈ Set.Icc 0 1) →
+      ∫ (w : Ω), Z w ∂μ ≤ e →
+        have v := ∫ (w : Ω), Z w * (1 - Z w) ∂μ;
+        0 < v →
+          v < (1 - e) / 4 →
+            ENNReal.ofReal ((1 - e - 2 * v) * Real.log ((1 - e - 2 * v) / (2 * v)) - Real.exp (-1)) ≤
+              ∫⁻ (w : Ω), VLF.weightedLog (Z w) ∂μ
+def VLF.supportFacts : {X Y : Type} → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype Y] W =>
+  VLF.dmc W →
+    (VLF.finiteCOne W ↔ VLF.sameSupport W) ∧
+      (VLF.finiteCOne W →
+        0 < VLF.lambdaMin W ∧
+          VLF.lambdaMin W ≤ 1 ∧
+            ∀ (M : ℕ) (d : VLF.Code X Y M),
+              2 ≤ M → VLF.regular W d → ∀ (n : ℕ) (u : Fin 3) (y : VLF.Hist Y n), VLF.interior (VLF.rho W d n u y))
+def VLF.oneStepDrifts : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ (M : ℕ) (p : Fin M → ℝ) (x : Fin M → X),
+      VLF.interior p →
+        have P := W ∘ x;
+        VLF.potential p = InfoTheory.entropy p + VLF.odds p ∧
+          (1 - VLF.θ p) * Real.log (1 / VLF.θ p) ≤ VLF.potential p ∧
+            VLF.change p P VLF.potential = VLF.gap p P ∧
+              0 ≤ VLF.gap p P ∧
+                VLF.ejsReal p P ≤ VLF.cOne W ∧
+                  VLF.change p P VLF.square = ∑ m, p m ^ 2 * (VLF.chiSq (P m) (InfoTheory.outDist p P)).toReal ∧
+                    0 ≤ VLF.change p P VLF.square ∧
+                      ∀ r ∈ Set.Ioo 0 (1 / 2),
+                        (¬VLF.high r p → VLF.gap p P ≤ VLF.penalty W r * VLF.change p P VLF.square) ∧
+                          (VLF.high r p → InfoTheory.mutualInfoOf p P ≤ VLF.cost X r)
+def VLF.oneMessage : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ (M : ℕ) (p : Fin M → ℝ) (x : Fin M → X),
+      VLF.interior p →
+        ∀ (m : Fin M),
+          have P := W ∘ x;
+          have q := InfoTheory.outDist p P;
+          have t := p m / (1 - p m);
+          have l := fun y => P m y / q y - 1;
+          InfoTheory.expect (P m) l = InfoTheory.chiSq (P m) q ∧
+            (InfoTheory.expect (P m) fun y => l y ^ 2) ≤ InfoTheory.chiSq (P m) q / VLF.lambdaMin W ∧
+              InfoTheory.relEntropyReal (P m) (VLF.other p P m) - InfoTheory.relEntropyReal (P m) q ≤
+                (t + t ^ 2 / (2 * VLF.lambdaMin W ^ 3)) * InfoTheory.chiSq (P m) q
+def VLF.stoppedDrifts : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ (M : ℕ) (d : VLF.Code X Y M),
+      3 ≤ M →
+        VLF.regular W d →
+          VLF.integrable W d (VLF.stopped W d VLF.ejsReal) ∧
+            VLF.integrable W d (VLF.stopped W d VLF.gap) ∧
+              (VLF.accumulated W d fun p P => VLF.change p P VLF.square) ≤ 1 ∧
+                ∀ r ∈ Set.Ioo 0 (1 / 2),
+                  VLF.cost X r < InfoTheory.capacity W →
+                    0 ≤ VLF.lowGap W d r ∧
+                      VLF.lowGap W d r ≤ VLF.penalty W r ∧
+                        VLF.terminalL W d - VLF.initialL M ≤ VLF.lowGap W d r + VLF.highGap W d r ∧
+                          VLF.highGap W d r / VLF.cOne W ≤ VLF.confTime W d r ∧
+                            VLF.confTime W d r ≤ VLF.deficit W d / (InfoTheory.capacity W - VLF.cost X r) ∧
+                              VLF.cOne W * VLF.confTime W d r - VLF.highGap W d r =
+                                VLF.highLoss W d r + VLF.highInfo W d r
+def VLF.driftComparison : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ (M : ℕ) (d : VLF.Code X Y M),
+      3 ≤ M →
+        VLF.regular W d →
+          (VLF.integrable W d fun a => VLF.potential (VLF.terminal W d a)) ∧
+            ∀ r ∈ Set.Ioo 0 (1 / 2),
+              VLF.cost X r < InfoTheory.capacity W →
+                (InfoTheory.capacity W - VLF.cost X r) / VLF.cOne W *
+                    max (VLF.terminalL W d - VLF.initialL M - VLF.penalty W r) 0 ≤
+                  VLF.deficit W d
+def VLF.competitiveScale : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ bar ∈ Set.Ioo 0 1,
+      ∀ η ∈ Set.Ioo 0 (VLF.cOne W),
+        ∃ c D,
+          0 < c ∧
+            0 < D ∧
+              ∀ᶠ (n : ℕ) in Filter.atTop,
+                ∀ (e : ℝ),
+                  VLF.inRange W bar η n e →
+                    ∀ (M : ℕ) (d : VLF.Code X Y M),
+                      VLF.valid W d (↑n) e →
+                        VLF.upper W n e ≤ Real.log ↑M →
+                          3 ≤ M ∧
+                            e < 1 - 1 / ↑M ∧
+                              c * ↑n ≤ VLF.width M ∧
+                                VLF.width M ≤ D * ↑n ∧
+                                  VLF.fanoDeficit W (↑n) M e ≤
+                                    (1 - e) * (InfoTheory.capacity W / VLF.cOne W) * VLF.scale n e
+def VLF.lengthPotential : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ bar ∈ Set.Ioo 0 1,
+      ∀ (c D : ℝ),
+        0 < c →
+          0 < D →
+            ∃ K,
+              0 < K ∧
+                ∀ᶠ (N : ℝ) in Filter.atTop,
+                  ∀ e ∈ Set.Icc 0 bar,
+                    ∀ (M : ℕ) (d : VLF.Code X Y M),
+                      VLF.valid W d N e →
+                        3 ≤ M →
+                          c * N ≤ VLF.width M →
+                            VLF.fanoDeficit W N M e ≤ D * Real.log N →
+                              0 < VLF.polarMoment W d ∧
+                                VLF.polarMoment W d ≤ K * Real.log N / N ∧
+                                  (1 - e) * Real.log N - K * Real.log (Real.log N) ≤ VLF.terminalL W d
+def VLF.reliabilityPotential : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ (M : ℕ) (d : VLF.Code X Y M) (N e : ℝ),
+      3 ≤ M → VLF.valid W d N e → 0 < e → e < 1 → (1 - e) * Real.log (1 / e) ≤ VLF.terminalL W d
+def VLF.thresholdLimits : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    (∀ᶠ (a : ℝ) in Filter.atTop, VLF.radius a ∈ Set.Ioo 0 (1 / 2) ∧ VLF.cost X (VLF.radius a) < InfoTheory.capacity W) ∧
+      Filter.Tendsto (fun a => VLF.cost X (VLF.radius a)) Filter.atTop (nhds 0) ∧
+        (fun a => VLF.penalty W (VLF.radius a)) =o[Filter.atTop] fun a => a
+def VLF.uniformDeficit : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ bar ∈ Set.Ioo 0 1,
+      ∀ η ∈ Set.Ioo 0 (VLF.cOne W),
+        ∀ (δ : ℝ),
+          0 < δ →
+            ∀ᶠ (n : ℕ) in Filter.atTop,
+              ∀ (e : ℝ),
+                VLF.inRange W bar η n e →
+                  ∀ (M : ℕ) (d : VLF.Code X Y M),
+                    VLF.valid W d (↑n) e →
+                      VLF.upper W n e ≤ Real.log ↑M →
+                        ((1 - e) * (InfoTheory.capacity W / VLF.cOne W) - δ) * VLF.scale n e ≤ VLF.deficit W d
+def VLF.correctTime : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.dmc W →
+    0 < InfoTheory.capacity W →
+      ∃ K m₀,
+        0 < K ∧
+          2 ≤ m₀ ∧
+            ∀ (M : ℕ) (d : VLF.Code X Y M),
+              m₀ ≤ M →
+                VLF.regular W d →
+                  (1 - VLF.error W d) * Real.log ↑M / InfoTheory.capacity W - K * √(Real.log ↑M) ≤
+                    VLF.timeOn W d fun a => VLF.estimate d a = VLF.msg a
+def VLF.branchMeans : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  ∀ (e : ℝ) (s : VLF.Family X Y),
+    VLF.firstOrder W e s →
+      have d := s.code;
+      have f := fun j a => ↑(VLF.τ a);
+      Filter.Tendsto (fun j => VLF.conditional W (d j) (VLF.ambiguous W (d j)) (f j) / s.N j) Filter.atTop (nhds 0) ∧
+        Filter.Tendsto (fun j => VLF.conditional W (d j) (VLF.clearEvent W (d j)) (f j) / s.N j) Filter.atTop
+          (nhds (1 / (1 - e)))
+def VLF.saturation : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  ∀ (e : ℝ) (s : VLF.Family X Y),
+    VLF.secondOrder W e s →
+      have l := fun j => Real.log (s.N j);
+      have r := fun j => VLF.radius (l j);
+      have a := fun j => (1 - e) * (InfoTheory.capacity W / VLF.cOne W) * l j;
+      (∀ᶠ (j : ℕ) in Filter.atTop,
+          3 ≤ s.M j ∧ 1 < l j ∧ r j ∈ Set.Ioo 0 (1 / 2) ∧ VLF.cost X (r j) < InfoTheory.capacity W) ∧
+        (fun j => VLF.fanoDeficit W (s.N j) (s.M j) e - a j) =o[Filter.atTop] l ∧
+          ((fun j => VLF.polarMoment W (s.code j)) =O[Filter.atTop] fun j => l j / s.N j) ∧
+            (fun j => VLF.deficit W (s.code j) - a j) =o[Filter.atTop] l ∧
+              (fun j => VLF.lowGap W (s.code j) (r j)) =o[Filter.atTop] l ∧
+                (fun j => VLF.highGap W (s.code j) (r j) - (1 - e) * l j) =o[Filter.atTop] l
+def VLF.BEC.uniformPrefixLength : Prop :=
+∀ (s : ℕ), 1 ≤ s → IsLeast {t | ∃ c, InfoTheory.IsPrefixCode c ∧ t = ∑ i, ↑(c i).length} (VLF.BEC.total s)
+def VLF.BEC.pathIncrement : Prop :=
+∀ (s : ℕ),
+  2 ≤ s →
+    have diff := VLF.BEC.total (s + 1) / ↑s - VLF.BEC.total s / (↑s - 1);
+    diff = (2 ^ (VLF.BEC.k s + 1) - (↑(VLF.BEC.k s) + 2)) / (↑s * (↑s - 1)) ∧ 0 < diff
+def VLF.BEC.pathwiseLength : Prop :=
+∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (t : Fin M → List Bool),
+      VLF.BEC.distinctPrefix t →
+        have K := VLF.BEC.countWords t;
+        have L := (∑ m, ↑(t m).length) / ↑M;
+        have B := (↑K - 1) / (↑M - 1) * VLF.BEC.ell M;
+        B ≤ L ∧ (B = L → K = 1 ∨ K = M)
+def VLF.BEC.counterfactualPrefix : Prop :=
+∀ (M : ℕ) (d : VLF.Code Bool VLF.BEC.Erased M) (u : Fin 3) (b : ℕ → Bool) (n : Fin M → ℕ)
+  (y : (m : Fin M) → VLF.Hist VLF.BEC.Erased (n m)),
+  (∀ (m : Fin M), VLF.BEC.follows d u b m (n m) (y m)) →
+    have t := fun m => VLF.BEC.received (y m);
+    have g := fun m => d.dec (n m) u (y m);
+    VLF.BEC.distinctPrefix t ∧ (∀ (i j : Fin M), t i = t j → g i = g j) ∧ {m | g m = m}.card ≤ VLF.BEC.countWords t
+def VLF.BEC.stoppedCount : Prop :=
+∀ (M : ℕ),
+  2 ≤ M →
+    ∀ δ ∈ Set.Ico 0 1,
+      ∀ (d : VLF.Code Bool VLF.BEC.Erased M),
+        VLF.regular (InfoTheory.CoverThomas.bec δ) d →
+          VLF.BEC.receivedMean δ d = (1 - δ) * VLF.mean (InfoTheory.CoverThomas.bec δ) d ∧
+            VLF.BEC.transmit M (VLF.error (InfoTheory.CoverThomas.bec δ) d) * VLF.BEC.ell M ≤ VLF.BEC.receivedMean δ d
+def VLF.BEC.guessMixture : Prop :=
+∀ (M : ℕ),
+  2 ≤ M →
+    ∀ δ ∈ Set.Ico 0 1,
+      ∀ (d : VLF.Scheme Bool VLF.BEC.Erased M 2),
+        VLF.regular (InfoTheory.CoverThomas.bec δ) d →
+          VLF.error (InfoTheory.CoverThomas.bec δ) d = 0 →
+            ∀ q ∈ Set.Icc 0 1,
+              ∃ c,
+                VLF.regular (InfoTheory.CoverThomas.bec δ) c ∧
+                  VLF.error (InfoTheory.CoverThomas.bec δ) c = (1 - q) * (1 - 1 / ↑M) ∧
+                    VLF.mean (InfoTheory.CoverThomas.bec δ) c = q * VLF.mean (InfoTheory.CoverThomas.bec δ) d
+def VLF.Ach.designFacts : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  InfoTheory.IsChannel W →
+    0 < InfoTheory.capacity W →
+      VLF.finiteCOne W →
+        InfoTheory.capacity W < VLF.cOne W ∧
+          (∃ p a r, VLF.Ach.design W p a r) ∧
+            ∀ (p : X → ℝ) (a r : X),
+              VLF.Ach.design W p a r →
+                0 < InfoTheory.relEntropyReal (W r) (W a) ∧
+                  ∑ z, InfoTheory.jointOf p W z * VLF.Ach.communication W p z = InfoTheory.capacity W ∧
+                    ∑ y, W a y * VLF.Ach.confirmation W a r y = VLF.cOne W ∧
+                      ∑ y, W r y * VLF.Ach.confirmation W r a y = InfoTheory.relEntropyReal (W r) (W a)
+def VLF.Ach.reduceSeeds : {X Y : Type} → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype Y] W =>
+  InfoTheory.IsChannel W →
+    ∀ (M S : ℕ) (d : VLF.Scheme X Y M S),
+      VLF.regular W d → ∃ d', VLF.regular W d' ∧ VLF.mean W d' = VLF.mean W d ∧ VLF.error W d' = VLF.error W d
+def VLF.Ach.tuning : Prop :=
+∀ (M : ℕ) (s : ℝ),
+  2 ≤ M →
+    1 < s →
+      0 < VLF.Ach.gammaOne M s ∧
+        VLF.Ach.gammaOne M s < VLF.Ach.gammaTwo M s ∧
+          0 < VLF.Ach.accept s ∧
+            VLF.Ach.residual M (VLF.Ach.gammaOne M s) (VLF.Ach.gammaTwo M s) (VLF.Ach.accept s) = Real.exp (-s) ∧
+              VLF.Ach.mTilde M * Real.exp (-VLF.Ach.gammaOne M s) = 1 / s ∧
+                VLF.Ach.gammaTwo M s - VLF.Ach.gammaOne M s = VLF.Ach.accept s
+def VLF.Ach.durationEstimate : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  InfoTheory.IsChannel W →
+    0 < InfoTheory.capacity W →
+      VLF.finiteCOne W → ∀ (p : X → ℝ) (a r : X), VLF.Ach.design W p a r → ∃ K, 0 < K ∧ VLF.Ach.durationBound W p a r K
+def VLF.Ach.growth : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  InfoTheory.IsChannel W →
+    0 < InfoTheory.capacity W →
+      VLF.finiteCOne W →
+        ∀ (K bar η : ℝ),
+          0 < K →
+            0 < bar →
+              bar < 1 →
+                0 < η →
+                  η < VLF.cOne W →
+                    ∃ D,
+                      0 < D ∧
+                        ∀ᶠ (n : ℕ) in Filter.atTop,
+                          ∀ (e : ℝ),
+                            VLF.inRange W bar η n e →
+                              InfoTheory.capacity W * η / VLF.cOne W * ↑n - D * Real.log ↑n ≤ VLF.Ach.exponent W K n e ∧
+                                0 < VLF.Ach.exponent W K n e
+def VLF.Ach.rounding : Prop :=
+∀ (t : ℝ),
+  0 < t → 2 ≤ VLF.Ach.rounded t ∧ Real.log (VLF.Ach.mTilde (VLF.Ach.rounded t)) ≤ t ∧ t < Real.log ↑(VLF.Ach.rounded t)
+def VLF.Ach.uniformWitness : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  InfoTheory.IsChannel W →
+    0 < InfoTheory.capacity W →
+      VLF.finiteCOne W →
+        ∃ p a r K,
+          VLF.Ach.design W p a r ∧
+            0 < K ∧
+              VLF.Ach.durationBound W p a r K ∧
+                ∀ (bar : ℝ),
+                  0 < bar →
+                    bar < 1 →
+                      0 < VLF.Ach.loss W K bar ∧
+                        ∀ (η : ℝ),
+                          0 < η →
+                            η < VLF.cOne W →
+                              ∀ᶠ (n : ℕ) in Filter.atTop,
+                                ∀ (e : ℝ), VLF.inRange W bar η n e → VLF.Ach.witness W p a r K bar n e
+def VLF.oneStepRenyi : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.dmc W →
+    ∀ (M : ℕ) (p : Fin M → ℝ) (x : Fin M → X) (α : ℝ),
+      InfoTheory.IsPMF p →
+        1 < α →
+          have P := W ∘ x;
+          have q := InfoTheory.outDist p P;
+          have a := InfoTheory.dist (VLF.tilt α p) x;
+          have b := VLF.normalizedRoot W α a;
+          InfoTheory.IsPMF a ∧
+            InfoTheory.IsPMF b ∧
+              InfoTheory.AbsCont q b ∧
+                -VLF.change p P (VLF.renyi α) = VLF.sibson W α a - α / (α - 1) * InfoTheory.relEntropyReal q b ∧
+                  -VLF.change p P (VLF.renyi α) ≤ VLF.sibsonCapacity W α
+def VLF.rowRenyi : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.dmc W →
+    ∀ (p : X → ℝ),
+      VLF.optimal W p →
+        ∀ (s : ℝ),
+          0 < s →
+            ∀ (x : X),
+              InfoTheory.AbsCont (W x) (InfoTheory.outDist p W) ∧
+                VLF.renyiDReal s (W x) (InfoTheory.outDist p W) =
+                    Real.log (InfoTheory.expect (W x) fun y => Real.exp (s * VLF.density W p x y)) / s ∧
+                  VLF.renyiDReal s (W x) (InfoTheory.outDist p W) ≤ InfoTheory.capacity W + s * VLF.bCh W p ^ 2 / 8
+def VLF.Early.martingaleSteps : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.dmc W →
+    0 < InfoTheory.capacity W →
+      ∀ (p : X → ℝ),
+        VLF.optimal W p →
+          (∀ (x : X),
+              VLF.Early.drift W p x = InfoTheory.relEntropyReal (W x) (InfoTheory.outDist p W) ∧
+                VLF.Early.drift W p x ≤ InfoTheory.capacity W ∧
+                  ∀ (y y' : Y), 0 < W x y → 0 < W x y' → |VLF.density W p x y - VLF.density W p x y'| ≤ VLF.bCh W p) ∧
+            ∀ (M : ℕ) (d : VLF.Code X Y M),
+              VLF.regular W d →
+                ∀ (n : ℕ) (z : VLF.Early.Window Y M n),
+                  (InfoTheory.expect (W (d.enc n z.1 z.2)) fun y => VLF.Early.centered W p d (z.1, Fin.snoc z.2 y)) =
+                      VLF.Early.centered W p d z ∧
+                    VLF.Early.infoSum W p d z - ↑n * InfoTheory.capacity W ≤ VLF.Early.centered W p d z
+def VLF.Early.fixedTimeTail : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.dmc W →
+    0 < InfoTheory.capacity W →
+      ∀ (p : X → ℝ),
+        VLF.optimal W p →
+          ∀ (M : ℕ) (d : VLF.Code X Y M),
+            VLF.regular W d →
+              ∀ (n : ℕ),
+                (0 < VLF.bCh W p →
+                    0 < n →
+                      ∀ (a : ℝ),
+                        0 < a →
+                          (VLF.Early.eventProb (VLF.Early.physicalAt W d n) fun z =>
+                              a ≤ VLF.Early.infoSum W p d z - ↑n * InfoTheory.capacity W) ≤
+                            Real.exp (-(2 * a ^ 2) / (↑n * VLF.bCh W p ^ 2))) ∧
+                  (VLF.bCh W p = 0 →
+                    ∀ (z : VLF.Early.Window Y M n),
+                      0 < VLF.Early.physicalAt W d n z → VLF.Early.infoSum W p d z ≤ ↑n * InfoTheory.capacity W)
+def VLF.Early.lawComparison : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.dmc W →
+    0 < InfoTheory.capacity W →
+      ∀ (p : X → ℝ),
+        VLF.optimal W p →
+          ∀ (M : ℕ) (d : VLF.Code X Y M),
+            VLF.regular W d →
+              ∀ (n : ℕ),
+                have P := VLF.Early.physicalAt W d n;
+                have Q := VLF.Early.referenceAt W p d n;
+                have L := VLF.Early.likelihood W p d;
+                InfoTheory.IsPMF P ∧
+                  InfoTheory.IsPMF Q ∧
+                    (∀ (z : VLF.Early.Window Y M n), P z = Q z * L z) ∧
+                      (∀ (z : VLF.Early.Window Y M n), 0 < P z → 0 < L z ∧ Real.log (L z) = VLF.Early.infoSum W p d z) ∧
+                        (∀ (hM : 0 < M) (z : VLF.Early.Window Y M n),
+                            VLF.Early.hit d z ↔
+                              (∃ m, VLF.Early.doneAs d z.1.1 z.2 m) ∧
+                                VLF.Early.truncatedDecoder d hM z.1.1 z.2 = z.1.2) ∧
+                          VLF.Early.earlySuccess W d n = VLF.Early.eventProb P (VLF.Early.hit d) ∧
+                            VLF.Early.eventProb Q (VLF.Early.hit d) ≤ 1 / ↑M ∧
+                              ∀ (ξ : ℝ),
+                                0 < ξ →
+                                  have B := fun z => VLF.Early.hit d z ∧ L z < ↑M * Real.exp (-ξ);
+                                  (VLF.Early.eventProb P B = InfoTheory.expect Q fun z => L z * VLF.flag (B z)) ∧
+                                    VLF.Early.eventProb P B ≤
+                                        ↑M * Real.exp (-ξ) * VLF.Early.eventProb Q (VLF.Early.hit d) ∧
+                                      VLF.Early.eventProb P B ≤ Real.exp (-ξ)
+def VLF.Early.changeOfMeasure : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.dmc W →
+    0 < InfoTheory.capacity W →
+      ∀ (p : X → ℝ),
+        VLF.optimal W p →
+          ∀ (M : ℕ) (d : VLF.Code X Y M),
+            VLF.regular W d →
+              ∀ (n : ℕ) (ξ : ℝ), 0 < ξ → VLF.Early.earlySuccess W d n ≤ VLF.Early.tail W p d n ξ + Real.exp (-ξ)
+def VLF.Early.thresholdGap : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.dmc W →
+    0 < InfoTheory.capacity W →
+      ∀ᶠ (M : ℕ) in Filter.atTop,
+        ∀ (n j : ℕ),
+          n + 1 + j = VLF.Early.cutoff W M →
+            2 * VLF.Early.slack M / InfoTheory.capacity W ≤ ↑j →
+              InfoTheory.capacity W * (1 + ↑j) - VLF.Early.slack M ≤
+                  Real.log ↑M - VLF.Early.slack M - ↑n * InfoTheory.capacity W ∧
+                InfoTheory.capacity W * ↑j / 2 ≤ InfoTheory.capacity W * (1 + ↑j) - VLF.Early.slack M
+def VLF.Early.gaussianSum : Prop :=
+∀ (c : ℝ),
+  0 < c →
+    ∃ K,
+      0 < K ∧
+        ∀ᶠ (M : ℕ) in Filter.atTop,
+          have f := fun j => Real.exp (-(c * ↑j ^ 2) / Real.log ↑M);
+          Summable f ∧ ∑' (j : ℕ), f j ≤ K * √(Real.log ↑M)
+def VLF.Early.aggregate : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.dmc W →
+    0 < InfoTheory.capacity W →
+      ∀ (p : X → ℝ),
+        VLF.optimal W p →
+          ∃ K,
+            0 < K ∧
+              ∀ᶠ (M : ℕ) in Filter.atTop,
+                0 < VLF.Early.slack M ∧
+                  ↑(VLF.Early.cutoff W M) * Real.exp (-VLF.Early.slack M) ≤ K / Real.log ↑M ∧
+                    ∀ (d : VLF.Code X Y M),
+                      VLF.regular W d →
+                        VLF.Early.tail W p d 0 (VLF.Early.slack M) = 0 ∧
+                          ∑ n ∈ Finset.range (VLF.Early.cutoff W M), VLF.Early.tail W p d n (VLF.Early.slack M) ≤
+                            K * √(Real.log ↑M)
+def VLF.Early.layerCake : {X Y : Type} → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype Y] W =>
+  VLF.dmc W →
+    ∀ (M : ℕ) (d : VLF.Code X Y M),
+      VLF.regular W d →
+        have T := VLF.timeOn W d fun a => VLF.estimate d a = VLF.msg a;
+        HasSum (fun n => VLF.prob W d fun a => VLF.estimate d a = VLF.msg a ∧ n < VLF.τ a) T ∧
+          ∀ (k : ℕ), ↑k * (1 - VLF.error W d) - ∑ n ∈ Finset.range k, VLF.Early.earlySuccess W d n ≤ T
+def VLF.Ach.yavasTanInput : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  InfoTheory.IsChannel W →
+    0 < InfoTheory.capacity W →
+      VLF.finiteCOne W →
+        ∀ (p : X → ℝ) (a r : X),
+          VLF.Ach.design W p a r →
+            ∀ (M : ℕ) (g₁ g₂ aA aR e₀ : ℝ),
+              2 ≤ M →
+                0 < g₁ →
+                  g₁ < g₂ →
+                    0 < aA →
+                      0 < aR →
+                        0 < e₀ →
+                          e₀ < 1 →
+                            ∃ S d,
+                              VLF.regular W d ∧
+                                VLF.error W d ≤ e₀ + (1 - e₀) * VLF.Ach.residual M g₁ g₂ aA ∧
+                                  VLF.mean W d ≤ (1 - e₀) * VLF.Ach.duration W p a r M g₁ g₂ aA aR
+def VLF.sibsonInput : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.dmc W →
+    ∀ (p : X → ℝ) (q : Y → ℝ),
+      InfoTheory.IsPMF p →
+        InfoTheory.IsPMF q →
+          (∀ (x : X), InfoTheory.AbsCont (W x) q) →
+            ∀ (s : ℝ),
+              0 < s → VLF.sibson W (1 + s) p ≤ Real.log (∑ x, p x * Real.exp (s * (VLF.renyiD s (W x) q).toReal)) / s
+def VLF.ejsInput : (Y : Type) → [Fintype Y] → Prop :=
+fun Y [Fintype Y] =>
+  ∀ (M : ℕ) (p : Fin M → ℝ) (P : Fin M → Y → ℝ),
+    VLF.interior p →
+      InfoTheory.IsChannel P →
+        VLF.sameSupport P →
+          InfoTheory.mutualInfoOf p P / Real.log 2 ≤ (VLF.ejs p P).toReal / Real.log 2 ∧
+            VLF.negativeOddsBits p - VLF.updateAvg p P VLF.negativeOddsBits = (VLF.ejs p P).toReal / Real.log 2
+def VLF.BEC.devassyZeroInput : Prop :=
+∀ (M : ℕ),
+  2 ≤ M →
+    ∀ δ ∈ Set.Ico 0 1,
+      ∃ d,
+        VLF.regular (InfoTheory.CoverThomas.bec δ) d ∧
+          VLF.error (InfoTheory.CoverThomas.bec δ) d = 0 ∧
+            VLF.mean (InfoTheory.CoverThomas.bec δ) d ≤ VLF.BEC.ell M / (1 - δ)
+def VLF.mainStatements : Prop :=
+(∀ (X Y : Type) [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+    VLF.operationalMaximum W ∧
+      VLF.fundamentalExpansion W ∧ VLF.threeRegimes W ∧ VLF.moderateDeviations W ∧ VLF.optimalCodeStructure W) ∧
+  VLF.BEC.minimumLength
+def VLF.lemmaStatements : Prop :=
+VLF.pointwiseRenyi ∧
+  VLF.scalarBound ∧
+    ∀ (X Y : Type) [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+      (∀ [inst : MeasurableSpace Y], VLF.paddedPosterior W) ∧
+        VLF.stoppedRenyi W ∧
+          VLF.sibsonExcess W ∧ VLF.terminalConcentration W ∧ VLF.driftComparison W ∧ VLF.correctTime W
+def VLF.Operational.reliabilityEverywhere : {X Y : Type} → (X → Y → ℝ) → ℝ → (ℕ → VLF.Operational.Entry X Y) → Prop :=
+fun {X Y} W R s =>
+  (∀ (j : ℕ), VLF.regular W (s j).code ∧ 0 < VLF.Operational.time W (s j) ∧ VLF.Operational.err W (s j) ∈ Set.Ioo 0 1) ∧
+    Filter.Tendsto (fun j => VLF.Operational.err W (s j)) Filter.atTop (nhds 0) ∧
+      Filter.Tendsto (fun j => VLF.Operational.time W (s j)) Filter.atTop Filter.atTop ∧
+        Filter.Tendsto (VLF.Operational.actualRate W s) Filter.atTop (nhds R)
+def VLF.Operational.moderateEverywhere : {X Y : Type} →
+  [Fintype X] → [Fintype Y] → (X → Y → ℝ) → (ℕ → ℝ) → (ℕ → VLF.Operational.Entry X Y) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W r s =>
+  (∀ (n : ℕ),
+      0 < n →
+        VLF.regular W (s n).code ∧
+          VLF.Operational.time W (s n) ≤ ↑n ∧
+            VLF.Operational.err W (s n) ∈ Set.Ioo 0 1 ∧ InfoTheory.capacity W - r n ≤ VLF.Operational.size (s n) / ↑n) ∧
+    Filter.Tendsto (fun n => VLF.Operational.err W (s n)) Filter.atTop (nhds 0)
+def VLF.Operational.optimal : {α : Type} → (α → Prop) → (α → ℕ → ℝ) → ℝ → Prop :=
+fun {α} P f q =>
+  IsGreatest {a | ∃ s, P s ∧ Filter.liminf (f s) Filter.atTop = a} q ∧
+    (∀ (s : α),
+        P s → (∀ᶠ (j : ℕ) in Filter.atTop, 0 ≤ f s j) ∧ ∀ (b : ℝ), q < b → ∀ᶠ (j : ℕ) in Filter.atTop, f s j < b) ∧
+      ∃ s, P s ∧ Filter.Tendsto (f s) Filter.atTop (nhds q)
+def VLF.Operational.burnashevAll : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ R ∈ Set.Ioo 0 (InfoTheory.capacity W),
+      VLF.Operational.optimal (VLF.Operational.reliabilityEverywhere W R) (VLF.Operational.reliabilityExponent W)
+        (VLF.cOne W * (1 - R / InfoTheory.capacity W))
+def VLF.Operational.moderateAll : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ (r : ℕ → ℝ),
+      VLF.Operational.backoff r →
+        VLF.Operational.optimal (VLF.Operational.moderateEverywhere W r) (VLF.Operational.moderateExponent W r)
+          (VLF.cOne W / InfoTheory.capacity W)
+def VLF.realFixedError : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ e ∈ Set.Ioo 0 1,
+      (fun N =>
+          VLF.logM W N e -
+            (N * InfoTheory.capacity W / (1 - e) - InfoTheory.capacity W / VLF.cOne W * Real.log N)) =o[Filter.atTop]
+        fun N => Real.log N
+def VLF.realStopFeedbackUpper : {X Y : Type} → [Fintype X] → [Fintype Y] → (X → Y → ℝ) → Prop :=
+fun {X Y} [Fintype X] [Fintype Y] W =>
+  VLF.mainChannel W →
+    ∀ e ∈ Set.Ioo 0 1,
+      ∀ (δ : ℝ),
+        0 < δ →
+          ∀ᶠ (N : ℝ) in Filter.atTop,
+            ∀ (M : ℕ) (d : VLF.Code X Y M),
+              VLF.valid W d N e →
+                VLF.stopFeedback d →
+                  Real.log ↑M ≤
+                    N * InfoTheory.capacity W / (1 - e) - InfoTheory.capacity W / VLF.cOne W * Real.log N +
+                      δ * Real.log N
+def VLF.BEC.devassyComparison : Prop :=
+∀ (M : ℕ),
+  2 ≤ M →
+    ∀ δ ∈ Set.Ico 0 1,
+      ∀ e ∈ Set.Icc 0 (1 - 1 / ↑M),
+        IsLeast (VLF.BEC.lengths M δ e) (VLF.BEC.optimum M δ e) ∧
+          VLF.BEC.devassyLower M δ e ≤ VLF.BEC.optimum M δ e ∧
+            VLF.BEC.optimum M δ e ≤ VLF.BEC.devassyUpper M δ e ∧
+              VLF.BEC.devassyUpper M δ e - VLF.BEC.optimum M δ e = e * VLF.BEC.ell M / ((↑M - 1) * (1 - δ)) ∧
+                (0 < e → VLF.BEC.optimum M δ e < VLF.BEC.devassyUpper M δ e ∧ e < VLF.BEC.immediate M e) ∧
+                  1 - VLF.BEC.transmit M e = VLF.BEC.immediate M e ∧
+                    ∃ d g,
+                      VLF.regular (InfoTheory.CoverThomas.bec δ) d ∧
+                        VLF.error (InfoTheory.CoverThomas.bec δ) d = 0 ∧
+                          have old := VLF.BEC.addGuess d (1 - e) g;
+                          have exactCode := VLF.BEC.addGuess d (VLF.BEC.transmit M e) g;
+                          VLF.regular (InfoTheory.CoverThomas.bec δ) old ∧
+                            (VLF.prob (InfoTheory.CoverThomas.bec δ) old fun a => VLF.τ a = 0) = e ∧
+                              VLF.error (InfoTheory.CoverThomas.bec δ) old = e * (1 - 1 / ↑M) ∧
+                                VLF.mean (InfoTheory.CoverThomas.bec δ) old = VLF.BEC.devassyUpper M δ e ∧
+                                  VLF.regular (InfoTheory.CoverThomas.bec δ) exactCode ∧
+                                    (VLF.prob (InfoTheory.CoverThomas.bec δ) exactCode fun a => VLF.τ a = 0) =
+                                        VLF.BEC.immediate M e ∧
+                                      VLF.error (InfoTheory.CoverThomas.bec δ) exactCode = e ∧
+                                        VLF.mean (InfoTheory.CoverThomas.bec δ) exactCode = VLF.BEC.optimum M δ e
+def VLF.BEC.yangWesel : ℕ → ℝ → ℝ :=
+fun k δ => ↑k + 1 / (1 - δ) * ∑ i ∈ Finset.range k, (2 ^ k - 1) / (2 ^ k - 2 ^ i) * VLF.BEC.receivedCDF k δ i
+def VLF.BEC.devassyStopFeedback : ℕ → ℝ → ℝ :=
+fun k δ => 1 / (1 - δ) * (↑k + ∑ i ∈ Finset.range k, (2 ^ i - 1) / (2 ^ k - 2 ^ i))
+def VLF.paperStatements : Prop :=
+VLF.mainStatements ∧
+  VLF.lemmaStatements ∧
+    VLF.BEC.fixedErrorExpansion ∧
+      VLF.BEC.devassyComparison ∧
+        ∀ (X Y : Type) [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+          VLF.realFixedError W ∧
+            VLF.realStopFeedbackUpper W ∧
+              VLF.Operational.burnashevAll W ∧
+                VLF.Operational.moderateAll W ∧
+                  VLF.branchMeans W ∧
+                    ∀ [inst : MeasurableSpace Y] [inst_2 : MeasurableSingletonClass Y],
+                      VLF.terminalLaw W ∧
+                        (VLF.dmc W → ∀ (N e : ℝ), VLF.sizes W N e = VLF.DefinitionOne.manuscriptSizes W N e)
+@VLF.DefinitionOne.sourceLaw_iff_physical : ∀ {X Y Ω : Type} {M : ℕ} [inst : MeasurableSpace Ω]
+  [inst_1 : MeasurableSpace Y] [MeasurableSingletonClass Y] {μ : MeasureTheory.Measure Ω} {z : Ω → VLF.Path Y M 3},
+  MeasureTheory.IsProbabilityMeasure μ →
+    Measurable z →
+      ∀ (W : X → Y → ℝ) (d : VLF.Code X Y M),
+        VLF.DefinitionOne.sourceLaw W (VLF.DefinitionOne.maps d) μ z ↔ VLF.physical W d (MeasureTheory.Measure.map z μ)
+@VLF.DefinitionOne.choose_halts : ∀ {X Y Ω : Type} {M : ℕ} [inst : MeasurableSpace Y] [Fintype Y]
+  [MeasurableSingletonClass Y] {z : Ω → VLF.Path Y M 3} {T : Ω → ℕ} {a : VLF.DefinitionOne.Maps X Y M},
+  VLF.DefinitionOne.stoppingTime z T → ∃ halt, ∀ (w : Ω) (n : ℕ), T w = n ↔ VLF.reaches (a.code halt) (z w) n
+@VLF.DefinitionOne.stopping_of_reaches : ∀ {X Y Ω : Type} {M : ℕ} [inst : MeasurableSpace Y] [Fintype Y]
+  [MeasurableSingletonClass Y] {z : Ω → VLF.Path Y M 3} {T : Ω → ℕ} {d : VLF.Code X Y M},
+  (∀ (w : Ω) (n : ℕ), T w = n ↔ VLF.reaches d (z w) n) → VLF.DefinitionOne.stoppingTime z T
+@VLF.DefinitionOne.ae_stop : ∀ {X Y Ω : Type} {M : ℕ} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace Y]
+  [Fintype Y] [MeasurableSingletonClass Y] {μ : MeasureTheory.Measure Ω} {z : Ω → VLF.Path Y M 3} {T : Ω → ℕ}
+  {d : VLF.Code X Y M},
+  Measurable z →
+    (∀ (w : Ω) (n : ℕ), T w = n ↔ VLF.reaches d (z w) n) →
+      ∀ᵐ (x : VLF.Path Y M 3) ∂MeasureTheory.Measure.map z μ, VLF.stops d x
+@VLF.DefinitionOne.transfer : ∀ {X Y Ω : Type} {M : ℕ} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace Y]
+  [Fintype Y] [MeasurableSingletonClass Y] {μ : MeasureTheory.Measure Ω} {z : Ω → VLF.Path Y M 3} {T : Ω → ℕ}
+  {W : X → Y → ℝ} {d : VLF.Code X Y M},
+  Measurable z →
+    (∀ (w : Ω) (n : ℕ), T w = n ↔ VLF.reaches d (z w) n) →
+      VLF.physical W d (MeasureTheory.Measure.map z μ) →
+        ∀ (g : VLF.Atom Y M 3 → ℝ),
+          (MeasureTheory.Integrable (fun w => g (VLF.DefinitionOne.finalAtom z T w)) μ ↔
+              Summable fun a => VLF.mass W d a * |g a|) ∧
+            (MeasureTheory.Integrable (fun w => g (VLF.DefinitionOne.finalAtom z T w)) μ →
+              ∫ (w : Ω), g (VLF.DefinitionOne.finalAtom z T w) ∂μ = VLF.avg W d g)
+@VLF.DefinitionOne.terminal_probability : ∀ {X Y Ω : Type} {M : ℕ} [inst : MeasurableSpace Ω]
+  [inst_1 : MeasurableSpace Y] [Fintype Y] [MeasurableSingletonClass Y] {μ : MeasureTheory.Measure Ω}
+  {z : Ω → VLF.Path Y M 3} {T : Ω → ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M},
+  Measurable z →
+    (∀ (w : Ω) (n : ℕ), T w = n ↔ VLF.reaches d (z w) n) →
+      VLF.physical W d (MeasureTheory.Measure.map z μ) →
+        ∀ (a : VLF.Atom Y M 3), μ.real {w | VLF.DefinitionOne.finalAtom z T w = a} = VLF.mass W d a
+@VLF.DefinitionOne.regular_iff_integrable : ∀ {X Y Ω : Type} {M : ℕ} [inst : MeasurableSpace Ω]
+  [inst_1 : MeasurableSpace Y] [Fintype Y] [MeasurableSingletonClass Y] {μ : MeasureTheory.Measure Ω}
+  {z : Ω → VLF.Path Y M 3} {T : Ω → ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M},
+  Measurable z →
+    (∀ (w : Ω) (n : ℕ), T w = n ↔ VLF.reaches d (z w) n) →
+      VLF.physical W d (MeasureTheory.Measure.map z μ) →
+        0 < M → InfoTheory.IsPMF d.seed → (VLF.regular W d ↔ MeasureTheory.Integrable (fun w => ↑(T w)) μ)
+@VLF.DefinitionOne.event_probability : ∀ {X Y Ω : Type} {M : ℕ} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace Y]
+  [Fintype Y] [MeasurableSingletonClass Y] {μ : MeasureTheory.Measure Ω} {z : Ω → VLF.Path Y M 3} {T : Ω → ℕ}
+  {W : X → Y → ℝ} {d : VLF.Code X Y M},
+  Measurable z →
+    (∀ (w : Ω) (n : ℕ), T w = n ↔ VLF.reaches d (z w) n) →
+      VLF.physical W d (MeasureTheory.Measure.map z μ) →
+        MeasureTheory.IsProbabilityMeasure μ →
+          ∀ (P : VLF.Atom Y M 3 → Prop), μ.real {w | P (VLF.DefinitionOne.finalAtom z T w)} = VLF.prob W d P
+@VLF.DefinitionOne.posterior_eq : ∀ {X Y Ω : Type} {M : ℕ} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace Y]
+  [Fintype Y] [MeasurableSingletonClass Y] {μ : MeasureTheory.Measure Ω} {z : Ω → VLF.Path Y M 3} {W : X → Y → ℝ}
+  {d : VLF.Code X Y M},
+  MeasureTheory.IsProbabilityMeasure μ →
+    Measurable z →
+      VLF.physical W d (MeasureTheory.Measure.map z μ) →
+        ∀ (n : ℕ) (u : Fin 3) (y : VLF.Hist Y n), VLF.DefinitionOne.posteriorAt μ z n u y = VLF.rho W d n u y
+@VLF.DefinitionOne.posterior_test : ∀ {X Y Ω : Type} {M : ℕ} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace Y]
+  [inst_2 : Fintype Y] [MeasurableSingletonClass Y] {μ : MeasureTheory.Measure Ω} {z : Ω → VLF.Path Y M 3} {T : Ω → ℕ}
+  {W : X → Y → ℝ} {d : VLF.Code X Y M},
+  VLF.dmc W →
+    MeasureTheory.IsProbabilityMeasure μ →
+      Measurable z →
+        (∀ (w : Ω) (n : ℕ), T w = n ↔ VLF.reaches d (z w) n) →
+          VLF.physical W d (MeasureTheory.Measure.map z μ) →
+            VLF.regular W d →
+              ∀ (m : Fin M) (B : Set (VLF.Atom Y M 3)),
+                MeasurableSet B →
+                  μ.real {w | (z w).1.2 = m ∧ VLF.DefinitionOne.finalAtom z T w ∈ B} =
+                    ∫ (w : Ω),
+                      VLF.DefinitionOne.posteriorAt μ z (T w) (z w).1.1 (VLF.cylinder (T w) (z w)).2 m *
+                        VLF.flag (VLF.DefinitionOne.finalAtom z T w ∈ B) ∂μ
+@VLF.DefinitionOne.canonicalize : ∀ {X Y Ω : Type} {M : ℕ} [inst : MeasurableSpace Ω] [inst_1 : MeasurableSpace Y]
+  [inst_2 : Fintype Y] [MeasurableSingletonClass Y] {μ : MeasureTheory.Measure Ω} {z : Ω → VLF.Path Y M 3} {T : Ω → ℕ}
+  {W : X → Y → ℝ} {a : VLF.DefinitionOne.Maps X Y M} {N e : ℝ},
+  VLF.dmc W →
+    VLF.DefinitionOne.Manuscript W a N e μ z T →
+      ∃ halt, VLF.valid W (a.code halt) N e ∧ VLF.DefinitionOne.Corresponds W (a.code halt) μ z T
+@VLF.DefinitionOne.realize : ∀ {X Y : Type} {M : ℕ} [inst : MeasurableSpace Y] [inst_1 : Fintype Y]
+  [MeasurableSingletonClass Y] {W : X → Y → ℝ} {d : VLF.Code X Y M} {N e : ℝ},
+  VLF.dmc W →
+    VLF.valid W d N e →
+      ∃ Ω x μ z T,
+        VLF.DefinitionOne.Manuscript W (VLF.DefinitionOne.maps d) N e μ z T ∧ VLF.DefinitionOne.Corresponds W d μ z T
+@VLF.DefinitionOne.admissible_iff : ∀ {X Y : Type} {M : ℕ} [inst : MeasurableSpace Y] [inst_1 : Fintype Y]
+  [MeasurableSingletonClass Y] {W : X → Y → ℝ} {N e : ℝ},
+  VLF.dmc W → (VLF.admissible W N M e ↔ ∃ a Ω x μ z T, VLF.DefinitionOne.Manuscript W a N e μ z T)
+@VLF.DefinitionOne.Corresponds.extended : ∀ {X Y Ω : Type} [inst : MeasurableSpace Y] [inst_1 : MeasurableSpace Ω]
+  {M : ℕ} {μ : MeasureTheory.Measure Ω} {z : Ω → VLF.Path Y M 3} {T : Ω → ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M},
+  VLF.DefinitionOne.Corresponds W d μ z T →
+    ∀ (w : Ω),
+      VLF.hitTime d (z w) = ↑(T w) ∧
+        VLF.decision d (z w) = some (VLF.DefinitionOne.guess (VLF.DefinitionOne.maps d) z T w)
+@VLF.DefinitionOne.sizes_eq_manuscript : ∀ {X Y : Type} [inst : Fintype Y] [inst_1 : MeasurableSpace Y]
+  [MeasurableSingletonClass Y] {W : X → Y → ℝ},
+  VLF.dmc W → ∀ (N e : ℝ), VLF.sizes W N e = VLF.DefinitionOne.manuscriptSizes W N e
+@VLF.DefinitionOne.manuscript_maximum : ∀ {X Y : Type} [inst : Fintype Y] [inst_1 : MeasurableSpace Y]
+  [MeasurableSingletonClass Y] {W : X → Y → ℝ} {N e : ℝ} [Fintype X],
+  VLF.dmc W → 0 < N → e ∈ Set.Ico 0 1 → IsGreatest (VLF.DefinitionOne.manuscriptSizes W N e) (VLF.mStar W N e)
+@VLF.DefinitionOne.valid_iff_path_budgets : ∀ {X Y : Type} [inst : Fintype Y] [inst_1 : MeasurableSpace Y]
+  [MeasurableSingletonClass Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M} {N e : ℝ},
+  VLF.dmc W →
+    0 < M →
+      InfoTheory.IsPMF d.seed →
+        ∀ {ν : MeasureTheory.Measure (VLF.Path Y M 3)},
+          VLF.physical W d ν →
+            0 < N →
+              e ∈ Set.Icc 0 1 →
+                (VLF.valid W d N e ↔
+                  VLF.extendedMean d ν ≤ ENNReal.ofReal N ∧ ν.real {w | VLF.decision d w ≠ some w.1.2} ≤ e)
+@VLF.DefinitionOne.original_terminal_test : ∀ {X Y Ω : Type} [inst : Fintype Y] [inst_1 : MeasurableSpace Y]
+  [MeasurableSingletonClass Y] [inst_3 : MeasurableSpace Ω] {M : ℕ} {μ : MeasureTheory.Measure Ω}
+  {z : Ω → VLF.Path Y M 3} {T : Ω → ℕ} {W : X → Y → ℝ} {N e : ℝ},
+  VLF.dmc W →
+    ∀ {a : VLF.DefinitionOne.Maps X Y M},
+      VLF.DefinitionOne.Manuscript W a N e μ z T →
+        ∃ halt,
+          have c := a.code halt;
+          VLF.valid W c N e ∧
+            VLF.DefinitionOne.Corresponds W c μ z T ∧
+              ∀ (w : Ω), VLF.hitTime c (z w) = ↑(T w) ∧ VLF.decision c (z w) = some (VLF.DefinitionOne.guess a z T w)
+@VLF.hitTime_eq_iff : ∀ {X Y : Type} {M S : ℕ} {d : VLF.Scheme X Y M S} {w : VLF.Path Y M S} {n : ℕ},
+  VLF.hitTime d w = ↑n ↔ VLF.reaches d w n
+@VLF.hitTime_eq_top_iff : ∀ {X Y : Type} {M S : ℕ} {d : VLF.Scheme X Y M S} {w : VLF.Path Y M S},
+  VLF.hitTime d w = ⊤ ↔ ¬VLF.stops d w
+@VLF.decision_eq_none_iff : ∀ {X Y : Type} {M S : ℕ} {d : VLF.Scheme X Y M S} {w : VLF.Path Y M S},
+  VLF.decision d w = none ↔ VLF.hitTime d w = ⊤
+@VLF.decision_of_reaches : ∀ {X Y : Type} {M S : ℕ} {d : VLF.Scheme X Y M S} {w : VLF.Path Y M S} {n : ℕ},
+  VLF.reaches d w n → VLF.decision d w = some (d.dec n w.1.1 (VLF.cylinder n w).2)
+@VLF.hitTime_le_iff : ∀ {X Y : Type} {M S : ℕ} {d : VLF.Scheme X Y M S} {w : VLF.Path Y M S} (n : ℕ),
+  VLF.hitTime d w ≤ ↑n ↔ ∃ k ≤ n, VLF.reaches d w k
+@VLF.hit_iff_extended : ∀ {X Y : Type} {M : ℕ} {d : VLF.Code X Y M} (w : VLF.Path Y M 3) (n : ℕ),
+  VLF.Early.hit d (VLF.cylinder n w) ↔ VLF.hitTime d w ≤ ↑n ∧ VLF.decision d w = some w.1.2
+@VLF.decoderPrefix_measurable : ∀ {Y : Type} {M S : ℕ} [inst : MeasurableSpace Y] [MeasurableSingletonClass Y] (n : ℕ),
+  Measurable (VLF.decoderPrefix n)
+@VLF.hitTime_slice : ∀ {X Y : Type} {M S : ℕ} [inst : Fintype Y] [inst_1 : MeasurableSpace Y]
+  [inst_2 : MeasurableSingletonClass Y] (d : VLF.Scheme X Y M S) (n : ℕ), MeasurableSet {w | VLF.hitTime d w = ↑n}
+@VLF.hitTime_stopping : ∀ {X Y : Type} {M S : ℕ} [inst : Fintype Y] [inst_1 : MeasurableSpace Y]
+  [inst_2 : MeasurableSingletonClass Y] (d : VLF.Scheme X Y M S),
+  MeasureTheory.IsStoppingTime (VLF.decoderFiltration Y M S) (VLF.hitTime d)
+@VLF.hitTime_measurable : ∀ {X Y : Type} {M S : ℕ} [Fintype Y] [inst : MeasurableSpace Y] [MeasurableSingletonClass Y]
+  (d : VLF.Scheme X Y M S), Measurable (VLF.hitTime d)
+@VLF.decision_measurable : ∀ {X Y : Type} {M S : ℕ} [Fintype Y] [inst : MeasurableSpace Y] [MeasurableSingletonClass Y]
+  (d : VLF.Scheme X Y M S) [inst_2 : MeasurableSpace (Option (Fin M))], Measurable (VLF.decision d)
+@VLF.finite_mean_stops : ∀ {X Y : Type} {M S : ℕ} [Fintype Y] [inst : MeasurableSpace Y] [MeasurableSingletonClass Y]
+  {d : VLF.Scheme X Y M S} {μ : MeasureTheory.Measure (VLF.Path Y M S)},
+  VLF.extendedMean d μ ≠ ⊤ → ∀ᵐ (w : VLF.Path Y M S) ∂μ, VLF.stops d w
+@VLF.regular_iff_extendedMean : ∀ {X Y : Type} {M S : ℕ} [inst : Fintype Y] [inst_1 : MeasurableSpace Y]
+  [MeasurableSingletonClass Y] {W : X → Y → ℝ} {d : VLF.Scheme X Y M S},
+  VLF.dmc W →
+    0 < M →
+      InfoTheory.IsPMF d.seed →
+        ∀ {μ : MeasureTheory.Measure (VLF.Path Y M S)},
+          VLF.physical W d μ → (VLF.regular W d ↔ VLF.extendedMean d μ ≠ ⊤)
+@VLF.extended_performance : ∀ {X Y : Type} {M S : ℕ} [inst : Fintype Y] [inst_1 : MeasurableSpace Y]
+  [MeasurableSingletonClass Y] {W : X → Y → ℝ} {d : VLF.Scheme X Y M S},
+  VLF.dmc W →
+    VLF.regular W d →
+      ∀ {μ : MeasureTheory.Measure (VLF.Path Y M S)},
+        VLF.physical W d μ →
+          VLF.extendedMean d μ = ENNReal.ofReal (VLF.mean W d) ∧
+            μ.real {w | VLF.decision d w ≠ some w.1.2} = VLF.error W d
+@VLF.terminalLaw_proof : ∀ {X Y : Type} [inst : Fintype Y] [inst_1 : MeasurableSpace Y]
+  [inst_2 : MeasurableSingletonClass Y] (W : X → Y → ℝ), VLF.terminalLaw W
+@VLF.chiSq_eq_top_iff : ∀ {Y : Type} [inst : Fintype Y] {p q : Y → ℝ}, VLF.chiSq p q = ⊤ ↔ ¬InfoTheory.AbsCont p q
+@VLF.renyiD_eq_top_iff : ∀ {Y : Type} [inst : Fintype Y] {p q : Y → ℝ} {s : ℝ},
+  VLF.renyiD s p q = ⊤ ↔ ¬InfoTheory.AbsCont p q
+@VLF.ejs_eq_top_iff : ∀ {Y : Type} [inst : Fintype Y] {M : ℕ} {p : Fin M → ℝ} {P : Fin M → Y → ℝ},
+  VLF.ejs p P = ⊤ ↔ ∃ i, 0 < p i ∧ ¬InfoTheory.AbsCont (P i) (VLF.other p P i)
+@VLF.renyiD_eq_real_at_capacity : ∀ {X Y : Type} [inst : Fintype Y] [inst_1 : Fintype X] {W : X → Y → ℝ} {p : X → ℝ},
+  VLF.dmc W →
+    VLF.optimal W p →
+      ∀ {s : ℝ},
+        0 < s →
+          ∀ (x : X), VLF.renyiD s (W x) (InfoTheory.outDist p W) = ↑(VLF.renyiDReal s (W x) (InfoTheory.outDist p W))
+@VLF.row_information_le_extrinsic : ∀ {Y : Type} [inst : Fintype Y] {M : ℕ} {p : Fin M → ℝ} {P : Fin M → Y → ℝ},
+  VLF.interior p →
+    InfoTheory.IsChannel P →
+      VLF.sameSupport P →
+        ∀ (i : Fin M),
+          InfoTheory.relEntropyReal (P i) (InfoTheory.outDist p P) ≤
+            (1 - p i) * InfoTheory.relEntropyReal (P i) (VLF.other p P i)
+@VLF.information_lt_ejs : ∀ {Y : Type} [inst : Fintype Y] {M : ℕ} {p : Fin M → ℝ} {P : Fin M → Y → ℝ},
+  VLF.interior p →
+    InfoTheory.IsChannel P →
+      VLF.sameSupport P → 0 < InfoTheory.mutualInfoOf p P → InfoTheory.mutualInfoOf p P < VLF.ejsReal p P
+@VLF.potential_drift_strict : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} [inst_1 : Fintype X] {W : X → Y → ℝ},
+  VLF.mainChannel W →
+    VLF.ejsInput Y →
+      ∀ {p : Fin M → ℝ},
+        VLF.interior p →
+          ∀ (x : Fin M → X),
+            InfoTheory.mutualInfoOf p (W ∘ x) = InfoTheory.capacity W →
+              0 < VLF.change p (W ∘ x) VLF.potential ∧ InfoTheory.capacity W - InfoTheory.mutualInfoOf p (W ∘ x) = 0
+@VLF.other_isPMF_of_lt_one : ∀ {Y : Type} [inst : Fintype Y] {M : ℕ} {p : Fin M → ℝ} {P : Fin M → Y → ℝ},
+  InfoTheory.IsPMF p → InfoTheory.IsChannel P → ∀ {i : Fin M}, p i < 1 → InfoTheory.IsPMF (VLF.other p P i)
+@VLF.other_eq_excluding : ∀ {Y : Type} [Fintype Y] {M : ℕ} (p : Fin M → ℝ) (P : Fin M → Y → ℝ) (i : Fin M),
+  VLF.other p P i = fun y => ∑ j ∈ Finset.univ.erase i, p j / (1 - p i) * P j y
+@VLF.ejs_eq_sum_relEntropy : ∀ {Y : Type} [inst : Fintype Y] {M : ℕ} {p : Fin M → ℝ} {P : Fin M → Y → ℝ},
+  InfoTheory.IsPMF p →
+    InfoTheory.IsChannel P →
+      (∀ (i : Fin M), p i < 1) → VLF.ejs p P = ∑ i with 0 < p i, ↑(p i) * InfoTheory.relEntropy (P i) (VLF.other p P i)
+@VLF.ejs_formula : ∀ {Y : Type} [inst : Fintype Y] {M : ℕ} {p : Fin M → ℝ} {P : Fin M → Y → ℝ},
+  InfoTheory.IsPMF p →
+    InfoTheory.IsChannel P →
+      (∀ (i : Fin M), p i < 1) →
+        VLF.ejs p P =
+          ∑ i with 0 < p i,
+            ↑(p i) * InfoTheory.relEntropy (P i) fun y => ∑ j ∈ Finset.univ.erase i, p j / (1 - p i) * P j y
+@VLF.chiSq_eq_sum_of_absCont : ∀ {Y : Type} [inst : Fintype Y] {p q : Y → ℝ},
+  InfoTheory.IsPMF q → InfoTheory.AbsCont p q → VLF.chiSq p q = ↑(∑ y with 0 < q y, (p y - q y) ^ 2 / q y)
+@VLF.chiSq_formula : ∀ {Y : Type} [inst : Fintype Y] {p q : Y → ℝ},
+  InfoTheory.IsPMF p →
+    InfoTheory.IsPMF q →
+      VLF.chiSq p q = if ∃ y, 0 < p y ∧ q y = 0 then ⊤ else ↑(∑ y with 0 < q y, (p y - q y) ^ 2 / q y)
+VLF.ejsInput_iff_finite : ∀ (Y : Type) [inst : Fintype Y],
+  VLF.ejsInput Y ↔
+    ∀ (M : ℕ) (p : Fin M → ℝ) (P : Fin M → Y → ℝ),
+      VLF.interior p →
+        InfoTheory.IsChannel P →
+          VLF.sameSupport P →
+            InfoTheory.mutualInfoOf p P / Real.log 2 ≤ VLF.ejsReal p P / Real.log 2 ∧
+              VLF.negativeOddsBits p - VLF.updateAvg p P VLF.negativeOddsBits = VLF.ejsReal p P / Real.log 2
+@VLF.sibsonInput_iff_finite : ∀ {X Y : Type} [inst : Fintype Y] [inst_1 : Fintype X] (W : X → Y → ℝ),
+  VLF.sibsonInput W ↔
+    VLF.dmc W →
+      ∀ (p : X → ℝ) (q : Y → ℝ),
+        InfoTheory.IsPMF p →
+          InfoTheory.IsPMF q →
+            (∀ (x : X), InfoTheory.AbsCont (W x) q) →
+              ∀ (s : ℝ),
+                0 < s → VLF.sibson W (1 + s) p ≤ Real.log (∑ x, p x * Real.exp (s * VLF.renyiDReal s (W x) q)) / s
+@VLF.posterior_mean : ∀ {Y : Type} [inst : Fintype Y] {M : ℕ} {p : Fin M → ℝ} {P : Fin M → Y → ℝ},
+  InfoTheory.IsPMF p → InfoTheory.IsChannel P → ∀ (i : Fin M), (VLF.updateAvg p P fun q => q i) = p i
+@VLF.square_change_eq_mean_squared_increment : ∀ {Y : Type} [inst : Fintype Y] {M : ℕ} {p : Fin M → ℝ}
+  {P : Fin M → Y → ℝ},
+  InfoTheory.IsPMF p →
+    InfoTheory.IsChannel P → VLF.change p P VLF.square = VLF.updateAvg p P fun q => ∑ i, (q i - p i) ^ 2
+@VLF.adapted_prefix : ∀ {Y : Type} [inst : Fintype Y] {M : ℕ} [inst_1 : MeasurableSpace Y]
+  [inst_2 : MeasurableSingletonClass Y] (n : ℕ) (A : Fin 3 → VLF.Hist Y n → ℝ),
+  MeasureTheory.StronglyMeasurable fun w => A w.1.1 (VLF.cylinder n w).2
+@VLF.posterior_update_condExp : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} [inst_1 : MeasurableSpace Y]
+  [inst_2 : MeasurableSingletonClass Y] [Fintype X] {W : X → Y → ℝ} {d : VLF.Code X Y M}
+  {μ : MeasureTheory.Measure (VLF.Path Y M 3)},
+  VLF.dmc W →
+    VLF.regular W d →
+      VLF.physical W d μ →
+        ∀ (n : ℕ) (f : (Fin M → ℝ) → (Fin M → ℝ) → ℝ),
+          (fun w =>
+              VLF.updateAvg (VLF.currentPosterior W d n w) (VLF.rowsAt W d n w.1.1 (VLF.cylinder n w).2)
+                (f (VLF.currentPosterior W d n w))) =ᵐ[μ]
+            μ[fun w => f (VLF.currentPosterior W d n w) (VLF.currentPosterior W d (n + 1) w) |
+              ↑(VLF.decoderFiltration Y M 3) n]
+@VLF.posterior_martingale : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} [inst_1 : MeasurableSpace Y]
+  [inst_2 : MeasurableSingletonClass Y] [Fintype X] {W : X → Y → ℝ} {d : VLF.Code X Y M}
+  {μ : MeasureTheory.Measure (VLF.Path Y M 3)},
+  VLF.dmc W →
+    VLF.regular W d →
+      VLF.physical W d μ →
+        ∀ (i : Fin M),
+          MeasureTheory.Martingale (fun n w => VLF.currentPosterior W d n w i) (VLF.decoderFiltration Y M 3) μ
+@VLF.posterior_square_conditional : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} [inst_1 : MeasurableSpace Y]
+  [inst_2 : MeasurableSingletonClass Y] [Fintype X] {W : X → Y → ℝ} {d : VLF.Code X Y M}
+  {μ : MeasureTheory.Measure (VLF.Path Y M 3)},
+  VLF.dmc W →
+    VLF.regular W d →
+      VLF.physical W d μ →
+        ∀ (n : ℕ),
+          (fun w =>
+              VLF.change (VLF.currentPosterior W d n w) (VLF.rowsAt W d n w.1.1 (VLF.cylinder n w).2) VLF.square) =ᵐ[μ]
+            μ[fun w => ∑ i, (VLF.currentPosterior W d (n + 1) w i - VLF.currentPosterior W d n w i) ^ 2 |
+              ↑(VLF.decoderFiltration Y M 3) n]
+@VLF.drift_conditional : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} [inst_1 : MeasurableSpace Y]
+  [inst_2 : MeasurableSingletonClass Y] [Fintype X] {W : X → Y → ℝ} {d : VLF.Code X Y M}
+  {μ : MeasureTheory.Measure (VLF.Path Y M 3)},
+  VLF.dmc W →
+    VLF.regular W d →
+      VLF.physical W d μ →
+        ∀ (n : ℕ) (f : (Fin M → ℝ) → ℝ),
+          (fun w => VLF.change (VLF.currentPosterior W d n w) (VLF.rowsAt W d n w.1.1 (VLF.cylinder n w).2) f) =ᵐ[μ]
+            μ[fun w => f (VLF.currentPosterior W d (n + 1) w) - f (VLF.currentPosterior W d n w) |
+              ↑(VLF.decoderFiltration Y M 3) n]
+@VLF.potential_conditional : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} [inst_1 : MeasurableSpace Y]
+  [inst_2 : MeasurableSingletonClass Y] [inst_3 : Fintype X] {W : X → Y → ℝ} {d : VLF.Code X Y M}
+  {μ : MeasureTheory.Measure (VLF.Path Y M 3)},
+  VLF.mainChannel W →
+    VLF.ejsInput Y →
+      VLF.regular W d →
+        2 ≤ M →
+          VLF.physical W d μ →
+            ∀ (n : ℕ),
+              μ[fun w =>
+                  VLF.potential (VLF.currentPosterior W d (n + 1) w) - VLF.potential (VLF.currentPosterior W d n w) |
+                  ↑(VLF.decoderFiltration Y M 3) n] =ᵐ[μ]
+                fun w => VLF.gap (VLF.currentPosterior W d n w) (VLF.rowsAt W d n w.1.1 (VLF.cylinder n w).2)
+@VLF.Padded.prefixObs_live : ∀ {Y : Type} {M n : ℕ} {a : VLF.Atom Y M 3} (h : n ≤ a.fst),
+  VLF.Padded.prefixObs n a = VLF.Padded.rawObs (VLF.seedAt a) (VLF.take h a.snd.2)
+@VLF.Padded.prefixPosterior_live : ∀ {X Y : Type} {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M} {n : ℕ}
+  {a : VLF.Atom Y M 3} (h : n ≤ a.fst),
+  VLF.Padded.prefixPosterior W d n a = VLF.rho W d n (VLF.seedAt a) (VLF.take h a.snd.2)
+@VLF.Padded.prefixPosterior_ended : ∀ {X Y : Type} {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M} {n : ℕ}
+  {a : VLF.Atom Y M 3}, a.fst ≤ n → VLF.Padded.prefixPosterior W d n a = VLF.terminal W d a
+@VLF.Padded.prefixPosterior_observable : ∀ {X Y : Type} {M : ℕ} (W : X → Y → ℝ) (d : VLF.Code X Y M) (n : ℕ)
+  {a b : VLF.Atom Y M 3},
+  VLF.Padded.prefixObs n a = VLF.Padded.prefixObs n b →
+    VLF.Padded.prefixPosterior W d n a = VLF.Padded.prefixPosterior W d n b
+@VLF.Padded.prefixPosterior_limit : ∀ {X Y : Type} {M : ℕ} (W : X → Y → ℝ) (d : VLF.Code X Y M) (a : VLF.Atom Y M 3)
+  (m : Fin M), Filter.Tendsto (fun n => VLF.Padded.prefixPosterior W d n a m) Filter.atTop (nhds (VLF.terminal W d a m))
+@VLF.Padded.prefixPosterior_isPMF : ∀ {X Y : Type} {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M} [inst : Fintype Y],
+  VLF.dmc W → VLF.regular W d → ∀ (n : ℕ) (a : VLF.Atom Y M 3), InfoTheory.IsPMF (VLF.Padded.prefixPosterior W d n a)
+@VLF.Padded.prefixPosterior_test : ∀ {X Y : Type} {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M} [inst : Fintype Y]
+  [Fintype X],
+  VLF.dmc W →
+    VLF.regular W d →
+      ∀ (n : ℕ) (m : Fin M) (D : Set (Fin 3 × VLF.Hist (Option Y) n)),
+        (VLF.prob W d fun a => VLF.msg a = m ∧ VLF.Padded.prefixObs n a ∈ D) =
+          VLF.avg W d fun a => VLF.Padded.prefixPosterior W d n a m * VLF.flag (VLF.Padded.prefixObs n a ∈ D)
+@VLF.Padded.wholeInfo_eq : ∀ {X Y : Type} {M : ℕ} {d : VLF.Code X Y M} (W : X → Y → ℝ),
+  VLF.regular W d → VLF.Padded.wholeInfo W d = Real.log ↑M - VLF.terminalH W d
+@VLF.Padded.prefixH_zero : ∀ {X Y : Type} [Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M} [Fintype X],
+  VLF.regular W d → VLF.Padded.prefixH W d 0 = Real.log ↑M
+@VLF.Padded.prefixH_limit : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M},
+  VLF.dmc W → VLF.regular W d → Filter.Tendsto (VLF.Padded.prefixH W d) Filter.atTop (nhds (VLF.terminalH W d))
+@VLF.Padded.prefixInfo_limit : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M}
+  [Fintype X],
+  VLF.dmc W →
+    VLF.regular W d → Filter.Tendsto (VLF.Padded.prefixInfo W d) Filter.atTop (nhds (VLF.Padded.wholeInfo W d))
+@VLF.Padded.prefix_chain : ∀ {X Y : Type} {M : ℕ} (W : X → Y → ℝ) (d : VLF.Code X Y M) (n : ℕ),
+  ∑ i ∈ Finset.range n, VLF.Padded.increment W d i = VLF.Padded.prefixInfo W d n
+@VLF.Padded.seed_independent : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M}
+  [Fintype X],
+  VLF.dmc W →
+    VLF.regular W d →
+      ∀ (m : Fin M) (B : Set (Fin 3)),
+        (VLF.prob W d fun a => VLF.msg a = m ∧ VLF.seedAt a ∈ B) =
+          InfoTheory.uniformPMF (Fin M) m * VLF.prob W d fun a => VLF.seedAt a ∈ B
+@VLF.Padded.message_marginal : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M}
+  [Fintype X],
+  VLF.dmc W → VLF.regular W d → (fun m => VLF.prob W d fun a => VLF.msg a = m) = InfoTheory.uniformPMF (Fin M)
+@VLF.Padded.wholeInfo_from_law : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M}
+  [Fintype X],
+  VLF.dmc W →
+    VLF.regular W d →
+      VLF.Padded.wholeInfo W d = (InfoTheory.entropy fun m => VLF.prob W d fun a => VLF.msg a = m) - VLF.terminalH W d
+@VLF.Padded.increment_eq_active : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M}
+  [Fintype X],
+  VLF.dmc W → VLF.regular W d → ∀ (n : ℕ), VLF.Padded.increment W d n = VLF.avg W d (VLF.Padded.activeInfo W d n)
+@VLF.Padded.increment_nonneg : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M}
+  [Fintype X], VLF.dmc W → VLF.regular W d → ∀ (n : ℕ), 0 ≤ VLF.Padded.increment W d n
+@VLF.Padded.padded_information_chain : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M}
+  [Fintype X],
+  VLF.dmc W →
+    VLF.regular W d →
+      (∀ (n : ℕ), VLF.Padded.increment W d n = VLF.avg W d (VLF.Padded.activeInfo W d n)) ∧
+        Filter.Tendsto (VLF.Padded.prefixInfo W d) Filter.atTop (nhds (VLF.Padded.wholeInfo W d)) ∧
+          HasSum (VLF.Padded.increment W d) (VLF.Padded.wholeInfo W d) ∧
+            VLF.Padded.wholeInfo W d = ∑' (n : ℕ), VLF.Padded.increment W d n ∧
+              Real.log ↑M - VLF.terminalH W d = VLF.Padded.wholeInfo W d ∧
+                VLF.Padded.wholeInfo W d = VLF.accumulated W d InfoTheory.mutualInfoOf
+@VLF.Padded.padded_fano_chain : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M}
+  [inst_1 : Fintype X],
+  VLF.dmc W →
+    ∀ {N e : ℝ},
+      VLF.valid W d N e →
+        VLF.terminalH W d ≤ VLF.Padded.decisionH W d ∧
+          VLF.Padded.decisionH W d ≤ Real.binEntropy (VLF.error W d) + VLF.error W d * VLF.width M ∧
+            (1 - VLF.error W d) * Real.log ↑M ≤ VLF.Padded.wholeInfo W d + Real.binEntropy (VLF.error W d) ∧
+              VLF.Padded.wholeInfo W d + Real.binEntropy (VLF.error W d) ≤
+                  InfoTheory.capacity W * VLF.mean W d + Real.binEntropy (VLF.error W d) ∧
+                InfoTheory.capacity W * VLF.mean W d + Real.binEntropy (VLF.error W d) ≤
+                  InfoTheory.capacity W * N + Real.binEntropy (VLF.error W d)
+@VLF.Padded.shannon_renyi_difference : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M}
+  [inst_1 : Fintype X],
+  VLF.sibsonInput W →
+    VLF.dmc W →
+      ∀ {p : X → ℝ},
+        VLF.optimal W p →
+          ∀ {N e : ℝ},
+            VLF.valid W d N e →
+              3 ≤ M →
+                (VLF.avg W d fun a =>
+                    InfoTheory.entropy (VLF.terminal W d a) - VLF.renyi (VLF.orderM M) (VLF.terminal W d a)) ≤
+                  VLF.bCh W p ^ 2 * N / (4 * VLF.width M) + VLF.deficit W d
+@VLF.Padded.decisionJoint_eq : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M},
+  VLF.dmc W →
+    VLF.regular W d →
+      ∀ (m j : Fin M),
+        VLF.Padded.decisionJoint W d (m, j) =
+          VLF.avg W d fun a => VLF.terminal W d a m * VLF.flag (VLF.estimate d a = j)
+@VLF.Padded.decisionJoint_average : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M},
+  VLF.dmc W →
+    VLF.regular W d →
+      ∀ (f : Fin M × Fin M → ℝ),
+        ∑ z, VLF.Padded.decisionJoint W d z * f z =
+          VLF.avg W d fun a => ∑ i, VLF.terminal W d a i * f (i, VLF.estimate d a)
+@VLF.Padded.decisionJoint_isPMF : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M},
+  VLF.dmc W → VLF.regular W d → InfoTheory.IsPMF (VLF.Padded.decisionJoint W d)
+@VLF.Padded.decisionJoint_error : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M},
+  VLF.dmc W → VLF.regular W d → InfoTheory.errProb (VLF.Padded.decisionJoint W d) Prod.fst Prod.snd id = VLF.error W d
+@VLF.Padded.terminalH_le_decisionH : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M},
+  VLF.dmc W → VLF.regular W d → VLF.terminalH W d ≤ VLF.Padded.decisionH W d
+@VLF.Padded.decisionH_fano : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M},
+  VLF.dmc W → VLF.regular W d → VLF.Padded.decisionH W d ≤ Real.binEntropy (VLF.error W d) + VLF.error W d * VLF.width M
+@VLF.Domain.overshoot_domain : ∀ {Ω : Type} [inst : Fintype Ω] {q Z : Ω → ℝ},
+  InfoTheory.IsPMF q → 0 < InfoTheory.expect q Z → VLF.Domain.overshootDomain q Z
+@VLF.Domain.positive_seed_series : ∀ {X Y : Type} [inst : Fintype Y] {M S : ℕ} {W : X → Y → ℝ},
+  VLF.dmc W →
+    ∀ {d : VLF.Scheme X Y M S},
+      VLF.regular W d →
+        ∀ {u : Fin S},
+          0 < d.seed u →
+            HasSum (VLF.fixedSeedMass W d u) 1 ∧
+              HasSum (fun a => VLF.fixedSeedMass W d u a * ↑a.fst) (VLF.seedPerformance W d u).1 ∧
+                HasSum (fun a => VLF.fixedSeedMass W d u a * VLF.flag (d.dec a.fst u a.snd.2 ≠ a.snd.1))
+                  (VLF.seedPerformance W d u).2
+@VLF.Domain.singleton_fano : ∀ {X Y : Type} [inst : Fintype Y] {W : X → Y → ℝ},
+  VLF.dmc W →
+    ∀ {d : VLF.Code X Y 1},
+      VLF.regular W d →
+        VLF.error W d = 0 ∧
+          VLF.terminalH W d = 0 ∧ VLF.Padded.decisionH W d = 0 ∧ VLF.terminalH W d ≤ Real.binEntropy (VLF.error W d)
+@VLF.Domain.renyiD_normalizer_pos : ∀ {Y : Type} [inst : Fintype Y] {p q : Y → ℝ},
+  InfoTheory.IsPMF p →
+    InfoTheory.IsPMF q →
+      InfoTheory.AbsCont p q → ∀ {s : ℝ}, 0 < s → 0 < s ∧ 0 < ∑ y, if 0 < q y then p y ^ (1 + s) * q y ^ (-s) else 0
+@VLF.Domain.posterior_power_domain : ∀ {M : ℕ} {p : Fin M → ℝ},
+  InfoTheory.IsPMF p →
+    ∀ {α : ℝ},
+      1 < α →
+        0 < α ∧
+          0 < α - 1 ∧
+            1 - α < 0 ∧
+              0 < ∑ m, p m ^ α ∧ InfoTheory.IsPMF (VLF.tilt α p) ∧ 0 ≤ VLF.renyi α p ∧ VLF.renyi α p ≤ Real.log ↑M
+@VLF.Domain.bCh_attained : ∀ {X Y : Type} [inst : Fintype Y] {W : X → Y → ℝ} [inst_1 : Fintype X],
+  VLF.dmc W →
+    ∀ {p : X → ℝ},
+      VLF.optimal W p →
+        (∀ (x : X) (y : Y), 0 < W x y → 0 < InfoTheory.outDist p W y ∧ 0 < W x y / InfoTheory.outDist p W y) ∧
+          0 ≤ VLF.bCh W p ∧
+            IsGreatest {b | ∃ x y z, 0 < W x y ∧ 0 < W x z ∧ b = VLF.density W p x y - VLF.density W p x z}
+              (VLF.bCh W p)
+@VLF.Domain.sibson_domain : ∀ {X Y : Type} [inst : Fintype Y] {W : X → Y → ℝ} [inst_1 : Fintype X],
+  VLF.dmc W →
+    ∀ {α : ℝ},
+      1 < α →
+        IsGreatest {t | ∃ p, InfoTheory.IsPMF p ∧ VLF.sibson W α p = t} (VLF.sibsonCapacity W α) ∧
+          ∀ (p : X → ℝ),
+            InfoTheory.IsPMF p →
+              1 ≤ ∑ y, VLF.sibsonRoot W α p y ∧ 0 ≤ VLF.sibson W α p ∧ VLF.sibson W α p ≤ VLF.sibsonCapacity W α
+@VLF.Domain.design_domains : ∀ {X Y : Type} [inst : Fintype Y] {W : X → Y → ℝ} [inst_1 : Fintype X],
+  VLF.mainChannel W →
+    ∀ {p : X → ℝ} {a r : X},
+      VLF.Ach.design W p a r →
+        (∀ (z : X × Y), 0 < InfoTheory.jointOf p W z → 0 < W z.1 z.2 / InfoTheory.outDist p W z.2) ∧
+          (∀ (y : Y), 0 < W a y → 0 < W a y / W r y) ∧
+            (∀ (y : Y), 0 < W r y → 0 < W r y / W a y) ∧
+              InfoTheory.expect (InfoTheory.jointOf p W) (VLF.Ach.communication W p) = InfoTheory.capacity W ∧
+                InfoTheory.expect (W a) (VLF.Ach.confirmation W a r) = VLF.cOne W ∧
+                  InfoTheory.expect (W r) (VLF.Ach.confirmation W r a) = InfoTheory.relEntropyReal (W r) (W a) ∧
+                    VLF.Domain.overshootDomain (InfoTheory.jointOf p W) (VLF.Ach.communication W p) ∧
+                      VLF.Domain.overshootDomain (W a) (VLF.Ach.confirmation W a r) ∧
+                        VLF.Domain.overshootDomain (W r) (VLF.Ach.confirmation W r a)
+@VLF.Domain.actual_error_interior : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ} [Fintype X],
+  VLF.dmc W → VLF.finiteCOne W → ∀ {d : VLF.Code X Y M}, VLF.regular W d → 2 ≤ M → VLF.error W d ∈ Set.Ioo 0 1
+@VLF.checkedAverage_iff : ∀ {X Y : Type} {M S : ℕ} {W : X → Y → ℝ} {d : VLF.Scheme X Y M S} {f : VLF.Atom Y M S → ℝ}
+  {v : ℝ}, VLF.checkedAverage W d f = some v ↔ HasSum (fun a => VLF.mass W d a * f a) v
+@VLF.checkedConditional_null : ∀ {X Y : Type} {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M} {B : VLF.Atom Y M 3 → Prop},
+  VLF.prob W d B = 0 → ∀ (f : VLF.Atom Y M 3 → ℝ), VLF.checkedConditional W d B f = none
+@VLF.checkedConditional_iff : ∀ {X Y : Type} [Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M}
+  {B : VLF.Atom Y M 3 → Prop} {f : VLF.Atom Y M 3 → ℝ} {v : ℝ},
+  VLF.checkedConditional W d B f = some v ↔
+    0 < VLF.prob W d B ∧ HasSum (fun a => VLF.mass W d a * (f a * VLF.flag (B a))) (v * VLF.prob W d B)
+@VLF.checkedConditional_some : ∀ {X Y : Type} {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M} {B : VLF.Atom Y M 3 → Prop}
+  {f : VLF.Atom Y M 3 → ℝ},
+  0 < VLF.prob W d B → VLF.integrable W d f → VLF.checkedConditional W d B f = some (VLF.conditional W d B f)
+@VLF.maximum_spec : ∀ {X Y : Type} [inst : Fintype Y] [Fintype X] {W : X → Y → ℝ} {N e : ℝ} {m : ℕ},
+  VLF.checkedMaximum W N e = some m ↔ VLF.dmc W ∧ 0 < N ∧ e ∈ Set.Ico 0 1 ∧ IsGreatest (VLF.sizes W N e) m
+@VLF.conditional_branches : ∀ {X Y : Type} [inst : Fintype Y] [inst_1 : Fintype X] {W : X → Y → ℝ},
+  VLF.sibsonInput W →
+    ∀ {e : ℝ} {s : VLF.Family X Y},
+      VLF.firstOrder W e s →
+        have A := fun j => VLF.ambiguous W (s.code j);
+        have B := fun j => VLF.clearEvent W (s.code j);
+        have E := fun j => VLF.wrong W (s.code j);
+        have T := fun j a => ↑(VLF.τ a);
+        have Z := fun j => VLF.risk W (s.code j);
+        VLF.conditionalLimit W s B Z (fun x => 1) 0 ∧
+          VLF.conditionalLimit W s A (fun j a => 1 - Z j a) (fun x => 1) 0 ∧
+            VLF.conditionalLimit W s A T s.N 0 ∧
+              VLF.conditionalLimit W s B T s.N (1 / (1 - e)) ∧
+                ∀ (ν : ℝ),
+                  0 < ν →
+                    have tail := fun j a => VLF.flag (ν * s.N j < T j a);
+                    VLF.conditionalLimit W s E tail (fun x => 1) 0 ∧ VLF.conditionalLimit W s A tail (fun x => 1) 0
+@VLF.Operational.burnashev_of_uniform : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+  VLF.uniformExpansion W → VLF.Operational.burnashev W
+@VLF.Operational.burnashev_proof : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+  VLF.ejsInput Y → VLF.sibsonInput W → VLF.Ach.yavasTanInput W → VLF.Operational.burnashev W
+@VLF.Operational.moderate_of_uniform : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+  VLF.uniformExpansion W → VLF.Operational.moderate W
+@VLF.Operational.moderate_proof : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+  VLF.ejsInput Y → VLF.sibsonInput W → VLF.Ach.yavasTanInput W → VLF.Operational.moderate W
+@VLF.Operational.backoff_of_sqrt : ∀ {r : ℕ → ℝ},
+  (∀ (n : ℕ), 0 < n → 0 < r n) →
+    Filter.Tendsto r Filter.atTop (nhds 0) →
+      Filter.Tendsto (fun n => √↑n * r n) Filter.atTop Filter.atTop → VLF.Operational.backoff r
+@VLF.Operational.truongTan_proof : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+  VLF.ejsInput Y →
+    VLF.sibsonInput W →
+      VLF.Ach.yavasTanInput W →
+        VLF.mainChannel W →
+          ∀ (r : ℕ → ℝ),
+            (∀ (n : ℕ), 0 < n → 0 < r n) →
+              Filter.Tendsto r Filter.atTop (nhds 0) →
+                Filter.Tendsto (fun n => √↑n * r n) Filter.atTop Filter.atTop →
+                  VLF.Operational.optimal (VLF.Operational.moderateFamily W r) (VLF.Operational.moderateExponent W r)
+                    (VLF.cOne W / InfoTheory.capacity W)
+@VLF.Operational.burnashevAll_of_tail : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] {W : X → Y → ℝ},
+  VLF.Operational.burnashev W → VLF.Operational.burnashevAll W
+@VLF.Operational.immediateGuess : ∀ {X Y : Type} [inst : Fintype Y] {W : X → Y → ℝ},
+  VLF.dmc W → ∀ {M : ℕ}, 2 ≤ M → ∃ d, VLF.regular W d ∧ VLF.mean W d = 0 ∧ VLF.error W d = 1 - 1 / ↑M
+@VLF.Operational.moderateAll_of_tail : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] {W : X → Y → ℝ},
+  VLF.Operational.moderate W → VLF.Operational.moderateAll W
+@VLF.Operational.burnashevAll_proof : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+  VLF.ejsInput Y → VLF.sibsonInput W → VLF.Ach.yavasTanInput W → VLF.Operational.burnashevAll W
+@VLF.Operational.moderateAll_proof : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+  VLF.ejsInput Y → VLF.sibsonInput W → VLF.Ach.yavasTanInput W → VLF.Operational.moderateAll W
+@VLF.Operational.truongTanAll_proof : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+  VLF.ejsInput Y →
+    VLF.sibsonInput W →
+      VLF.Ach.yavasTanInput W →
+        VLF.mainChannel W →
+          ∀ (r : ℕ → ℝ),
+            (∀ (n : ℕ), 0 < n → 0 < r n) →
+              Filter.Tendsto r Filter.atTop (nhds 0) →
+                Filter.Tendsto (fun n => √↑n * r n) Filter.atTop Filter.atTop →
+                  VLF.Operational.optimal (VLF.Operational.moderateEverywhere W r)
+                    (VLF.Operational.moderateExponent W r) (VLF.cOne W / InfoTheory.capacity W)
+@VLF.OrderComparison.map_error_range : ∀ {M : ℕ} {p : Fin M → ℝ},
+  InfoTheory.IsPMF p → VLF.θ p ∈ Set.Icc 0 (1 - 1 / ↑M) ∧ VLF.θ p < 1
+@VLF.OrderComparison.flat_valid : ∀ {M : ℕ},
+  2 ≤ M →
+    ∀ (i : Fin M) {t : ℝ},
+      t ∈ Set.Icc 0 (1 - 1 / ↑M) →
+        InfoTheory.IsPMF (VLF.OrderComparison.flat i t) ∧
+          VLF.θ (VLF.OrderComparison.flat i t) = t ∧
+            InfoTheory.entropy (VLF.OrderComparison.flat i t) = Real.binEntropy t + t * VLF.width M
+@VLF.OrderComparison.fixed_peak_maximum : ∀ {M : ℕ},
+  2 ≤ M →
+    ∀ (i : Fin M) {t : ℝ},
+      t ∈ Set.Icc 0 (1 - 1 / ↑M) →
+        InfoTheory.IsPMF (VLF.OrderComparison.flat i t) ∧
+          VLF.θ (VLF.OrderComparison.flat i t) = t ∧
+            InfoTheory.entropy (VLF.OrderComparison.flat i t) = Real.binEntropy t + t * VLF.width M ∧
+              ∀ (p : Fin M → ℝ),
+                InfoTheory.IsPMF p →
+                  VLF.θ p = t →
+                    InfoTheory.entropy p ≤ InfoTheory.entropy (VLF.OrderComparison.flat i t) ∧
+                      ∀ (α : ℝ), 1 < α → VLF.renyi α p ≤ VLF.renyi α (VLF.OrderComparison.flat i t)
+@VLF.OrderComparison.order_cost : ∀ {M : ℕ} {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+  VLF.sibsonInput W →
+    VLF.dmc W →
+      ∀ {p : X → ℝ},
+        VLF.optimal W p →
+          ∀ {d : VLF.Code X Y M} {N e : ℝ},
+            VLF.valid W d N e →
+              ∀ {s : ℝ},
+                0 < s →
+                  Real.log ↑M - InfoTheory.capacity W * N - s * VLF.bCh W p ^ 2 * N / 8 ≤ VLF.terminalR W d (1 + s)
+@VLF.OrderComparison.large_increment : ∀ {a b : ℝ},
+  a ∈ Set.Ioo 0 1 →
+    0 < b →
+      (∀ (N : ℝ), 0 < N → N ^ (-a) * b ^ 2 * N / 8 = b ^ 2 / 8 * N ^ (1 - a)) ∧
+        Real.log =o[Filter.atTop] fun N => N ^ (-a) * b ^ 2 * N / 8
+VLF.OrderComparison.log_cosh_quadratic : ∀ (x : ℝ), 0 ≤ Real.log (Real.cosh x) ∧ Real.log (Real.cosh x) ≤ x ^ 2 / 2
+VLF.OrderComparison.gain_bounds : ∀ (M : ℕ) {s : ℝ},
+  0 < s → 0 ≤ VLF.OrderComparison.gain M s ∧ VLF.OrderComparison.gain M s ≤ s * VLF.width M ^ 2 / 8
+@VLF.OrderComparison.half_example : ∀ {M : ℕ},
+  3 ≤ M →
+    ∀ (i : Fin M) {s : ℝ},
+      0 < s →
+        have p := VLF.OrderComparison.flat i (1 / 2);
+        InfoTheory.entropy p - VLF.renyi (1 + s) p = VLF.OrderComparison.gain M s ∧
+          InfoTheory.entropy p - VLF.renyi (VLF.orderM M) p = VLF.kappa * VLF.width M / 2
+@VLF.OrderComparison.width_sandwich : ∀ {M : ℕ},
+  3 ≤ M → 0 < VLF.width M ∧ Real.log ↑M - Real.log 2 ≤ VLF.width M ∧ VLF.width M ≤ Real.log ↑M
+@VLF.OrderComparison.small_increment : ∀ {N : ℕ → ℝ} {m : ℕ → ℕ} {c D a : ℝ},
+  VLF.OrderComparison.linearSize N m c D →
+    1 < a →
+      Filter.Tendsto (fun j => N j ^ (-a) * VLF.width (m j) / 2) Filter.atTop (nhds 0) ∧
+        ((fun j => VLF.OrderComparison.gain (m j) (N j ^ (-a))) =O[Filter.atTop] fun j => N j ^ (2 - a)) ∧
+          ((fun j => N j ^ (2 - a)) =o[Filter.atTop] fun j => Real.log ↑(m j)) ∧
+            (fun j => VLF.OrderComparison.gain (m j) (N j ^ (-a))) =o[Filter.atTop] fun j => Real.log ↑(m j)
+@VLF.OrderComparison.selected_order : ∀ {N : ℕ → ℝ} {m : ℕ → ℕ} {c D : ℝ},
+  VLF.OrderComparison.linearSize N m c D →
+    ∀ (b : ℝ),
+      ∀ᶠ (j : ℕ) in Filter.atTop,
+        have s := 2 / VLF.width (m j);
+        0 < s ∧
+          s * VLF.width (m j) / 2 = 1 ∧
+            s * b ^ 2 * N j / 8 = b ^ 2 * N j / (4 * VLF.width (m j)) ∧
+              b ^ 2 * N j / (4 * VLF.width (m j)) ≤ b ^ 2 / (2 * c) ∧
+                VLF.OrderComparison.gain (m j) s = VLF.kappa * VLF.width (m j) / 2
+@VLF.OrderComparison.interior_gain : ∀ {M : ℕ},
+  3 ≤ M →
+    ∀ {δ : ℝ},
+      0 < δ →
+        ∀ {p : Fin M → ℝ},
+          InfoTheory.IsPMF p →
+            VLF.θ p ∈ Set.Icc δ (1 - δ) →
+              0 < VLF.kappa * δ ^ 2 ∧
+                VLF.kappa * δ ^ 2 * VLF.width M ≤ VLF.kappa * VLF.θ p * (1 - VLF.θ p) * VLF.width M ∧
+                  VLF.renyi (VLF.orderM M) p ≤ VLF.θ p * VLF.width M - VLF.kappa * δ ^ 2 * VLF.width M + VLF.cZero
+@VLF.OrderComparison.zero_error : ∀ {M : ℕ},
+  2 ≤ M →
+    ∀ (i : Fin M) {α : ℝ},
+      1 < α →
+        VLF.θ (VLF.OrderComparison.flat i 0) = 0 ∧
+          InfoTheory.entropy (VLF.OrderComparison.flat i 0) = 0 ∧ VLF.renyi α (VLF.OrderComparison.flat i 0) = 0
+@VLF.OrderComparison.uniform_endpoint : ∀ {M : ℕ},
+  0 < M →
+    ∀ {α : ℝ},
+      1 < α →
+        VLF.θ (InfoTheory.uniformPMF (Fin M)) = 1 - 1 / ↑M ∧
+          VLF.θ (InfoTheory.uniformPMF (Fin M)) < 1 ∧
+            InfoTheory.entropy (InfoTheory.uniformPMF (Fin M)) = VLF.renyi α (InfoTheory.uniformPMF (Fin M))
+VLF.OrderComparison.near_one : Filter.Tendsto (fun n => VLF.θ (InfoTheory.uniformPMF (Fin n))) Filter.atTop (nhds 1)
+@VLF.OrderComparison.near_capacity_size : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] {W : X → Y → ℝ},
+  VLF.dmc W →
+    0 < InfoTheory.capacity W →
+      ∀ {e : ℝ},
+        e ∈ Set.Ioo 0 1 →
+          ∀ {s : VLF.Family X Y},
+            (∀ (j : ℕ), VLF.valid W (s.code j) (s.N j) e) →
+              Filter.Tendsto s.N Filter.atTop Filter.atTop →
+                ((fun j =>
+                      Real.log ↑(s.M j) -
+                        (s.N j * InfoTheory.capacity W + Real.binEntropy e) / (1 - e)) =O[Filter.atTop]
+                    fun j => Real.log (s.N j)) →
+                  VLF.firstOrder W e s ∧ ∃ c D, VLF.OrderComparison.linearSize s.N s.M c D
+@VLF.OrderComparison.middle_probability : ∀ {M : ℕ} {X Y : Type} [inst : Fintype Y] {W : X → Y → ℝ},
+  InfoTheory.IsChannel W →
+    ∀ {d : VLF.Code X Y M},
+      VLF.regular W d → ∀ {δ : ℝ}, 0 < δ → δ ^ 2 * VLF.OrderComparison.middle W d δ ≤ VLF.polarMoment W d
+@VLF.OrderComparison.endpoint_concentration : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] {W : X → Y → ℝ},
+  VLF.sibsonInput W →
+    ∀ {e : ℝ} {s : VLF.Family X Y},
+      VLF.firstOrder W e s →
+        ∀ {δ : ℝ}, 0 < δ → Filter.Tendsto (fun j => VLF.OrderComparison.middle W (s.code j) δ) Filter.atTop (nhds 0)
+@VLF.OrderComparison.selected_cost : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] {W : X → Y → ℝ},
+  VLF.sibsonInput W →
+    VLF.dmc W →
+      ∀ {p : X → ℝ},
+        VLF.optimal W p →
+          ∀ {N : ℕ → ℝ} {m : ℕ → ℕ} {c D : ℝ},
+            VLF.OrderComparison.linearSize N m c D →
+              ∀ᶠ (j : ℕ) in Filter.atTop,
+                N j * (VLF.sibsonCapacity W (VLF.orderM (m j)) - InfoTheory.capacity W) ≤
+                    VLF.bCh W p ^ 2 * N j / (4 * VLF.width (m j)) ∧
+                  VLF.bCh W p ^ 2 * N j / (4 * VLF.width (m j)) ≤ VLF.bCh W p ^ 2 / (2 * c)
+@VLF.BEC.devassyLength_nat : ∀ {M : ℕ}, 0 < M → VLF.BEC.devassyLength ↑M = VLF.BEC.ell M
+@VLF.BEC.devassy_chord : ∀ {M : ℕ},
+  2 ≤ M → ∀ {x : ℝ}, x ∈ Set.Icc 1 ↑M → x * VLF.BEC.devassyLength x ≤ (x - 1) / (↑M - 1) * VLF.BEC.total M
+@VLF.BEC.immediate_facts : ∀ {M : ℕ} {e : ℝ},
+  2 ≤ M →
+    e ∈ Set.Icc 0 (1 - 1 / ↑M) →
+      VLF.BEC.immediate M e ∈ Set.Icc 0 1 ∧
+        VLF.BEC.transmit M e ∈ Set.Icc 0 1 ∧
+          1 - VLF.BEC.transmit M e = VLF.BEC.immediate M e ∧
+            VLF.BEC.immediate M e * (1 - 1 / ↑M) = e ∧ (0 < e → e < VLF.BEC.immediate M e)
+@VLF.BEC.devassy_lower_le : ∀ {M : ℕ} {δ e : ℝ},
+  2 ≤ M → δ ∈ Set.Ico 0 1 → e ∈ Set.Icc 0 (1 - 1 / ↑M) → VLF.BEC.devassyLower M δ e ≤ VLF.BEC.optimum M δ e
+@VLF.BEC.devassy_upper_gap : ∀ {M : ℕ},
+  2 ≤ M → ∀ (δ e : ℝ), VLF.BEC.devassyUpper M δ e - VLF.BEC.optimum M δ e = e * VLF.BEC.ell M / ((↑M - 1) * (1 - δ))
+@VLF.BEC.ell_pos : ∀ {M : ℕ}, 2 ≤ M → 0 < VLF.BEC.ell M
+@VLF.BEC.devassy_strict : ∀ {M : ℕ} {δ e : ℝ},
+  2 ≤ M → δ ∈ Set.Ico 0 1 → 0 < e → VLF.BEC.optimum M δ e < VLF.BEC.devassyUpper M δ e
+@VLF.BEC.devassy_zero : ∀ {M : ℕ},
+  2 ≤ M →
+    ∀ (δ : ℝ),
+      VLF.BEC.devassyLower M δ 0 = VLF.BEC.optimum M δ 0 ∧
+        VLF.BEC.devassyUpper M δ 0 = VLF.BEC.optimum M δ 0 ∧ VLF.BEC.optimum M δ 0 = VLF.BEC.ell M / (1 - δ)
+@VLF.BEC.normalized_curves : ∀ {δ : ℝ} (M : ℕ),
+  δ ∈ Set.Ico 0 1 →
+    ∀ (e : ℝ),
+      (1 - δ) * VLF.BEC.devassyLower M δ e = (1 - e) * VLF.BEC.devassyLength (↑M * (1 - e)) ∧
+        (1 - δ) * VLF.BEC.optimum M δ e = VLF.BEC.transmit M e * VLF.BEC.ell M ∧
+          (1 - δ) * VLF.BEC.devassyUpper M δ e = (1 - e) * VLF.BEC.devassyLength ↑M
+VLF.BEC.ell_power_two : ∀ (j : ℕ), VLF.BEC.ell (2 ^ j) = ↑j
+@VLF.BEC.zero_error_power_two : ∀ {j : ℕ}, 1 ≤ j → ∀ (δ : ℝ), VLF.BEC.optimum (2 ^ j) δ 0 = ↑j / (1 - δ)
+@VLF.BEC.normalized_power_gap : ∀ {δ : ℝ} {j : ℕ},
+  1 ≤ j →
+    δ ∈ Set.Ico 0 1 →
+      ∀ (e : ℝ),
+        (1 - δ) * VLF.BEC.devassyUpper (2 ^ j) δ e - (1 - δ) * VLF.BEC.optimum (2 ^ j) δ e = ↑j * e / (2 ^ j - 1)
+@VLF.BEC.figure_inset : ∀ {δ : ℝ},
+  δ ∈ Set.Ico 0 1 →
+    ∀ (e : ℝ),
+      (1 - δ) * VLF.BEC.devassyUpper (2 ^ 100) δ e - (1 - δ) * VLF.BEC.optimum (2 ^ 100) δ e = 100 * e / (2 ^ 100 - 1)
+@VLF.BEC.stop_zero_probability : ∀ {M : ℕ} {δ : ℝ} {S : ℕ} {d : VLF.Scheme Bool VLF.BEC.Erased M S},
+  δ ∈ Set.Ico 0 1 →
+    VLF.regular (InfoTheory.CoverThomas.bec δ) d →
+      (VLF.prob (InfoTheory.CoverThomas.bec δ) d fun a => VLF.τ a = 0) =
+        ∑ u, if VLF.first d 0 u Fin.elim0 then d.seed u else 0
+@VLF.BEC.no_zero_error_initial_halt : ∀ {M : ℕ} {δ : ℝ} {S : ℕ} {d : VLF.Scheme Bool VLF.BEC.Erased M S},
+  2 ≤ M →
+    δ ∈ Set.Ico 0 1 →
+      VLF.regular (InfoTheory.CoverThomas.bec δ) d →
+        VLF.error (InfoTheory.CoverThomas.bec δ) d = 0 → ∀ (u : Fin S), VLF.first d 0 u Fin.elim0 → d.seed u = 0
+@VLF.BEC.addGuess_stop_zero : ∀ {M : ℕ} {δ : ℝ} {d : VLF.Scheme Bool VLF.BEC.Erased M 2},
+  2 ≤ M →
+    δ ∈ Set.Ico 0 1 →
+      VLF.regular (InfoTheory.CoverThomas.bec δ) d →
+        VLF.error (InfoTheory.CoverThomas.bec δ) d = 0 →
+          ∀ {q : ℝ},
+            q ∈ Set.Icc 0 1 →
+              ∀ (g : Fin M),
+                (VLF.prob (InfoTheory.CoverThomas.bec δ) (VLF.BEC.addGuess d q g) fun a => VLF.τ a = 0) = 1 - q
+@VLF.BEC.guessing_family : ∀ {M : ℕ} {δ : ℝ},
+  VLF.BEC.devassyZeroInput →
+    2 ≤ M →
+      δ ∈ Set.Ico 0 1 →
+        ∃ d,
+          VLF.regular (InfoTheory.CoverThomas.bec δ) d ∧
+            VLF.error (InfoTheory.CoverThomas.bec δ) d = 0 ∧
+              VLF.mean (InfoTheory.CoverThomas.bec δ) d = VLF.BEC.ell M / (1 - δ) ∧
+                ∀ q ∈ Set.Icc 0 1,
+                  ∀ (g : Fin M),
+                    VLF.regular (InfoTheory.CoverThomas.bec δ) (VLF.BEC.addGuess d q g) ∧
+                      (VLF.prob (InfoTheory.CoverThomas.bec δ) (VLF.BEC.addGuess d q g) fun a => VLF.τ a = 0) = 1 - q ∧
+                        VLF.error (InfoTheory.CoverThomas.bec δ) (VLF.BEC.addGuess d q g) = (1 - q) * (1 - 1 / ↑M) ∧
+                          VLF.mean (InfoTheory.CoverThomas.bec δ) (VLF.BEC.addGuess d q g) =
+                            q * (VLF.BEC.ell M / (1 - δ))
+VLF.BEC.devassyComparison_proof : VLF.BEC.devassyZeroInput → VLF.BEC.devassyComparison
+@VLF.BEC.power_two_minimum : ∀ {δ : ℝ},
+  VLF.BEC.devassyZeroInput → ∀ {j : ℕ}, 1 ≤ j → δ ∈ Set.Ico 0 1 → IsLeast (VLF.BEC.lengths (2 ^ j) δ 0) (↑j / (1 - δ))
+@VLF.BEC.checkedSolution_domain : ∀ {M : ℕ} {δ e : ℝ},
+  (VLF.BEC.checkedSolution M δ e).isSome = true ↔ 2 ≤ M ∧ δ ∈ Set.Ico 0 1 ∧ e ∈ Set.Icc 0 1
+@VLF.BEC.checkedSolution_spec : ∀ {M : ℕ} {δ e : ℝ},
+  VLF.BEC.devassyZeroInput →
+    ∀ {q t : ℝ},
+      VLF.BEC.checkedSolution M δ e = some (q, t) →
+        q ∈ Set.Icc 0 1 ∧
+          (1 - q) * (1 - 1 / ↑M) ≤ e ∧ t = q * (VLF.BEC.ell M / (1 - δ)) ∧ IsLeast (VLF.BEC.lengths M δ e) t
+VLF.BEC.receivedCDF_sum : ∀ (k : ℕ) (δ : ℝ), ∑ i ∈ Finset.range k, VLF.BEC.receivedCDF k δ i = ↑k * δ
+@VLF.BEC.systematic_strict_comparison : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {δ : ℝ},
+      δ ∈ Set.Ioo 0 1 → ↑k / (1 - δ) < VLF.BEC.yangWesel k δ ∧ VLF.BEC.yangWesel k δ < VLF.BEC.devassyStopFeedback k δ
+@VLF.valid_budget_mono : ∀ {X Y : Type} {W : X → Y → ℝ} {M : ℕ} {d : VLF.Code X Y M} {N T e : ℝ},
+  VLF.valid W d N e → N ≤ T → VLF.valid W d T e
+@VLF.logM_budget_mono : ∀ {X Y : Type} [Fintype X] [inst : Fintype Y] {W : X → Y → ℝ},
+  VLF.dmc W → ∀ {e N T : ℝ}, e ∈ Set.Ico 0 1 → 0 < N → N ≤ T → VLF.logM W N e ≤ VLF.logM W T e
+@VLF.realStopFeedbackUpper_of_integer : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+  VLF.stopFeedbackUpper W → VLF.realStopFeedbackUpper W
+@VLF.realFixedError_of_integer : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+  VLF.fixedError W → VLF.realFixedError W
+@VLF.realStopFeedbackUpper_proof : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+  VLF.ejsInput Y → VLF.sibsonInput W → VLF.realStopFeedbackUpper W
+@VLF.realFixedError_proof : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+  VLF.ejsInput Y → VLF.sibsonInput W → VLF.Ach.yavasTanInput W → VLF.realFixedError W
+@VLF.mutualInfo_le_collision_gap : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] {W : X → Y → ℝ},
+  InfoTheory.IsChannel W →
+    VLF.finiteCOne W → ∀ {p : X → ℝ}, InfoTheory.IsPMF p → InfoTheory.mutualInfoOf p W ≤ VLF.cOne W * (1 - ∑ i, p i ^ 2)
+VLF.potential_strictConvexOn : ∀ (M : ℕ), StrictConvexOn ℝ {p | VLF.interior p} VLF.potential
+@VLF.posterior_moves : ∀ {X Y : Type} [Fintype X] [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ},
+  VLF.dmc W →
+    ∀ {p : Fin M → ℝ},
+      InfoTheory.IsPMF p →
+        ∀ (x : Fin M → X), 0 < InfoTheory.mutualInfoOf p (W ∘ x) → 0 < VLF.updateAvg p (W ∘ x) fun q => VLF.flag (q ≠ p)
+@VLF.capacity_use : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] {M : ℕ} {W : X → Y → ℝ},
+  VLF.mainChannel W →
+    VLF.ejsInput Y →
+      ∀ {p : Fin M → ℝ},
+        VLF.interior p →
+          ∀ (x : Fin M → X),
+            InfoTheory.mutualInfoOf p (W ∘ x) = InfoTheory.capacity W →
+              (0 < VLF.updateAvg p (W ∘ x) fun q => VLF.flag (q ≠ p)) ∧
+                (∀ (i : Fin M), (VLF.updateAvg p (W ∘ x) fun q => q i) = p i) ∧
+                  0 < VLF.change p (W ∘ x) VLF.potential ∧ InfoTheory.capacity W - InfoTheory.mutualInfoOf p (W ∘ x) = 0
+@VLF.Operational.polynomial_normalized : ∀ {r : ℕ → ℝ},
+  VLF.Operational.backoff r →
+    ∀ {β : ℝ},
+      0 < β →
+        have e := fun n => ↑n ^ (-β);
+        Filter.Tendsto (VLF.Operational.normalized r e) Filter.atTop (nhds 0) ∧
+          Filter.liminf (VLF.Operational.normalized r e) Filter.atTop = 0
+@VLF.Operational.superpolynomial_of_lower : ∀ {r e : ℕ → ℝ},
+  VLF.Operational.backoff r →
+    (∀ᶠ (n : ℕ) in Filter.atTop, 0 < e n) →
+      ∀ {c : ℝ},
+        0 < c →
+          (∀ᶠ (n : ℕ) in Filter.atTop, c < VLF.Operational.normalized r e n) →
+            ∀ (β : ℝ), 0 < β → Filter.Tendsto (fun n => ↑n ^ β * e n) Filter.atTop (nhds 0)
+@VLF.Operational.superpolynomial_of_liminf : ∀ {r e : ℕ → ℝ},
+  VLF.Operational.backoff r →
+    (∀ᶠ (n : ℕ) in Filter.atTop, e n ∈ Set.Ioc 0 1) →
+      0 < Filter.liminf (VLF.Operational.normalized r e) Filter.atTop →
+        ∀ (β : ℝ), 0 < β → Filter.Tendsto (fun n => ↑n ^ β * e n) Filter.atTop (nhds 0)
+@VLF.Operational.superpolynomial_of_extended_liminf : ∀ {r e : ℕ → ℝ},
+  VLF.Operational.backoff r →
+    (∀ᶠ (n : ℕ) in Filter.atTop, 0 < e n) →
+      0 < Filter.liminf (fun n => ↑(VLF.Operational.normalized r e n)) Filter.atTop →
+        ∀ (β : ℝ), 0 < β → Filter.Tendsto (fun n => ↑n ^ β * e n) Filter.atTop (nhds 0)
+@VLF.StructureExamples.delay_first : ∀ {X Y : Type} {M : ℕ} (x : X) (d : VLF.Code X Y M) (n : ℕ) (u : Fin 3)
+  (y : VLF.Hist Y (n + 1)), VLF.first (VLF.StructureExamples.delay x d) (n + 1) u y ↔ VLF.first d n u (Fin.tail y)
+@VLF.StructureExamples.delay_prefix : ∀ {X Y : Type} {M : ℕ} (W : X → Y → ℝ) (x : X) (d : VLF.Code X Y M) (n : ℕ)
+  (v : Fin 3 × Fin M) (y : VLF.Hist Y (n + 1)),
+  InfoTheory.fbLaw (VLF.prior (VLF.StructureExamples.delay x d)) W (VLF.StructureExamples.delay x d).enc (n + 1)
+      (v, y) =
+    W x (y 0) * InfoTheory.fbLaw (VLF.prior d) W d.enc n (v, Fin.tail y)
+@VLF.StructureExamples.delay_valid : ∀ {X Y : Type} {M : ℕ} [inst : Fintype Y] {W : X → Y → ℝ} {d : VLF.Code X Y M},
+  InfoTheory.IsChannel W →
+    ∀ {N e : ℝ},
+      VLF.valid W d N e →
+        ∀ (x : X),
+          VLF.valid W (VLF.StructureExamples.delay x d) (N + 1) e ∧
+            VLF.mean W (VLF.StructureExamples.delay x d) = VLF.mean W d + 1 ∧
+              VLF.error W (VLF.StructureExamples.delay x d) = VLF.error W d ∧
+                (VLF.prob W (VLF.StructureExamples.delay x d) fun a => VLF.τ a = 0) = 0
+@VLF.StructureExamples.delay_firstOrder : ∀ {X Y : Type} [inst : Fintype Y] {W : X → Y → ℝ} [inst_1 : Fintype X]
+  {s : VLF.Family X Y} {e : ℝ},
+  VLF.firstOrder W e s →
+    ∀ (x : X),
+      VLF.firstOrder W e (VLF.StructureExamples.delayedFamily x s) ∧
+        ∀ (j : ℕ), (VLF.prob W ((VLF.StructureExamples.delayedFamily x s).code j) fun a => VLF.τ a = 0) = 0
+@VLF.StructureExamples.repetition_valid : ∀ {B : Bool → Bool → ℝ},
+  InfoTheory.IsChannel B → VLF.valid B VLF.StructureExamples.repetition 4 (1 / 2)
+@VLF.StructureExamples.separated_positive : ∀ {q r : ℝ},
+  0 < q →
+    q < r →
+      r ≤ 1 / 2 →
+        VLF.mainChannel (InfoTheory.CoverThomas.bsc q) ∧
+          VLF.valid (InfoTheory.CoverThomas.bsc q) VLF.StructureExamples.repetition 4 (1 / 2) ∧
+            0 <
+              VLF.prob (InfoTheory.CoverThomas.bsc q) VLF.StructureExamples.repetition
+                (VLF.StructureExamples.separated (InfoTheory.CoverThomas.bsc q) r)
+@VLF.StructureExamples.separated_example : ∀ {r : ℝ},
+  r ∈ Set.Ioc 0 (1 / 2) →
+    ∃ q ∈ Set.Ioo 0 (1 / 2),
+      VLF.mainChannel (InfoTheory.CoverThomas.bsc q) ∧
+        VLF.valid (InfoTheory.CoverThomas.bsc q) VLF.StructureExamples.repetition 4 (1 / 2) ∧
+          0 <
+            VLF.prob (InfoTheory.CoverThomas.bsc q) VLF.StructureExamples.repetition
+              (VLF.StructureExamples.separated (InfoTheory.CoverThomas.bsc q) r)
+VLF.StructureExamples.separated_at_radius : ∀ᶠ (N : ℝ) in Filter.atTop,
+  ∃ q ∈ Set.Ioo 0 (1 / 2),
+    VLF.mainChannel (InfoTheory.CoverThomas.bsc q) ∧
+      VLF.valid (InfoTheory.CoverThomas.bsc q) VLF.StructureExamples.repetition N (1 / 2) ∧
+        0 <
+          VLF.prob (InfoTheory.CoverThomas.bsc q) VLF.StructureExamples.repetition
+            (VLF.StructureExamples.separated (InfoTheory.CoverThomas.bsc q) (VLF.radius (Real.log N)))
+@VLF.PPV.fano_bounds : ∀ {x : ℝ} {M : ℕ},
+  2 ≤ M →
+    x ∈ VLF.PPV.thresholds M → x * Real.log ↑M ≤ VLF.PPV.fanoTerm M x ∧ Real.log (x / (1 - x)) ≤ VLF.PPV.fanoTerm M x
+@VLF.PPV.threshold_upper : ∀ {C D l e x : ℝ} {M : ℕ},
+  0 < C →
+    C ≤ D →
+      l ∈ Set.Ioc 0 1 →
+        2 ≤ M →
+          e ∈ VLF.PPV.thresholds M →
+            x ∈ VLF.PPV.thresholds M → C * VLF.PPV.atThreshold C D l e M x ≤ (1 - e) * (Real.log ↑M + Real.log (1 / e))
+@VLF.PPV.threshold_sandwich : ∀ {C D l e : ℝ} {M : ℕ},
+  0 < C →
+    C ≤ D →
+      l ∈ Set.Ioc 0 1 →
+        2 ≤ M →
+          e ∈ VLF.PPV.thresholds M →
+            IsLUB (VLF.PPV.atThreshold C D l e M '' VLF.PPV.thresholds M) (VLF.PPV.delayBound C D l e M) ∧
+              (1 - e) * Real.log ↑M - Real.binEntropy e < C * VLF.PPV.delayBound C D l e M ∧
+                C * VLF.PPV.delayBound C D l e M ≤ (1 - e) * (Real.log ↑M + Real.log (1 / e))
+@VLF.PPV.finite_upper : ∀ {C D l e : ℝ} {M : ℕ},
+  0 < C →
+    C ≤ D →
+      l ∈ Set.Ioc 0 1 → ∀ {N : ℝ}, M ∈ VLF.PPV.permitted C D l e N → Real.log ↑M < (C * N + Real.binEntropy e) / (1 - e)
+@VLF.PPV.permitted_finite : ∀ {C D l : ℝ},
+  0 < C → C ≤ D → l ∈ Set.Ioc 0 1 → ∀ (e N : ℝ), (VLF.PPV.permitted C D l e N).Finite
+@VLF.PPV.optimized_bounds : ∀ {C D l e : ℝ},
+  0 < C →
+    C ≤ D →
+      l ∈ Set.Ioc 0 1 →
+        e ∈ Set.Ioo 0 1 →
+          ∀ᶠ (N : ℝ) in Filter.atTop,
+            IsGreatest (VLF.PPV.permitted C D l e N) (sSup (VLF.PPV.permitted C D l e N)) ∧
+              N * C / (1 - e) - Real.log (1 / e) - Real.log 2 ≤ VLF.PPV.logUpper C D l e N ∧
+                VLF.PPV.logUpper C D l e N < (N * C + Real.binEntropy e) / (1 - e) ∧
+                  ∀ (m : ℕ),
+                    0 < m →
+                      (2 ≤ m → e ∈ VLF.PPV.thresholds m → VLF.PPV.delayBound C D l e m ≤ N) →
+                        Real.log ↑m ≤ VLF.PPV.logUpper C D l e N
+@VLF.PPV.optimized_fixed_error : ∀ {C D l e : ℝ},
+  0 < C →
+    C ≤ D →
+      l ∈ Set.Ioc 0 1 →
+        e ∈ Set.Ioo 0 1 → (fun N => VLF.PPV.logUpper C D l e N - N * C / (1 - e)) =O[Filter.atTop] fun x => 1
+@VLF.PPV.channel_comparison : ∀ {e : ℝ} {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] {W : X → Y → ℝ},
+  VLF.mainChannel W →
+    e ∈ Set.Ioo 0 1 →
+      (fun N =>
+          VLF.PPV.logUpper (InfoTheory.capacity W) (VLF.cOne W) (VLF.lambdaMin W) e N -
+            N * InfoTheory.capacity W / (1 - e)) =O[Filter.atTop]
+        fun x => 1

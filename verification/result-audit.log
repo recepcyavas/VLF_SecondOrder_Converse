@@ -1,0 +1,201 @@
+VLF.fundamentalExpansion_proof {X Y : Type} [Fintype X] [Fintype Y] (W : X → Y → ℝ) (hEJS : VLF.ejsInput Y)
+  (hsib : VLF.sibsonInput W) (hYT : VLF.Ach.yavasTanInput W) : VLF.fundamentalExpansion W
+VLF.fixedError_of_uniform {X Y : Type} [Fintype X] [Fintype Y] (W : X → Y → ℝ) (hU : VLF.uniformExpansion W) :
+  VLF.fixedError W
+VLF.polynomialError_of_uniform {X Y : Type} [Fintype X] [Fintype Y] (W : X → Y → ℝ) (hU : VLF.uniformExpansion W) :
+  VLF.polynomialError W
+VLF.exponentialError_of_uniform {X Y : Type} [Fintype X] [Fintype Y] (W : X → Y → ℝ) (hU : VLF.uniformExpansion W) :
+  VLF.exponentialError W
+VLF.moderateDeviations_of_uniform {X Y : Type} [Fintype X] [Fintype Y] (W : X → Y → ℝ) (hU : VLF.uniformExpansion W) :
+  VLF.moderateDeviations W
+VLF.stopFeedbackUpper_of_uniform {X Y : Type} [Fintype X] [Fintype Y] (W : X → Y → ℝ) (hU : VLF.uniformConverse W) :
+  VLF.stopFeedbackUpper W
+VLF.driftComparison_proof {X Y : Type} [Fintype X] [Fintype Y] (W : X → Y → ℝ) (hEJS : VLF.ejsInput Y) :
+  VLF.driftComparison W
+VLF.Early.correctTime_proof {X Y : Type} [Fintype X] [Fintype Y] (W : X → Y → ℝ) : VLF.correctTime W
+'VLF.fundamentalExpansion_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VLF.fixedError_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VLF.polynomialError_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VLF.exponentialError_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VLF.moderateDeviations_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VLF.stopFeedbackUpper_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VLF.driftComparison_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VLF.Early.correctTime_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+VLF.optimalCodeStructure_proof {X Y : Type} [Fintype X] [Fintype Y] (W : X → Y → ℝ) (hEJS : VLF.ejsInput Y)
+  (hsib : VLF.sibsonInput W) : VLF.optimalCodeStructure W
+VLF.BEC.minimumLength_proof (hDevassy : VLF.BEC.devassyZeroInput) : VLF.BEC.minimumLength
+VLF.BEC.fixedErrorExpansion_proof (hDevassy : VLF.BEC.devassyZeroInput) : VLF.BEC.fixedErrorExpansion
+VLF.mainStatements_proof (hEJS : ∀ (Y : Type) [inst : Fintype Y], VLF.ejsInput Y)
+  (hSibson : ∀ (X Y : Type) [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ), VLF.sibsonInput W)
+  (hYavasTan : ∀ (X Y : Type) [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ), VLF.Ach.yavasTanInput W)
+  (hDevassy : VLF.BEC.devassyZeroInput) : VLF.mainStatements
+VLF.lemmaStatements_proof (hEJS : ∀ (Y : Type) [inst : Fintype Y], VLF.ejsInput Y)
+  (hSibson : ∀ (X Y : Type) [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ), VLF.sibsonInput W) :
+  VLF.lemmaStatements
+'VLF.optimalCodeStructure_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VLF.BEC.minimumLength_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VLF.BEC.fixedErrorExpansion_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VLF.mainStatements_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VLF.lemmaStatements_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+VLF.paperStatements_proof : (∀ (Y : Type) [inst : Fintype Y], VLF.ejsInput Y) →
+  (∀ (X Y : Type) [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ), VLF.sibsonInput W) →
+    (∀ (X Y : Type) [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ), VLF.Ach.yavasTanInput W) →
+      VLF.BEC.devassyZeroInput → VLF.paperStatements
+'VLF.paperStatements_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VLF.DefinitionOne.admissible_iff : ∀ {X Y : Type} {M : ℕ} [inst : MeasurableSpace Y] [inst_1 : Fintype Y]
+  [MeasurableSingletonClass Y] {W : X → Y → ℝ} {N e : ℝ},
+  VLF.dmc W → (VLF.admissible W N M e ↔ ∃ a Ω x μ z T, VLF.DefinitionOne.Manuscript W a N e μ z T)
+'VLF.DefinitionOne.admissible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VLF.DefinitionOne.sizes_eq_manuscript : ∀ {X Y : Type} [inst : Fintype Y] [inst_1 : MeasurableSpace Y]
+  [MeasurableSingletonClass Y] {W : X → Y → ℝ},
+  VLF.dmc W → ∀ (N e : ℝ), VLF.sizes W N e = VLF.DefinitionOne.manuscriptSizes W N e
+'VLF.DefinitionOne.sizes_eq_manuscript' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VLF.DefinitionOne.original_terminal_test : ∀ {X Y Ω : Type} [inst : Fintype Y] [inst_1 : MeasurableSpace Y]
+  [MeasurableSingletonClass Y] [inst_3 : MeasurableSpace Ω] {M : ℕ} {μ : MeasureTheory.Measure Ω}
+  {z : Ω → VLF.Path Y M 3} {T : Ω → ℕ} {W : X → Y → ℝ} {N e : ℝ},
+  VLF.dmc W →
+    ∀ {a : VLF.DefinitionOne.Maps X Y M},
+      VLF.DefinitionOne.Manuscript W a N e μ z T →
+        ∃ halt,
+          have c := a.code halt;
+          VLF.valid W c N e ∧
+            VLF.DefinitionOne.Corresponds W c μ z T ∧
+              ∀ (w : Ω), VLF.hitTime c (z w) = ↑(T w) ∧ VLF.decision c (z w) = some (VLF.DefinitionOne.guess a z T w)
+'VLF.DefinitionOne.original_terminal_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VLF.terminalLaw_proof : ∀ {X Y : Type} [inst : Fintype Y] [inst_1 : MeasurableSpace Y]
+  [inst_2 : MeasurableSingletonClass Y] (W : X → Y → ℝ), VLF.terminalLaw W
+'VLF.terminalLaw_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VLF.ejs_formula : ∀ {Y : Type} [inst : Fintype Y] {M : ℕ} {p : Fin M → ℝ} {P : Fin M → Y → ℝ},
+  InfoTheory.IsPMF p →
+    InfoTheory.IsChannel P →
+      (∀ (i : Fin M), p i < 1) →
+        VLF.ejs p P =
+          ∑ i with 0 < p i,
+            ↑(p i) * InfoTheory.relEntropy (P i) fun y => ∑ j ∈ Finset.univ.erase i, p j / (1 - p i) * P j y
+'VLF.ejs_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VLF.chiSq_formula : ∀ {Y : Type} [inst : Fintype Y] {p q : Y → ℝ},
+  InfoTheory.IsPMF p →
+    InfoTheory.IsPMF q →
+      VLF.chiSq p q = if ∃ y, 0 < p y ∧ q y = 0 then ⊤ else ↑(∑ y with 0 < q y, (p y - q y) ^ 2 / q y)
+'VLF.chiSq_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VLF.potential_drift_strict : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} [inst_1 : Fintype X] {W : X → Y → ℝ},
+  VLF.mainChannel W →
+    VLF.ejsInput Y →
+      ∀ {p : Fin M → ℝ},
+        VLF.interior p →
+          ∀ (x : Fin M → X),
+            InfoTheory.mutualInfoOf p (W ∘ x) = InfoTheory.capacity W →
+              0 < VLF.change p (W ∘ x) VLF.potential ∧ InfoTheory.capacity W - InfoTheory.mutualInfoOf p (W ∘ x) = 0
+'VLF.potential_drift_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VLF.posterior_martingale : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} [inst_1 : MeasurableSpace Y]
+  [inst_2 : MeasurableSingletonClass Y] [Fintype X] {W : X → Y → ℝ} {d : VLF.Code X Y M}
+  {μ : MeasureTheory.Measure (VLF.Path Y M 3)},
+  VLF.dmc W →
+    VLF.regular W d →
+      VLF.physical W d μ →
+        ∀ (i : Fin M),
+          MeasureTheory.Martingale (fun n w => VLF.currentPosterior W d n w i) (VLF.decoderFiltration Y M 3) μ
+'VLF.posterior_martingale' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VLF.posterior_square_conditional : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} [inst_1 : MeasurableSpace Y]
+  [inst_2 : MeasurableSingletonClass Y] [Fintype X] {W : X → Y → ℝ} {d : VLF.Code X Y M}
+  {μ : MeasureTheory.Measure (VLF.Path Y M 3)},
+  VLF.dmc W →
+    VLF.regular W d →
+      VLF.physical W d μ →
+        ∀ (n : ℕ),
+          (fun w =>
+              VLF.change (VLF.currentPosterior W d n w) (VLF.rowsAt W d n w.1.1 (VLF.cylinder n w).2) VLF.square) =ᵐ[μ]
+            μ[fun w => ∑ i, (VLF.currentPosterior W d (n + 1) w i - VLF.currentPosterior W d n w i) ^ 2 |
+              ↑(VLF.decoderFiltration Y M 3) n]
+'VLF.posterior_square_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VLF.Padded.padded_information_chain : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M}
+  [Fintype X],
+  VLF.dmc W →
+    VLF.regular W d →
+      (∀ (n : ℕ), VLF.Padded.increment W d n = VLF.avg W d (VLF.Padded.activeInfo W d n)) ∧
+        Filter.Tendsto (VLF.Padded.prefixInfo W d) Filter.atTop (nhds (VLF.Padded.wholeInfo W d)) ∧
+          HasSum (VLF.Padded.increment W d) (VLF.Padded.wholeInfo W d) ∧
+            VLF.Padded.wholeInfo W d = ∑' (n : ℕ), VLF.Padded.increment W d n ∧
+              Real.log ↑M - VLF.terminalH W d = VLF.Padded.wholeInfo W d ∧
+                VLF.Padded.wholeInfo W d = VLF.accumulated W d InfoTheory.mutualInfoOf
+'VLF.Padded.padded_information_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VLF.Padded.padded_fano_chain : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M}
+  [inst_1 : Fintype X],
+  VLF.dmc W →
+    ∀ {N e : ℝ},
+      VLF.valid W d N e →
+        VLF.terminalH W d ≤ VLF.Padded.decisionH W d ∧
+          VLF.Padded.decisionH W d ≤ Real.binEntropy (VLF.error W d) + VLF.error W d * VLF.width M ∧
+            (1 - VLF.error W d) * Real.log ↑M ≤ VLF.Padded.wholeInfo W d + Real.binEntropy (VLF.error W d) ∧
+              VLF.Padded.wholeInfo W d + Real.binEntropy (VLF.error W d) ≤
+                  InfoTheory.capacity W * VLF.mean W d + Real.binEntropy (VLF.error W d) ∧
+                InfoTheory.capacity W * VLF.mean W d + Real.binEntropy (VLF.error W d) ≤
+                  InfoTheory.capacity W * N + Real.binEntropy (VLF.error W d)
+'VLF.Padded.padded_fano_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VLF.Padded.shannon_renyi_difference : ∀ {X Y : Type} [inst : Fintype Y] {M : ℕ} {W : X → Y → ℝ} {d : VLF.Code X Y M}
+  [inst_1 : Fintype X],
+  VLF.sibsonInput W →
+    VLF.dmc W →
+      ∀ {p : X → ℝ},
+        VLF.optimal W p →
+          ∀ {N e : ℝ},
+            VLF.valid W d N e →
+              3 ≤ M →
+                (VLF.avg W d fun a =>
+                    InfoTheory.entropy (VLF.terminal W d a) - VLF.renyi (VLF.orderM M) (VLF.terminal W d a)) ≤
+                  VLF.bCh W p ^ 2 * N / (4 * VLF.width M) + VLF.deficit W d
+'VLF.Padded.shannon_renyi_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VLF.conditional_branches : ∀ {X Y : Type} [inst : Fintype Y] [inst_1 : Fintype X] {W : X → Y → ℝ},
+  VLF.sibsonInput W →
+    ∀ {e : ℝ} {s : VLF.Family X Y},
+      VLF.firstOrder W e s →
+        have A := fun j => VLF.ambiguous W (s.code j);
+        have B := fun j => VLF.clearEvent W (s.code j);
+        have E := fun j => VLF.wrong W (s.code j);
+        have T := fun j a => ↑(VLF.τ a);
+        have Z := fun j => VLF.risk W (s.code j);
+        VLF.conditionalLimit W s B Z (fun x => 1) 0 ∧
+          VLF.conditionalLimit W s A (fun j a => 1 - Z j a) (fun x => 1) 0 ∧
+            VLF.conditionalLimit W s A T s.N 0 ∧
+              VLF.conditionalLimit W s B T s.N (1 / (1 - e)) ∧
+                ∀ (ν : ℝ),
+                  0 < ν →
+                    have tail := fun j a => VLF.flag (ν * s.N j < T j a);
+                    VLF.conditionalLimit W s E tail (fun x => 1) 0 ∧ VLF.conditionalLimit W s A tail (fun x => 1) 0
+'VLF.conditional_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VLF.Operational.burnashevAll_proof : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+  VLF.ejsInput Y → VLF.sibsonInput W → VLF.Ach.yavasTanInput W → VLF.Operational.burnashevAll W
+'VLF.Operational.burnashevAll_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VLF.Operational.moderateAll_proof : ∀ {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] (W : X → Y → ℝ),
+  VLF.ejsInput Y → VLF.sibsonInput W → VLF.Ach.yavasTanInput W → VLF.Operational.moderateAll W
+'VLF.Operational.moderateAll_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VLF.BEC.checkedSolution_spec : ∀ {M : ℕ} {δ e : ℝ},
+  VLF.BEC.devassyZeroInput →
+    ∀ {q t : ℝ},
+      VLF.BEC.checkedSolution M δ e = some (q, t) →
+        q ∈ Set.Icc 0 1 ∧
+          (1 - q) * (1 - 1 / ↑M) ≤ e ∧ t = q * (VLF.BEC.ell M / (1 - δ)) ∧ IsLeast (VLF.BEC.lengths M δ e) t
+'VLF.BEC.checkedSolution_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+VLF.BEC.devassyComparison_proof : VLF.BEC.devassyZeroInput → VLF.BEC.devassyComparison
+'VLF.BEC.devassyComparison_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VLF.BEC.systematic_strict_comparison : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {δ : ℝ},
+      δ ∈ Set.Ioo 0 1 → ↑k / (1 - δ) < VLF.BEC.yangWesel k δ ∧ VLF.BEC.yangWesel k δ < VLF.BEC.devassyStopFeedback k δ
+'VLF.BEC.systematic_strict_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+@VLF.PPV.channel_comparison : ∀ {e : ℝ} {X Y : Type} [inst : Fintype X] [inst_1 : Fintype Y] {W : X → Y → ℝ},
+  VLF.mainChannel W →
+    e ∈ Set.Ioo 0 1 →
+      (fun N =>
+          VLF.PPV.logUpper (InfoTheory.capacity W) (VLF.cOne W) (VLF.lambdaMin W) e N -
+            N * InfoTheory.capacity W / (1 - e)) =O[Filter.atTop]
+        fun x => 1
+'VLF.PPV.channel_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+VLF.StructureExamples.separated_at_radius : ∀ᶠ (N : ℝ) in Filter.atTop,
+  ∃ q ∈ Set.Ioo 0 (1 / 2),
+    VLF.mainChannel (InfoTheory.CoverThomas.bsc q) ∧
+      VLF.valid (InfoTheory.CoverThomas.bsc q) VLF.StructureExamples.repetition N (1 / 2) ∧
+        0 <
+          VLF.prob (InfoTheory.CoverThomas.bsc q) VLF.StructureExamples.repetition
+            (VLF.StructureExamples.separated (InfoTheory.CoverThomas.bsc q) (VLF.radius (Real.log N)))
+'VLF.StructureExamples.separated_at_radius' depends on axioms: [propext, Classical.choice, Quot.sound]

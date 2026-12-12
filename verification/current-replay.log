@@ -1,0 +1,1749 @@
+✔ [18393/18579] Built VLFProof.Model (17s)
+✔ [18395/18579] Built VLFProof.Main (17s)
+✔ [18397/18579] Built VLFProof.Structure (16s)
+✔ [18399/18579] Built VLFProof.BEC (16s)
+✔ [18401/18579] Built VLFProof.Achievability (17s)
+✔ [18403/18579] Built VLFProof.BECMeasureSpaceProofs (17s)
+✔ [18405/18579] Built VLFProof.Observation (18s)
+✔ [18407/18579] Built VLFProof.Support (18s)
+✔ [18409/18579] Built VLFProof.BECCounterfactualProofs (18s)
+✔ [18411/18579] Built VLFProof.StopFeedbackComparisonProofs (19s)
+⚠ [18413/18579] Built VLFProof.AchievabilityProofs (19s)
+warning: VLFProof/AchievabilityProofs.lean:51:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: VLFProof/AchievabilityProofs.lean:48:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/AchievabilityProofs.lean:48:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/AchievabilityProofs.lean:51:4: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/AchievabilityProofs.lean:51:8: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [18415/18579] Built VLFProof.Early (17s)
+✔ [18417/18579] Built VLFProof.Drift (17s)
+⚠ [18419/18579] Built VLFProof.CodeProofs (19s)
+warning: VLFProof/CodeProofs.lean:14:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/CodeProofs.lean:12:0: automatically included section variable(s) unused in theorem `VLF.prior_isPMF`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/CodeProofs.lean:31:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/CodeProofs.lean:34:0: automatically included section variable(s) unused in theorem `VLF.observation_snoc`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/CodeProofs.lean:40:0: automatically included section variable(s) unused in theorem `VLF.joint_law_factor`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/CodeProofs.lean:82:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: VLFProof/CodeProofs.lean:86:0: automatically included section variable(s) unused in theorem `VLF.map_regular_and_mean`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/CodeProofs.lean:90:0: automatically included section variable(s) unused in theorem `VLF.historyRepresentation_proof`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/CodeProofs.lean:110:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/CodeProofs.lean:123:0: automatically included section variable(s) unused in theorem `VLF.oneMessage_admissible`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [18421/18579] Built VLFProof.Converse (18s)
+⚠ [18423/18579] Built VLFProof.TerminalAverageProofs (20s)
+warning: VLFProof/TerminalAverageProofs.lean:23:0: automatically included section variable(s) unused in theorem `VLF.terminal_integrable_add`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/TerminalAverageProofs.lean:29:0: automatically included section variable(s) unused in theorem `VLF.terminal_integrable_sub`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/TerminalAverageProofs.lean:35:0: automatically included section variable(s) unused in theorem `VLF.terminal_integrable_mul_left`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/TerminalAverageProofs.lean:41:0: automatically included section variable(s) unused in theorem `VLF.terminal_avg_add`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/TerminalAverageProofs.lean:47:0: automatically included section variable(s) unused in theorem `VLF.terminal_avg_sub`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/TerminalAverageProofs.lean:53:0: automatically included section variable(s) unused in theorem `VLF.terminal_avg_mul_left`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/TerminalAverageProofs.lean:58:0: automatically included section variable(s) unused in theorem `VLF.terminal_avg_const`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18425/18579] Built VLFProof.BECProofs (23s)
+warning: VLFProof/BECProofs.lean:48:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/BECProofs.lean:48:6: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18427/18579] Built VLFProof.PointwiseProofs (23s)
+warning: VLFProof/PointwiseProofs.lean:44:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/PointwiseProofs.lean:58:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: VLFProof/PointwiseProofs.lean:36:0: automatically included section variable(s) unused in theorem `VLF.bayesStep_proof`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/PointwiseProofs.lean:76:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: VLFProof/PointwiseProofs.lean:76:2: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/PointwiseProofs.lean:76:6: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18429/18579] Built VLFProof.PosteriorProofs (23s)
+warning: VLFProof/PosteriorProofs.lean:24:8: automatically included section variable(s) unused in theorem `_private.VLFProof.PosteriorProofs.0.VLF.padded_history_injective`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/PosteriorProofs.lean:69:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/PosteriorProofs.lean:70:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [18431/18579] Built VLFProof.TerminalLawProofs (23s)
+warning: VLFProof/TerminalLawProofs.lean:29:40: `ENat.toNat_coe` has been deprecated: Use `ENat.toNat_natCast` instead
+
+Hint: Replace the deprecated name:
+  ENat.toNat_c̵o̵e̵n̲a̲t̲C̲a̲s̲t̲
+warning: VLFProof/TerminalLawProofs.lean:65:29: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: VLFProof/TerminalLawProofs.lean:71:0: automatically included section variable(s) unused in theorem `VLF.cylinder_measurable`:
+  [MeasurableSingletonClass Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSingletonClass Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/TerminalLawProofs.lean:82:0: automatically included section variable(s) unused in theorem `VLF.terminalFiber_measure_real`:
+  [MeasurableSingletonClass Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSingletonClass Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/TerminalLawProofs.lean:95:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/TerminalLawProofs.lean:131:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/TerminalLawProofs.lean:156:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/TerminalLawProofs.lean:154:0: automatically included section variable(s) unused in theorem `VLF.finiteTerminalLaw_proof`:
+  [MeasurableSingletonClass Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSingletonClass Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18433/18579] Built VLFProof.EarlyProofs (23s)
+warning: VLFProof/EarlyProofs.lean:33:49: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/EarlyProofs.lean:33:49: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/EarlyProofs.lean:118:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [18435/18579] Built VLFProof.ConverseProofs (18s)
+warning: VLFProof/ConverseProofs.lean:94:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [18437/18579] Built VLFProof.PathLawProofs (18s)
+warning: VLFProof/PathLawProofs.lean:28:19: This simp argument is unused:
+  PMF.toMeasure_apply_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [finiteLaw, measurableSet_singleton]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: VLFProof/PathLawProofs.lean:28:50: This simp argument is unused:
+  measurableSet_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [finiteLaw, PMF.toMeasure_apply_singleton]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: VLFProof/PathLawProofs.lean:69:8: automatically included section variable(s) unused in theorem `_private.VLFProof.PathLawProofs.0.VLF.gather_measurable`:
+  [Fintype Z]
+  [Fintype Y]
+  [MeasurableSingletonClass Z]
+  [MeasurableSingletonClass Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Z] [Fintype Y] [MeasurableSingletonClass Z] [MeasurableSingletonClass Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/PathLawProofs.lean:81:8: automatically included section variable(s) unused in theorem `_private.VLFProof.PathLawProofs.0.VLF.prefix_roundtrip`:
+  [Fintype Z]
+  [Fintype Y]
+  [MeasurableSpace Z]
+  [MeasurableSpace Y]
+  [MeasurableSingletonClass Z]
+  [MeasurableSingletonClass Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  Z] [Fintype
+  Y] [MeasurableSpace Z] [MeasurableSpace Y] [MeasurableSingletonClass Z] [MeasurableSingletonClass Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/PathLawProofs.lean:84:8: automatically included section variable(s) unused in theorem `_private.VLFProof.PathLawProofs.0.VLF.prefix_compatible`:
+  [Fintype Z]
+  [Fintype Y]
+  [MeasurableSpace Z]
+  [MeasurableSpace Y]
+  [MeasurableSingletonClass Z]
+  [MeasurableSingletonClass Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype
+  Z] [Fintype
+  Y] [MeasurableSpace Z] [MeasurableSpace Y] [MeasurableSingletonClass Z] [MeasurableSingletonClass Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/PathLawProofs.lean:97:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/PathLawProofs.lean:102:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/PathLawProofs.lean:103:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/PathLawProofs.lean:117:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/PathLawProofs.lean:149:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/PathLawProofs.lean:168:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/PathLawProofs.lean:194:24: This simp argument is unused:
+  ha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Set.indicator]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: VLFProof/PathLawProofs.lean:196:24: This simp argument is unused:
+  ha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Set.indicator, hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: VLFProof/PathLawProofs.lean:189:2: Unused tactic linter: `change finiteLaw p hp {a | ¬0 < p a} = 0` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18439/18579] Built VLFProof.CapacityProofs (18s)
+warning: VLFProof/CapacityProofs.lean:60:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/CapacityProofs.lean:115:0: automatically included section variable(s) unused in theorem `VLF.observation_absCont_of_sameSupport`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18441/18579] Built VLFProof.BECPrefixProofs (18s)
+warning: VLFProof/BECPrefixProofs.lean:17:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/BECPrefixProofs.lean:17:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/BECPrefixProofs.lean:133:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/BECPrefixProofs.lean:131:4: Unused tactic linter: `change _ = ((2 : ℝ) ^ (b + 1) - ((b : ℝ) + 2)) / _` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/BECPrefixProofs.lean:133:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [18443/18579] Built VLFProof.ExtendedStoppingProofs (20s)
+⚠ [18445/18579] Built VLFProof.SeedMixtureProofs (20s)
+warning: VLFProof/SeedMixtureProofs.lean:35:8: automatically included section variable(s) unused in theorem `_private.VLFProof.SeedMixtureProofs.0.VLF.fbLaw_seed_factor`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/SeedMixtureProofs.lean:54:0: automatically included section variable(s) unused in theorem `VLF.fixedSeedMass_reseed`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/SeedMixtureProofs.lean:61:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/SeedMixtureProofs.lean:71:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/SeedMixtureProofs.lean:72:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/SeedMixtureProofs.lean:74:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/SeedMixtureProofs.lean:113:0: automatically included section variable(s) unused in theorem `VLF.seed_tsum`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/SeedMixtureProofs.lean:138:0: automatically included section variable(s) unused in theorem `VLF.seed_tsum_nonneg_of_sections`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [18447/18579] Built VLFProof.ThresholdProofs (20s)
+⚠ [18449/18579] Built VLFProof.BECMaskProofs (20s)
+warning: VLFProof/BECMaskProofs.lean:28:10: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [reception]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: VLFProof/BECMaskProofs.lean:173:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/BECMaskProofs.lean:199:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: VLFProof/BECMaskProofs.lean:206:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: VLFProof/BECMaskProofs.lean:219:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: VLFProof/BECMaskProofs.lean:238:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: VLFProof/BECMaskProofs.lean:241:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: VLFProof/BECMaskProofs.lean:224:22: This simp argument is unused:
+  hY
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bec, reception]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: VLFProof/BECMaskProofs.lean:228:14: This simp argument is unused:
+  hY
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bec, reception, hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: VLFProof/BECMaskProofs.lean:249:14: This simp argument is unused:
+  hY
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bec, Ne.symm hne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: VLFProof/BECMaskProofs.lean:237:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/BECMaskProofs.lean:237:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [18451/18579] Built VLFProof.CodeEquivalenceProofs (20s)
+⚠ [18453/18579] Built VLFProof.StoppedDriftProofs (21s)
+warning: VLFProof/StoppedDriftProofs.lean:25:0: automatically included section variable(s) unused in theorem `VLF.historyMass_eq_sum`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/StoppedDriftProofs.lean:62:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/StoppedDriftProofs.lean:60:0: automatically included section variable(s) unused in theorem `VLF.initial_rho`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/StoppedDriftProofs.lean:103:0: automatically included section variable(s) unused in theorem `VLF.aliveAt_iff_lt_timeIndex`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/StoppedDriftProofs.lean:168:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/StoppedDriftProofs.lean:195:38: This simp argument is unused:
+  min_eq_left hks
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [flag, hk, min_eq_left hk.le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: VLFProof/StoppedDriftProofs.lean:207:38: This simp argument is unused:
+  min_eq_left hks
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [flag, hk, min_eq_left hk.le, Finset.sum_range_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: VLFProof/StoppedDriftProofs.lean:220:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/StoppedDriftProofs.lean:393:0: automatically included section variable(s) unused in theorem `VLF.integrable_stopped_of_bound`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/StoppedDriftProofs.lean:425:0: automatically included section variable(s) unused in theorem `VLF.accumulated_le_mul_mean_of_le`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18455/18579] Built VLFProof.BECPathwiseProofs (22s)
+warning: VLFProof/BECPathwiseProofs.lean:140:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: VLFProof/BECPathwiseProofs.lean:145:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: VLFProof/BECPathwiseProofs.lean:150:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/BECPathwiseProofs.lean:162:40: `div_left_inj'` has been deprecated: Use `div_left_inj₀` instead
+
+Hint: Replace the deprecated name:
+  div_left_inj'̵₀̲
+⚠ [18457/18579] Built VLFProof.SeedReductionProofs (21s)
+warning: VLFProof/SeedReductionProofs.lean:40:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/SeedReductionProofs.lean:16:0: automatically included section variable(s) unused in theorem `VLF.Ach.reduceSeeds_proof`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18459/18579] Built VLFProof.EarlyLawProofs (20s)
+warning: VLFProof/EarlyLawProofs.lean:14:0: automatically included section variable(s) unused in theorem `VLF.Early.doneAs_eq_of_doneAs`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/EarlyLawProofs.lean:34:25: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: VLFProof/EarlyLawProofs.lean:37:25: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: VLFProof/EarlyLawProofs.lean:42:8: automatically included section variable(s) unused in theorem `_private.VLFProof.EarlyLawProofs.0.VLF.Early.physicalAt_prod`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/EarlyLawProofs.lean:64:41: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: VLFProof/EarlyLawProofs.lean:87:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/EarlyLawProofs.lean:88:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/EarlyLawProofs.lean:90:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/EarlyLawProofs.lean:84:0: automatically included section variable(s) unused in theorem `VLF.Early.earlySuccess_eq_physicalAt`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/EarlyLawProofs.lean:196:17: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: VLFProof/EarlyLawProofs.lean:196:27: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: VLFProof/EarlyLawProofs.lean:199:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [18461/18579] Built VLFProof.BECReceptionProofs (20s)
+warning: VLFProof/BECReceptionProofs.lean:72:41: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fintype.sum_option, bec, flag]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: VLFProof/BECReceptionProofs.lean:105:18: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: VLFProof/BECReceptionProofs.lean:92:38: This simp argument is unused:
+  min_eq_left (show k + 1 ≤ timeIndex d w from h)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [flag, h, min_eq_left h.le, Finset.sum_range_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: VLFProof/BECReceptionProofs.lean:118:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [18463/18579] Built VLFProof.BECMixtureProofs (21s)
+⚠ [18465/18579] Built VLFProof.AccumulatedProofs (21s)
+warning: VLFProof/AccumulatedProofs.lean:19:0: automatically included section variable(s) unused in theorem `VLF.stopped_integrable_of_history_bound`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/AccumulatedProofs.lean:31:0: automatically included section variable(s) unused in theorem `VLF.accumulated_mono_history`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/AccumulatedProofs.lean:39:0: automatically included section variable(s) unused in theorem `VLF.accumulated_nonneg_history`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/AccumulatedProofs.lean:45:0: automatically included section variable(s) unused in theorem `VLF.accumulated_congr_history`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/AccumulatedProofs.lean:51:0: automatically included section variable(s) unused in theorem `VLF.accumulated_add`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/AccumulatedProofs.lean:60:0: automatically included section variable(s) unused in theorem `VLF.accumulated_sub`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/AccumulatedProofs.lean:69:0: automatically included section variable(s) unused in theorem `VLF.accumulated_const_mul`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/AccumulatedProofs.lean:75:0: automatically included section variable(s) unused in theorem `VLF.stopped_integrable_const_mul`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/AccumulatedProofs.lean:82:0: automatically included section variable(s) unused in theorem `VLF.stopped_integrable_sub`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18467/18579] Built VLFProof.FanoProofs (21s)
+warning: VLFProof/FanoProofs.lean:30:13: `MeasureTheory.Measure.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  M̵e̵a̵s̵u̵r̵e̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: VLFProof/FanoProofs.lean:57:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/FanoProofs.lean:65:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/FanoProofs.lean:102:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/FanoProofs.lean:103:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/FanoProofs.lean:104:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/FanoProofs.lean:105:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/FanoProofs.lean:175:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [18469/18579] Built VLFProof.StructureExamplesProofs (22s)
+✔ [18471/18579] Built VLFProof.BECStoppedCountProofs (22s)
+✔ [18473/18579] Built VLFProof.ManuscriptLawProofs (21s)
+⚠ [18475/18579] Built VLFProof.PotentialProofs (23s)
+warning: VLFProof/PotentialProofs.lean:78:56: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: VLFProof/PotentialProofs.lean:94:61: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: VLFProof/PotentialProofs.lean:84:0: automatically included section variable(s) unused in theorem `VLF.other_eq_outDist`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18477/18579] Built VLFProof.HighPosteriorProofs (23s)
+warning: VLFProof/HighPosteriorProofs.lean:20:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [18479/18579] Built VLFProof.RenyiProofs (23s)
+warning: VLFProof/RenyiProofs.lean:68:28: Variable name `hα` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hα
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: VLFProof/RenyiProofs.lean:82:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/RenyiProofs.lean:108:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/RenyiProofs.lean:109:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/RenyiProofs.lean:157:0: automatically included section variable(s) unused in theorem `VLF.tilted_row_sum`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/RenyiProofs.lean:187:48: Variable name `hα` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hα
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: VLFProof/RenyiProofs.lean:221:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/RenyiProofs.lean:221:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [18481/18579] Built VLFProof.PaddedPrefixProofs (23s)
+⚠ [18483/18579] Built VLFProof.BECExpansionProofs (24s)
+warning: VLFProof/BECExpansionProofs.lean:63:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: VLFProof/BECExpansionProofs.lean:63:4: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/BECExpansionProofs.lean:63:8: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/BECExpansionProofs.lean:138:28: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: VLFProof/BECExpansionProofs.lean:138:24: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/BECExpansionProofs.lean:138:28: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18485/18579] Built VLFProof.CompetitiveProofs (24s)
+warning: VLFProof/CompetitiveProofs.lean:17:0: automatically included section variable(s) unused in theorem `VLF.scale_eventually_linear_bound`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/CompetitiveProofs.lean:27:15: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [id_eq, Real.norm_eq_abs, abs_of_nonneg hn0] at hn
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [18487/18579] Built VLFProof.BECComparisonProofs (21s)
+⚠ [18489/18579] Built VLFProof.MixtureRatioProofs (20s)
+warning: VLFProof/MixtureRatioProofs.lean:11:0: automatically included section variable(s) unused in theorem `VLF.lambdaMin_mul_row_le`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/MixtureRatioProofs.lean:43:0: automatically included section variable(s) unused in theorem `VLF.outDist_comp_action`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [18491/18579] Built VLFProof.SquareProofs (20s)
+warning: VLFProof/SquareProofs.lean:32:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/SquareProofs.lean:32:6: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/SquareProofs.lean:66:10: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: VLFProof/SquareProofs.lean:66:6: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/SquareProofs.lean:66:10: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/SquareProofs.lean:87:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/SquareProofs.lean:88:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/SquareProofs.lean:89:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [18493/18579] Built VLFProof.RowRenyiProofs (20s)
+warning: VLFProof/RowRenyiProofs.lean:40:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/RowRenyiProofs.lean:41:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/RowRenyiProofs.lean:44:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [18495/18579] Built VLFProof.LogQuadraticProofs (21s)
+warning: VLFProof/LogQuadraticProofs.lean:22:76: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/LogQuadraticProofs.lean:22:112: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/LogQuadraticProofs.lean:22:76: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/LogQuadraticProofs.lean:22:112: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18497/18579] Built VLFProof.AchDesignProofs (22s)
+warning: VLFProof/AchDesignProofs.lean:14:0: automatically included section variable(s) unused in theorem `VLF.Ach.max_kl_attained`:
+  [Nonempty Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/AchDesignProofs.lean:53:8: automatically included section variable(s) unused in theorem `_private.VLFProof.AchDesignProofs.0.VLF.Ach.tunedDuration_split`:
+  [Nonempty X]
+  [Nonempty Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty X] [Nonempty Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/AchDesignProofs.lean:128:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/AchDesignProofs.lean:128:22: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18499/18579] Built VLFProof.EndpointProofs (22s)
+warning: VLFProof/EndpointProofs.lean:139:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/EndpointProofs.lean:139:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18501/18579] Built VLFProof.ChiSquareMomentProofs (20s)
+warning: VLFProof/ChiSquareMomentProofs.lean:22:54: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18503/18579] Built VLFProof.LogRatioComparisonProofs (19s)
+warning: VLFProof/LogRatioComparisonProofs.lean:14:35: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18505/18579] Built VLFProof.EarlyTailProofs (20s)
+warning: VLFProof/EarlyTailProofs.lean:13:0: automatically included section variable(s) unused in theorem `VLF.Early.infoSum_snoc`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/EarlyTailProofs.lean:136:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/EarlyTailProofs.lean:136:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18507/18579] Built VLFProof.AchWitnessProofs (22s)
+warning: VLFProof/AchWitnessProofs.lean:76:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: VLFProof/AchWitnessProofs.lean:91:56: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: VLFProof/AchWitnessProofs.lean:76:4: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/AchWitnessProofs.lean:76:8: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/AchWitnessProofs.lean:91:52: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/AchWitnessProofs.lean:91:56: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/AchWitnessProofs.lean:137:10: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: VLFProof/AchWitnessProofs.lean:182:42: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: VLFProof/AchWitnessProofs.lean:148:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/AchWitnessProofs.lean:153:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/AchWitnessProofs.lean:171:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/AchWitnessProofs.lean:137:6: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/AchWitnessProofs.lean:137:10: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/AchWitnessProofs.lean:148:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/AchWitnessProofs.lean:153:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/AchWitnessProofs.lean:171:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/AchWitnessProofs.lean:182:38: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/AchWitnessProofs.lean:182:42: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18509/18579] Built VLFProof.ConcentrationProofs (22s)
+warning: VLFProof/ConcentrationProofs.lean:101:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/ConcentrationProofs.lean:101:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [18511/18579] Built VLFProof.ScalarProofs (22s)
+⚠ [18513/18579] Built VLFProof.ComparisonExampleProofs (22s)
+info: VLFProof/ComparisonExampleProofs.lean:69:6: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: VLFProof/ComparisonExampleProofs.lean:72:6: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: VLFProof/ComparisonExampleProofs.lean:81:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/ComparisonExampleProofs.lean:43:6: Unused tactic linter: `change (1 / 2 : ℝ) + A * c = 1` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/ComparisonExampleProofs.lean:81:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [18515/18579] Built VLFProof.MartingaleStepProofs (17s)
+⚠ [18517/18579] Built VLFProof.LocalRegimeProofs (18s)
+warning: VLFProof/LocalRegimeProofs.lean:70:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: VLFProof/LocalRegimeProofs.lean:59:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/LocalRegimeProofs.lean:59:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/LocalRegimeProofs.lean:70:2: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/LocalRegimeProofs.lean:70:6: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/LocalRegimeProofs.lean:117:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: VLFProof/LocalRegimeProofs.lean:123:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: VLFProof/LocalRegimeProofs.lean:109:77: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/LocalRegimeProofs.lean:109:77: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/LocalRegimeProofs.lean:117:8: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/LocalRegimeProofs.lean:117:12: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/LocalRegimeProofs.lean:123:8: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/LocalRegimeProofs.lean:123:12: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [18519/18579] Built VLFProof.PaddedFanoProofs (17s)
+✔ [18521/18579] Built VLFProof.DivergenceProofs (17s)
+✔ [18523/18579] Built VLFProof.PosteriorMartingaleProofs (17s)
+⚠ [18525/18579] Built VLFProof.PotentialGrowthProofs (18s)
+warning: VLFProof/PotentialGrowthProofs.lean:68:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/PotentialGrowthProofs.lean:116:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/PotentialGrowthProofs.lean:117:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [18527/18579] Built VLFProof.PaddedInformationProofs (18s)
+✔ [18529/18579] Built VLFProof.ExtendedFormulaProofs (17s)
+⚠ [18531/18579] Built VLFProof.StoppedRegimeProofs (17s)
+warning: VLFProof/StoppedRegimeProofs.lean:146:48: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [atHistory, Hloss, Cnt, flag, h, hc.le]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [18533/18579] Built VLFProof.TerminalPotentialProofs (18s)
+warning: VLFProof/TerminalPotentialProofs.lean:59:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/TerminalPotentialProofs.lean:59:4: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/TerminalPotentialProofs.lean:75:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/TerminalPotentialProofs.lean:107:13: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.sub_apply] at h₁ h₂
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: VLFProof/TerminalPotentialProofs.lean:118:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [18535/18579] Built VLFProof.DomainCertificateProofs (19s)
+⚠ [18537/18579] Built VLFProof.LengthPotentialProofs (19s)
+warning: VLFProof/LengthPotentialProofs.lean:85:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [18539/18579] Built VLFProof.UniformConverseProofs (24s)
+warning: VLFProof/UniformConverseProofs.lean:30:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [18541/18579] Built VLFProof.GaussianSumProofs (38s)
+warning: VLFProof/GaussianSumProofs.lean:38:49: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: VLFProof/GaussianSumProofs.lean:38:45: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/GaussianSumProofs.lean:38:49: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18543/18579] Built VLFProof.MainExpansionProofs (38s)
+warning: VLFProof/MainExpansionProofs.lean:79:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/MainExpansionProofs.lean:80:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [18545/18579] Built VLFProof.AggregateTailProofs (40s)
+warning: VLFProof/AggregateTailProofs.lean:41:5: Variable name `hM` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hM
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: VLFProof/AggregateTailProofs.lean:101:72: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: VLFProof/AggregateTailProofs.lean:101:68: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/AggregateTailProofs.lean:101:72: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/AggregateTailProofs.lean:128:32: This simp argument is unused:
+  abs_of_nonneg hLogL.le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Real.norm_eq_abs, abs_of_nonneg (rpow_nonneg hL.le _)] at hsl
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: VLFProof/AggregateTailProofs.lean:135:15: This simp argument is unused:
+  id_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Real.norm_eq_abs, abs_of_nonneg hLogL.le, abs_of_nonneg hL.le] at hsl'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: VLFProof/AggregateTailProofs.lean:135:38: This simp argument is unused:
+  abs_of_nonneg hLogL.le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [id_eq, Real.norm_eq_abs, abs_of_nonneg hL.le] at hsl'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [18547/18579] Built VLFProof.RegimeExpansionProofs (41s)
+warning: VLFProof/RegimeExpansionProofs.lean:204:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/RegimeExpansionProofs.lean:204:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/RegimeExpansionProofs.lean:340:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/RegimeExpansionProofs.lean:340:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18549/18579] Built VLFProof.FirstOrderBasicProofs (38s)
+warning: VLFProof/FirstOrderBasicProofs.lean:78:41: This simp argument is unused:
+  Pi.sub_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [add_zero, heq, Pi.div_apply] at hh
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [18551/18579] Built VLFProof.TerminalEventsProofs (39s)
+✔ [18553/18579] Built VLFProof.RealBudgetProofs (39s)
+✔ [18555/18579] Built VLFProof.PPVComparisonProofs (39s)
+✔ [18557/18579] Built VLFProof.OperationalRegimeProofs (40s)
+✔ [18559/18579] Built VLFProof.SupplementaryProofs (37s)
+⚠ [18561/18579] Built VLFProof.FirstOrderPolarProofs (38s)
+warning: VLFProof/FirstOrderPolarProofs.lean:78:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: VLFProof/FirstOrderPolarProofs.lean:118:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: VLFProof/FirstOrderPolarProofs.lean:118:4: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/FirstOrderPolarProofs.lean:118:8: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [18563/18579] Built VLFProof.AllIndexRegimeProofs (40s)
+✔ [18565/18579] Built VLFProof.TerminalLimitsProofs (37s)
+✔ [18567/18579] Built VLFProof.OrderComparisonProofs (37s)
+⚠ [18569/18579] Built VLFProof.SecondOrderSaturationProofs (38s)
+warning: VLFProof/SecondOrderSaturationProofs.lean:55:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/SecondOrderSaturationProofs.lean:55:2: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/SecondOrderSaturationProofs.lean:184:10: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: VLFProof/SecondOrderSaturationProofs.lean:184:6: Unused tactic linter: `<;>` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/SecondOrderSaturationProofs.lean:184:10: Unused tactic linter: `ring` is never executed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18571/18579] Built VLFProof.TimeLimitsProofs (18s)
+warning: VLFProof/TimeLimitsProofs.lean:14:0: automatically included section variable(s) unused in theorem `VLF.timeOn_integrable`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/TimeLimitsProofs.lean:21:0: automatically included section variable(s) unused in theorem `VLF.timeOn_nonneg`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/TimeLimitsProofs.lean:23:32: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: VLFProof/TimeLimitsProofs.lean:54:0: automatically included section variable(s) unused in theorem `VLF.tailGiven_nonneg`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/TimeLimitsProofs.lean:56:45: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: VLFProof/TimeLimitsProofs.lean:106:4: Unused tactic linter: `change log (s.M j) / s.N j * (s.N j)⁻¹ = _` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: VLFProof/TimeLimitsProofs.lean:176:24: This simp argument is unused:
+  Pi.div_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [zero_div] at hbound
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [18573/18579] Built VLFProof.SecondOrderStructureProofs (18s)
+warning: VLFProof/SecondOrderStructureProofs.lean:133:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: VLFProof/SecondOrderStructureProofs.lean:133:64: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18575/18579] Built VLFProof.GuardedStatisticsProofs (17s)
+warning: VLFProof/GuardedStatisticsProofs.lean:46:0: automatically included section variable(s) unused in theorem `VLF.checkedConditional_iff`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: VLFProof/GuardedStatisticsProofs.lean:105:8: automatically included section variable(s) unused in theorem `_private.VLFProof.GuardedStatisticsProofs.0.VLF.conditionalLimit_of_tendsto`:
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [18577/18579] Built VLFProof (17s)
+Build completed successfully (18579 jobs).
+Audited 1595 local declarations, 92 source modules plus root. Transitive axioms: [Quot.sound, Classical.choice, propext]
+Checked 265 statement and proof entries, including their source modules.
+'VLF.paperStatements_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VLF.mainStatements_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VLF.lemmaStatements_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VLF.BEC.fixedErrorExpansion_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+historyRepresentation_proof : historyRepresentation
+pathExistence_proof W : pathExistence W
+Verify.lean:73:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+have this := fun hms => finiteTerminalLaw_proof W hms;
+this : finiteTerminalLaw W
+terminalLaw_proof W : terminalLaw W
+strictCapacityGap_proof W : strictCapacityGap W
+operationalMaximum_proof W : operationalMaximum W
+(fundamentalExpansion_proof W ejs sibson yt).left : uniformAchievability W
+(fundamentalExpansion_proof W ejs sibson yt).right.left : uniformConverse W
+(fundamentalExpansion_proof W ejs sibson yt).right.right : uniformExpansion W
+fundamentalExpansion_proof W ejs sibson yt : fundamentalExpansion W
+sequenceExpansion_of_uniform W (fundamentalExpansion_proof W ejs sibson yt).right.right : sequenceExpansion W
+fixedError_of_uniform W (fundamentalExpansion_proof W ejs sibson yt).right.right : fixedError W
+polynomialError_of_uniform W (fundamentalExpansion_proof W ejs sibson yt).right.right : polynomialError W
+exponentialError_of_uniform W (fundamentalExpansion_proof W ejs sibson yt).right.right : exponentialError W
+have this :=
+  let h := (fundamentalExpansion_proof W ejs sibson yt).right.right;
+  ⟨fixedError_of_uniform W h, ⟨polynomialError_of_uniform W h, exponentialError_of_uniform W h⟩⟩;
+this : threeRegimes W
+moderateDeviations_of_uniform W (fundamentalExpansion_proof W ejs sibson yt).right.right : moderateDeviations W
+stopFeedbackUpper_of_uniform W (uniformConverse_proof W ejs sibson) : stopFeedbackUpper W
+firstOrderStructure_proof W sibson : firstOrderStructure W
+secondOrderStructure_proof W ejs sibson : secondOrderStructure W
+optimalCodeStructure_proof W ejs sibson : optimalCodeStructure W
+BEC.minimumLength_proof devassy : BEC.minimumLength
+BEC.fixedErrorExpansion_proof devassy : BEC.fixedErrorExpansion
+paddedPosterior_proof W : paddedPosterior W
+mapOptimality_proof W : mapOptimality W
+bayesStep_proof W : bayesStep W
+oneStepShannon_proof W : oneStepShannon W
+sibsonMaximum_proof W : sibsonMaximum W
+stoppedRenyi_proof W : stoppedRenyi W
+sibsonExcess_proof W sibson : sibsonExcess W
+comparisonExample_proof : comparisonExample
+endpointPenalty_proof : endpointPenalty
+pointwiseRenyi_proof : pointwiseRenyi
+stoppedShannon_proof W : stoppedShannon W
+deficitIdentity_proof W : deficitIdentity W
+terminalConcentration_proof W sibson : terminalConcentration W
+scalarBound_proof : scalarBound
+supportFacts_proof W : supportFacts W
+oneStepDrifts_proof W ejs : oneStepDrifts W
+oneMessage_proof W : oneMessage W
+stoppedDrifts_proof W ejs : stoppedDrifts W
+driftComparison_proof W ejs : driftComparison W
+competitiveScale_proof W : competitiveScale W
+lengthPotential_proof W ejs sibson : lengthPotential W
+reliabilityPotential_proof W ejs : reliabilityPotential W
+thresholdLimits_proof W : thresholdLimits W
+uniformDeficit_proof W ejs sibson : uniformDeficit W
+Early.correctTime_proof W : correctTime W
+branchMeans_proof W sibson : branchMeans W
+saturation_proof W ejs sibson : saturation W
+BEC.uniformPrefixLength_proof : BEC.uniformPrefixLength
+BEC.pathIncrement_proof : BEC.pathIncrement
+BEC.pathwiseLength_proof : BEC.pathwiseLength
+BEC.counterfactualPrefix_proof : BEC.counterfactualPrefix
+BEC.stoppedCount_proof : BEC.stoppedCount
+BEC.guessMixture_proof : BEC.guessMixture
+Ach.designFacts_proof W : Ach.designFacts W
+Ach.reduceSeeds_proof W : Ach.reduceSeeds W
+Ach.tuning_proof : Ach.tuning
+Ach.durationEstimate_proof W : Ach.durationEstimate W
+Ach.growth_proof W : Ach.growth W
+Ach.rounding_proof : Ach.rounding
+Ach.uniformWitness_proof W yt (Ach.reduceSeeds_proof W) : Ach.uniformWitness W
+oneStepRenyi_proof W : oneStepRenyi W
+rowRenyi_proof W : rowRenyi W
+Early.martingaleSteps_proof W : Early.martingaleSteps W
+Early.fixedTimeTail_proof W : Early.fixedTimeTail W
+Early.lawComparison_proof W : Early.lawComparison W
+Early.changeOfMeasure_of_lawComparison W (Early.lawComparison_proof W) : Early.changeOfMeasure W
+Early.thresholdGap_proof W : Early.thresholdGap W
+Early.gaussianSum_proof : Early.gaussianSum
+Early.aggregate_of_gaussian W Early.gaussianSum_proof : Early.aggregate W
+Early.layerCake_proof W : Early.layerCake W
+realFixedError_proof W ejs sibson yt : realFixedError W
+realStopFeedbackUpper_proof W ejs sibson : realStopFeedbackUpper W
+Operational.burnashevAll_proof W ejs sibson yt : Operational.burnashevAll W
+Operational.moderateAll_proof W ejs sibson yt : Operational.moderateAll W
+BEC.devassyComparison_proof devassy : BEC.devassyComparison
+Root object SHA-256 5D349D2E8A81D47AA5D3B957489841B7EA17B20320A6EB0C775ADFAAD40DBC31
+Build completed successfully (52 jobs).
+plan: 93 project modules; 50 direct external import records
+base: 11196 external modules; 8314823500 ns planning/import
+checked-module VLFProof.Model stored=63 excluded=0 added=61 ns=202116200
+checked-module VLFProof.Main stored=21 excluded=0 added=21 ns=20567600
+checked-module VLFProof.Achievability stored=29 excluded=0 added=29 ns=29986100
+checked-module VLFProof.Structure stored=40 excluded=0 added=38 ns=32210100
+checked-module VLFProof.Observation stored=18 excluded=0 added=18 ns=39991900
+checked-module VLFProof.Support stored=32 excluded=0 added=32 ns=46192700
+checked-module VLFProof.Early stored=26 excluded=0 added=26 ns=32178500
+checked-module VLFProof.Drift stored=33 excluded=0 added=33 ns=39386100
+checked-module VLFProof.Converse stored=8 excluded=0 added=8 ns=14662300
+checked-module VLFProof.BEC stored=23 excluded=0 added=23 ns=20957100
+checked-module VLFProof.AchievabilityProofs stored=12 excluded=0 added=12 ns=295796900
+checked-module VLFProof.CodeProofs stored=23 excluded=0 added=23 ns=211042800
+checked-module VLFProof.BECProofs stored=3 excluded=0 added=3 ns=217862900
+checked-module VLFProof.ConverseProofs stored=11 excluded=0 added=11 ns=368289900
+checked-module VLFProof.EarlyProofs stored=7 excluded=0 added=7 ns=857571400
+checked-module VLFProof.PointwiseProofs stored=11 excluded=0 added=11 ns=180210700
+checked-module VLFProof.PosteriorProofs stored=22 excluded=0 added=22 ns=446743000
+checked-module VLFProof.TerminalLawProofs stored=21 excluded=0 added=21 ns=206337500
+checked-module VLFProof.PathLawProofs stored=33 excluded=0 added=33 ns=248662500
+checked-module VLFProof.CapacityProofs stored=11 excluded=0 added=11 ns=347437500
+checked-module VLFProof.StoppedDriftProofs stored=31 excluded=0 added=31 ns=620589200
+checked-module VLFProof.FanoProofs stored=21 excluded=0 added=21 ns=630281900
+checked-module VLFProof.RenyiProofs stored=29 excluded=0 added=29 ns=666327000
+checked-module VLFProof.EndpointProofs stored=28 excluded=0 added=28 ns=1539976300
+checked-module VLFProof.RowRenyiProofs stored=4 excluded=0 added=4 ns=240262200
+checked-module VLFProof.ConcentrationProofs stored=11 excluded=0 added=11 ns=347004100
+checked-module VLFProof.ScalarProofs stored=2 excluded=0 added=2 ns=555471000
+checked-module VLFProof.PotentialProofs stored=10 excluded=0 added=10 ns=436747600
+checked-module VLFProof.SquareProofs stored=15 excluded=0 added=15 ns=312275900
+checked-module VLFProof.LogQuadraticProofs stored=1 excluded=0 added=1 ns=362033100
+checked-module VLFProof.MixtureRatioProofs stored=4 excluded=0 added=4 ns=34641500
+checked-module VLFProof.HighPosteriorProofs stored=2 excluded=0 added=2 ns=179183800
+checked-module VLFProof.ChiSquareMomentProofs stored=9 excluded=0 added=9 ns=129717300
+checked-module VLFProof.LogRatioComparisonProofs stored=1 excluded=0 added=1 ns=126774900
+checked-module VLFProof.LocalRegimeProofs stored=19 excluded=0 added=19 ns=486573200
+checked-module VLFProof.PotentialGrowthProofs stored=10 excluded=0 added=10 ns=486512100
+shared-theorem-rechecked: VLFProof.AccumulatedProofs VLF.take.congr_simp as LocalBatchReplaySharedTheorem.0; sameProof=true
+checked-module VLFProof.AccumulatedProofs stored=14 excluded=0 added=14 ns=171319800
+checked-module VLFProof.StoppedRegimeProofs stored=6 excluded=0 added=6 ns=201278800
+checked-module VLFProof.TerminalPotentialProofs stored=16 excluded=0 added=16 ns=552997200
+checked-module VLFProof.LengthPotentialProofs stored=11 excluded=0 added=11 ns=748603100
+checked-module VLFProof.ThresholdProofs stored=8 excluded=0 added=8 ns=290048600
+checked-module VLFProof.CompetitiveProofs stored=4 excluded=0 added=4 ns=367856100
+checked-module VLFProof.UniformConverseProofs stored=7 excluded=0 added=7 ns=508480900
+checked-module VLFProof.AchDesignProofs stored=6 excluded=0 added=6 ns=497756100
+checked-module VLFProof.AchWitnessProofs stored=13 excluded=0 added=13 ns=828503000
+shared-theorem-rechecked: VLFProof.SeedMixtureProofs VLF.prob.eq_1 as LocalBatchReplaySharedTheorem.1; sameProof=true
+shared-theorem-rechecked: VLFProof.SeedMixtureProofs VLF.error.eq_1 as LocalBatchReplaySharedTheorem.2; sameProof=true
+checked-module VLFProof.SeedMixtureProofs stored=24 excluded=0 added=24 ns=281122200
+checked-module VLFProof.SeedReductionProofs stored=2 excluded=0 added=2 ns=196103900
+checked-module VLFProof.MainExpansionProofs stored=3 excluded=0 added=3 ns=259220900
+checked-module VLFProof.RegimeExpansionProofs stored=14 excluded=0 added=14 ns=1395236700
+checked-module VLFProof.EarlyLawProofs stored=14 excluded=0 added=14 ns=233309300
+checked-module VLFProof.EarlyTailProofs stored=9 excluded=0 added=9 ns=368579200
+checked-module VLFProof.GaussianSumProofs stored=1 excluded=0 added=1 ns=135461500
+checked-module VLFProof.AggregateTailProofs stored=11 excluded=0 added=11 ns=637448300
+checked-module VLFProof.FirstOrderBasicProofs stored=5 excluded=0 added=5 ns=280628100
+checked-module VLFProof.TerminalAverageProofs stored=15 excluded=0 added=15 ns=158396700
+checked-module VLFProof.TerminalEventsProofs stored=10 excluded=0 added=10 ns=420807000
+checked-module VLFProof.FirstOrderPolarProofs stored=13 excluded=0 added=13 ns=481249800
+checked-module VLFProof.SecondOrderSaturationProofs stored=20 excluded=0 added=20 ns=676709500
+checked-module VLFProof.TerminalLimitsProofs stored=1 excluded=0 added=1 ns=61059100
+checked-module VLFProof.TimeLimitsProofs stored=18 excluded=0 added=18 ns=380457700
+checked-module VLFProof.SecondOrderStructureProofs stored=12 excluded=0 added=12 ns=344502500
+checked-module VLFProof.BECPrefixProofs stored=18 excluded=0 added=18 ns=1262294300
+shared-theorem-rechecked: VLFProof.BECCounterfactualProofs VLF.take.congr_simp as LocalBatchReplaySharedTheorem.3; sameProof=true
+checked-module VLFProof.BECCounterfactualProofs stored=6 excluded=0 added=6 ns=65660300
+checked-module VLFProof.BECPathwiseProofs stored=21 excluded=0 added=21 ns=656613700
+checked-module VLFProof.BECMeasureSpaceProofs stored=2 excluded=0 added=2 ns=1503400
+shared-theorem-rechecked: VLFProof.BECMaskProofs VLF.take.congr_simp as LocalBatchReplaySharedTheorem.4; sameProof=true
+checked-module VLFProof.BECMaskProofs stored=30 excluded=0 added=30 ns=252006800
+checked-module VLFProof.BECReceptionProofs stored=13 excluded=0 added=13 ns=324331500
+shared-theorem-rechecked: VLFProof.BECStoppedCountProofs VLF.prob.eq_1 as LocalBatchReplaySharedTheorem.5; sameProof=true
+shared-theorem-rechecked: VLFProof.BECStoppedCountProofs VLF.error.eq_1 as LocalBatchReplaySharedTheorem.6; sameProof=true
+checked-module VLFProof.BECStoppedCountProofs stored=12 excluded=0 added=12 ns=340681200
+shared-theorem-rechecked: VLFProof.BECMixtureProofs VLF.take.congr_simp as LocalBatchReplaySharedTheorem.7; sameProof=true
+checked-module VLFProof.BECMixtureProofs stored=27 excluded=0 added=27 ns=369030200
+checked-module VLFProof.BECExpansionProofs stored=25 excluded=0 added=25 ns=792656900
+checked-module VLFProof.MartingaleStepProofs stored=4 excluded=0 added=4 ns=106630000
+checked-module VLFProof.ComparisonExampleProofs stored=5 excluded=0 added=5 ns=377556400
+shared-theorem-rechecked: VLFProof.CodeEquivalenceProofs VLF.cylinder.eq_1 as LocalBatchReplaySharedTheorem.8; sameProof=true
+shared-theorem-rechecked: VLFProof.CodeEquivalenceProofs VLF.rho.eq_1 as LocalBatchReplaySharedTheorem.9; sameProof=true
+checked-module VLFProof.CodeEquivalenceProofs stored=88 excluded=0 added=82 ns=644740900
+checked-module VLFProof.DivergenceProofs stored=10 excluded=0 added=10 ns=82914200
+shared-theorem-rechecked: VLFProof.ExtendedStoppingProofs VLF.decisionAtIndex.eq_1 as LocalBatchReplaySharedTheorem.10; sameProof=true
+checked-module VLFProof.ExtendedStoppingProofs stored=24 excluded=0 added=24 ns=211710800
+checked-module VLFProof.PosteriorMartingaleProofs stored=13 excluded=0 added=13 ns=301429500
+checked-module VLFProof.PaddedPrefixProofs stored=23 excluded=0 added=23 ns=218679800
+checked-module VLFProof.PaddedFanoProofs stored=9 excluded=0 added=9 ns=194064900
+checked-module VLFProof.PaddedInformationProofs stored=30 excluded=0 added=30 ns=536952300
+checked-module VLFProof.OperationalRegimeProofs stored=55 excluded=0 added=53 ns=901597200
+checked-module VLFProof.OrderComparisonProofs stored=33 excluded=0 added=33 ns=1726202900
+shared-theorem-rechecked: VLFProof.BECComparisonProofs VLF.estimate.eq_1 as LocalBatchReplaySharedTheorem.11; sameProof=true
+shared-theorem-rechecked: VLFProof.BECComparisonProofs VLF.BEC.optimum.eq_1 as LocalBatchReplaySharedTheorem.12; sameProof=true
+checked-module VLFProof.BECComparisonProofs stored=69 excluded=0 added=69 ns=1225768900
+checked-module VLFProof.StopFeedbackComparisonProofs stored=23 excluded=0 added=23 ns=573923300
+checked-module VLFProof.DomainCertificateProofs stored=12 excluded=0 added=12 ns=240077100
+checked-module VLFProof.GuardedStatisticsProofs stored=15 excluded=0 added=15 ns=130265100
+checked-module VLFProof.ManuscriptLawProofs stored=6 excluded=0 added=6 ns=21546900
+checked-module VLFProof.ExtendedFormulaProofs stored=10 excluded=0 added=10 ns=97339500
+checked-module VLFProof.AllIndexRegimeProofs stored=24 excluded=0 added=24 ns=323148600
+checked-module VLFProof.RealBudgetProofs stored=10 excluded=0 added=10 ns=524125300
+checked-module VLFProof.SupplementaryProofs stored=18 excluded=0 added=18 ns=452876400
+shared-theorem-rechecked: VLFProof.StructureExamplesProofs VLF.estimate.eq_1 as LocalBatchReplaySharedTheorem.13; sameProof=true
+shared-theorem-rechecked: VLFProof.StructureExamplesProofs VLF.rho.eq_1 as LocalBatchReplaySharedTheorem.14; sameProof=true
+shared-theorem-rechecked: VLFProof.StructureExamplesProofs VLF.msg.eq_1 as LocalBatchReplaySharedTheorem.15; sameProof=true
+checked-module VLFProof.StructureExamplesProofs stored=48 excluded=0 added=48 ns=860221900
+checked-module VLFProof.PPVComparisonProofs stored=19 excluded=0 added=19 ns=739812300
+checked-module VLFProof stored=8 excluded=0 added=8 ns=10398100
+success: modules=93 stored=1611 excludedUnsafeOrPartial=0 added=1599 projectAxioms=0 sharedTheoremsRechecked=16 replayNs=36673817000 totalNs=44988640500
+Verified source and object hashes before and after independent replay.

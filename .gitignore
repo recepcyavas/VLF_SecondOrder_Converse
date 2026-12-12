@@ -1,0 +1,12 @@
+.lake/
+*.olean
+*.ilean
+__pycache__/
+*.pyc
+*.pdf
+*.tex
+*.zip
+*.ndjson
+*.aux
+*.toc
+*.out
